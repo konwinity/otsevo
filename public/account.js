@@ -1,0 +1,254 @@
+/* Otsevo — optional account: e-mail code login (Supabase Auth) + settings sync across devices.
+   No third-party script: plain fetch() to the project's own Supabase URL, allowed by CSP connect-src.
+   Synced: watch list, language, theme, translation toggle. The `plan` field is read-only for the user
+   (groundwork for a paid tier; only the server/admin can change it). */
+(function () {
+  'use strict';
+  var CFG = window.OTSEVO_CONFIG || {};
+  var BASE = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(CFG.supabaseUrl || '') ? CFG.supabaseUrl : '';
+  var KEY = typeof CFG.supabaseAnonKey === 'string' ? CFG.supabaseAnonKey : '';
+  var SYNC_KEYS = ['otsevo.watch', 'otsevo.lang', 'otsevo.theme', 'otsevo.tr'];
+  var SESSION = 'otsevo.session';
+  // Note: tokens live in localStorage. Publish on a custom domain (not a shared *.github.io origin) once accounts are on.
+
+  var TXT = {
+    ru: { login: 'Войти', account: 'Аккаунт', title: 'Вход и синхронизация', intro: 'Аккаунт нужен только чтобы «Мой список» и настройки были одинаковыми на всех устройствах. Пароля нет: мы пришлём код на почту.',
+      email: 'Почта', send: 'Получить код', code: 'Код из письма', verify: 'Войти', consent: 'Я согласен(а) с правилами и политикой конфиденциальности',
+      sent: 'Код отправлен. Проверьте почту (и папку «Спам»).', bad_email: 'Введите корректную почту', bad_code: 'Неверный или просроченный код',
+      need_consent: 'Нужно согласие с правилами', fail: 'Не получилось. Попробуйте позже.', rate: 'Слишком много попыток. Подождите немного.',
+      signed: 'Вы вошли как ', plan: 'Тариф: ', free: 'бесплатный', synced: 'Настройки синхронизированы', logout: 'Выйти',
+      del: 'Удалить аккаунт', del_confirm: 'Удалить аккаунт и сохранённые настройки без возможности восстановления? Нажмите ещё раз для подтверждения.',
+      deleted: 'Аккаунт удалён', close: 'Закрыть' },
+    pl: { login: 'Zaloguj', account: 'Konto', title: 'Logowanie i synchronizacja', intro: 'Konto służy tylko do tego, by „Moja lista” i ustawienia były takie same na wszystkich urządzeniach. Bez hasła: wyślemy kod e-mailem.',
+      email: 'E-mail', send: 'Wyślij kod', code: 'Kod z e-maila', verify: 'Zaloguj', consent: 'Akceptuję regulamin i politykę prywatności',
+      sent: 'Kod wysłany. Sprawdź pocztę (i folder „Spam”).', bad_email: 'Podaj poprawny e-mail', bad_code: 'Błędny lub wygasły kod',
+      need_consent: 'Wymagana zgoda na regulamin', fail: 'Nie udało się. Spróbuj później.', rate: 'Zbyt wiele prób. Odczekaj chwilę.',
+      signed: 'Zalogowano jako ', plan: 'Plan: ', free: 'darmowy', synced: 'Ustawienia zsynchronizowane', logout: 'Wyloguj',
+      del: 'Usuń konto', del_confirm: 'Usunąć konto i zapisane ustawienia bez możliwości przywrócenia? Kliknij ponownie, aby potwierdzić.',
+      deleted: 'Konto usunięte', close: 'Zamknij' },
+    en: { login: 'Sign in', account: 'Account', title: 'Sign in and sync', intro: 'An account only keeps “My list” and settings the same on all your devices. No password: we e-mail you a code.',
+      email: 'E-mail', send: 'Get code', code: 'Code from the e-mail', verify: 'Sign in', consent: 'I agree to the terms and privacy policy',
+      sent: 'Code sent. Check your inbox (and spam).', bad_email: 'Enter a valid e-mail', bad_code: 'Wrong or expired code',
+      need_consent: 'Please accept the terms', fail: 'Something went wrong. Try again later.', rate: 'Too many attempts. Please wait.',
+      signed: 'Signed in as ', plan: 'Plan: ', free: 'free', synced: 'Settings synced', logout: 'Sign out',
+      del: 'Delete account', del_confirm: 'Delete the account and saved settings permanently? Click again to confirm.',
+      deleted: 'Account deleted', close: 'Close' }
+  };
+  function lang() { var l = read('otsevo.lang'); return TXT[l] ? l : 'ru'; }
+  function t(k) { return TXT[lang()][k]; }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function write(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  // ------------------------------------------------------------------ API
+  function api(path, opts, token) {
+    opts = opts || {};
+    var h = { apikey: KEY, 'Content-Type': 'application/json' };
+    h.Authorization = 'Bearer ' + (token || KEY);
+    if (opts.prefer) h.Prefer = opts.prefer;
+    return fetch(BASE + path, { method: opts.method || 'GET', headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined,
+      credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', keepalive: !!opts.keepalive })
+      .then(function (r) {
+        if (!r.ok) { var e = new Error(r.status === 429 ? 'rate' : 'http'); e.status = r.status; throw e; }
+        return r.status === 204 ? null : r.text().then(function (s) { return s ? JSON.parse(s) : null; });
+      });
+  }
+  function session() { try { return JSON.parse(read(SESSION) || 'null'); } catch (e) { return null; } }
+  function saveSession(s) {
+    if (!s || !s.access_token || !s.user) { write(SESSION, null); return null; }
+    var v = { access_token: s.access_token, refresh_token: s.refresh_token, expires_at: s.expires_at || (Date.now() / 1000 + (s.expires_in || 3600)),
+      user: { id: s.user.id, email: s.user.email } };
+    write(SESSION, JSON.stringify(v));
+    return v;
+  }
+  var refreshing = null;  // one shared refresh at a time (two refreshes with one token would sign the user out)
+  function token() {
+    var s = session();
+    if (!s) return Promise.resolve(null);
+    if (s.expires_at - 60 > Date.now() / 1000) return Promise.resolve(s);
+    if (!refreshing) {
+      var rt = s.refresh_token;
+      refreshing = api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: rt } })
+        .then(function (n) {
+          var cur = session();
+          if (!cur || cur.refresh_token !== rt) return cur;  // signed out (or refreshed in another tab) meanwhile
+          return saveSession(n);
+        }, function (e) {
+          var cur = session();
+          if ((e.status === 400 || e.status === 401) && cur && cur.refresh_token === rt) { write(SESSION, null); return null; }
+          return cur && cur.expires_at - 60 > Date.now() / 1000 ? cur : null;  // offline / 429 / 5xx: keep the session
+        })
+        .then(function (v) { refreshing = null; return v; }, function () { refreshing = null; return null; });
+    }
+    return refreshing;
+  }
+
+  // ------------------------------------------------------------------ sync
+  // otsevo.synced = settings as last agreed with the account, used to tell local changes from remote ones.
+  var SYNCED = 'otsevo.synced';
+  function localSettings() {
+    var o = {};
+    SYNC_KEYS.forEach(function (k) { var v = read(k); if (v !== null) o[k] = String(v).slice(0, 2000); });
+    return o;
+  }
+  function cleanRemote(r) {
+    var o = {};
+    if (!r || typeof r !== 'object') return o;
+    try {
+      var w = JSON.parse(r['otsevo.watch'] || '[]');
+      if (Array.isArray(w)) o['otsevo.watch'] = JSON.stringify(w.filter(function (x) { return typeof x === 'string' && /^[A-Z0-9.]{1,12}$/.test(x); }).slice(0, 50));
+    } catch (e) { /* ignore broken value */ }
+    ['otsevo.lang', 'otsevo.theme', 'otsevo.tr'].forEach(function (k) {
+      if (typeof r[k] === 'string' && /^[a-z0-9]{1,8}$/.test(r[k])) o[k] = r[k];
+    });
+    return o;
+  }
+  function push(keepalive) {
+    return token().then(function (s) {
+      if (!s) return;
+      var body = localSettings(), json = JSON.stringify(body);
+      if (json === read(SYNCED)) return;
+      return api('/rest/v1/profiles?id=eq.' + encodeURIComponent(s.user.id) + '&select=id',
+        { method: 'PATCH', body: { settings: body }, prefer: 'return=representation', keepalive: keepalive }, s.access_token)
+        .then(function (rows) {
+          if (!rows || !rows.length) throw new Error('noprofile');
+          write(SYNCED, json);
+        });
+    });
+  }
+  function pull() {
+    return token().then(function (s) {
+      if (!s) return false;
+      return api('/rest/v1/profiles?select=settings,plan&id=eq.' + encodeURIComponent(s.user.id), {}, s.access_token).then(function (rows) {
+        if (!rows || !rows.length) throw new Error('noprofile');
+        var remote = cleanRemote(rows[0].settings), local = localSettings(), base = {};
+        try { base = JSON.parse(read(SYNCED) || '{}') || {}; } catch (e) { base = {}; }
+        state.plan = rows[0].plan === 'pro' ? 'pro' : 'free';
+        var changed = false;
+        SYNC_KEYS.forEach(function (k) {
+          var r = remote[k], l = local[k], b = base[k], v = l;
+          if (r === undefined || r === l) return;
+          if (l === b || l === undefined) v = r;                     // only the account changed: take it
+          else if (r !== b && k === 'otsevo.watch') {                 // both changed: merge the lists
+            var m = [];
+            [l, r].forEach(function (raw) { try { JSON.parse(raw).forEach(function (x) { if (m.indexOf(x) === -1) m.push(x); }); } catch (e) { /* skip */ } });
+            v = JSON.stringify(m.slice(0, 50));
+          } else if (r !== b) v = r;                                   // both changed: the account wins
+          if (v !== l) { write(k, v); changed = true; }
+        });
+        if (JSON.stringify(localSettings()) === JSON.stringify(remote)) write(SYNCED, JSON.stringify(remote));
+        return changed;
+      });
+    });
+  }
+  function forgetLocal() {  // shared computer: the next person must not inherit this account's list
+    write(SESSION, null); write(SYNCED, null); write('otsevo.watch', null); write('otsevo.tr', null);
+  }
+  var syncTimer = null;
+  function startSync() {
+    if (syncTimer) return;
+    syncTimer = setInterval(function () { if (!document.hidden && session()) push().catch(function () { /* retried next tick */ }); }, 15000);
+  }
+
+  // ------------------------------------------------------------------ UI
+  var state = { step: 'email', email: '', plan: 'free', delArmed: false };
+  var dlg, msg, body;
+  function say(text, bad) { msg.textContent = text || ''; msg.className = 'acc-msg' + (bad ? ' bad' : ''); }
+  function errText(e) { return e && e.message === 'rate' ? t('rate') : t('fail'); }
+  function field(id, label, type, attrs) {
+    var w = el('label', 'acc-field');
+    w.appendChild(el('span', null, label));
+    var i = el('input'); i.id = id; i.type = type;
+    Object.keys(attrs || {}).forEach(function (k) { i.setAttribute(k, attrs[k]); });
+    w.appendChild(i);
+    return w;
+  }
+  function button(text, cls, fn) { var b = el('button', 'btn' + (cls ? ' ' + cls : ''), text); b.type = 'button'; b.addEventListener('click', fn); return b; }
+
+  function render() {
+    while (body.firstChild) body.removeChild(body.firstChild);
+    var s = session();
+    $('acc-title').textContent = t('title');
+    if (s) {
+      body.appendChild(el('p', null, t('signed') + s.user.email));
+      body.appendChild(el('p', 'muted', t('plan') + (state.plan === 'pro' ? 'Pro' : t('free'))));
+      var row = el('div', 'acc-row');
+      row.appendChild(button(t('logout'), '', logout));
+      row.appendChild(button(t('del'), 'danger', del));
+      body.appendChild(row);
+    } else if (state.step === 'email') {
+      body.appendChild(el('p', 'muted', t('intro')));
+      body.appendChild(field('acc-email', t('email'), 'email', { autocomplete: 'email', maxlength: '254', required: '' }));
+      var c = el('label', 'acc-consent'); var cb = el('input'); cb.type = 'checkbox'; cb.id = 'acc-consent';
+      c.appendChild(cb); c.appendChild(document.createTextNode(' ' + t('consent') + ' '));
+      var a = el('a', null, '↗'); a.href = 'legal.html'; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a);
+      body.appendChild(c);
+      body.appendChild(button(t('send'), 'primary', sendCode));
+    } else {
+      body.appendChild(el('p', 'muted', t('sent')));
+      body.appendChild(field('acc-code', t('code'), 'text', { inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '10', pattern: '[0-9]{6,10}' }));
+      body.appendChild(button(t('verify'), 'primary', verify));
+    }
+    var b = $('acc-open');
+    b.textContent = s ? t('account') : t('login');
+    $('acc-close').textContent = t('close');
+  }
+  function sendCode() {
+    var email = $('acc-email').value.trim().toLowerCase();
+    if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(email)) return say(t('bad_email'), true);
+    if (!$('acc-consent').checked) return say(t('need_consent'), true);
+    say('…');
+    api('/auth/v1/otp', { method: 'POST', body: { email: email, create_user: true } })
+      .then(function () { state.email = email; state.step = 'code'; render(); say(''); var i = $('acc-code'); if (i) i.focus(); },
+        function (e) { say(errText(e), true); });
+  }
+  function verify() {
+    var code = $('acc-code').value.replace(/\s/g, '');
+    if (!/^[0-9]{6,10}$/.test(code)) return say(t('bad_code'), true);
+    say('…');
+    api('/auth/v1/verify', { method: 'POST', body: { type: 'email', email: state.email, token: code } })
+      .then(function (s) {
+        if (!saveSession(s)) throw new Error('auth');
+        // signed in: sync problems below are not "wrong code"
+        return pull().then(function (changed) {
+          return push().then(function () { startSync(); if (changed) location.reload(); else { render(); say(t('synced')); } });
+        }).catch(function () { startSync(); render(); say(t('fail'), true); });
+      }, function (e) { say(e && e.message === 'rate' ? t('rate') : t('bad_code'), true); });
+  }
+  function logout() {
+    // refresh first so the server really revokes the refresh token, then forget everything locally
+    token().then(function (s) {
+      if (s) return api('/auth/v1/logout?scope=local', { method: 'POST' }, s.access_token);
+    }).catch(function () { /* still sign out locally */ }).then(function () {
+      forgetLocal(); state.step = 'email'; state.plan = 'free'; state.delArmed = false;
+      location.reload();
+    });
+  }
+  function del() {
+    if (!state.delArmed) { state.delArmed = true; say(t('del_confirm'), true); setTimeout(function () { state.delArmed = false; }, 8000); return; }
+    state.delArmed = false;
+    token().then(function (s) {
+      if (!s) throw new Error('nosession');
+      return api('/rest/v1/rpc/delete_me', { method: 'POST', body: {} }, s.access_token).then(function () {
+        forgetLocal(); state.step = 'email'; render(); say(t('deleted'));
+      });
+    }).catch(function (e) { say(errText(e), true); });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!BASE || !KEY || typeof fetch !== 'function') return;  // accounts not configured: no button at all
+    var open = $('acc-open'); dlg = $('acc-dialog'); msg = $('acc-msg'); body = $('acc-body');
+    if (!open || !dlg || typeof dlg.showModal !== 'function') return;
+    open.hidden = false;
+    open.addEventListener('click', function () { render(); say(''); dlg.showModal(); });
+    $('acc-close').addEventListener('click', function () { dlg.close(); });
+    $('lang').addEventListener('change', function () { setTimeout(render, 0); });
+    render();
+    if (session()) {
+      pull().then(function (changed) { if (changed) location.reload(); else render(); }).catch(function () { /* offline */ });
+      startSync();
+    }
+    window.addEventListener('pagehide', function () { if (session()) push(true).catch(function () { /* best effort */ }); });
+  });
+})();

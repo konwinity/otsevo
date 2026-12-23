@@ -1,0 +1,68 @@
+# Free hosting: GitHub Pages + GitHub Actions (public repository => no cost).
+# Every 15 minutes: collect data from official sources and publish site/public.
+# Setup (once): repository Settings -> Pages -> Source: "GitHub Actions".
+# Optional: Settings -> Secrets and variables -> Actions -> Variables:
+#   PREV_URL        the site address, e.g. https://<user>.github.io/<repo>  (keeps data of a source that is down,
+#                   the Coinbase pair snapshot and parsed Form 4 amounts; also used as the link in feed.xml)
+#   SEC_USER_AGENT  e.g. "Otsevo feed contact@example.com": enables Form 4 amounts (www.sec.gov requires a
+#                   declared contact) and is used if SEC ever refuses the generic name
+# This file must live at <repo root>/.github/workflows/; the repository root is the "site" folder.
+name: update-site
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions: {}  # each job asks only for what it needs
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Fetches untrusted data from the internet: read-only token, cannot publish.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - name: Tests (parsers and classifiers)
+        run: python -I -m unittest discover -s tests
+      - name: Collect data from official sources
+        env:
+          PREV_URL: ${{ vars.PREV_URL }}
+          SITE_URL: ${{ vars.PREV_URL }}
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python -I collector/collect.py --out public/data
+      - name: Check output before publishing
+        run: |
+          python -I -c "import json; [json.load(open('public/data/' + f, encoding='utf-8')) for f in ('feed.json', 'status.json', 'market.json')]"
+          python -I -c "import xml.etree.ElementTree as ET; ET.parse('public/feed.xml')"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3
+        with:
+          path: public
+
+  # Publishes the checked artifact; runs no project code.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4

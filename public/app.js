@@ -1,0 +1,804 @@
+// Otsevo feed UI. No external requests: reads ./data/*.json produced by collector/collect.py.
+// All external text goes through textContent; links are accepted only with https://.
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- i18n
+  var I18N = {
+    ru: {
+      skip: 'К содержимому', nav_feed: 'Лента', nav_about: 'Как это работает', nav_legal: 'Правила', free: 'бесплатно',
+      h1: 'Что произошло на рынке — из первоисточников',
+      lead: 'Листинги и делистинги бирж, взломы DeFi, отчёты компаний в SEC, остановки торгов в США, решения регуляторов и центробанков. Без слухов и пересказов из чатов: каждая запись взята с официального сайта или API и ведёт на оригинал. Это не инвестиционная рекомендация.',
+      loading: 'Загружаем данные…', load_error: 'Не удалось загрузить данные. Проверьте соединение. Страница сама попробует ещё раз через 5 минут.',
+      dir_all: 'Любое направление', dir_hint: 'Правило по типу события, не прогноз и не совет', dirf_up: '↑ Рост', dirf_down: '↓ Падение', dirf_move: '↕ Резкий ход', dir_label: 'Типичная реакция цены на такие события', tab_main: 'Главное', main_note: 'Самые важные события за 14 дней: оценка важности 90 и выше. Оценка и стрелка — правило по типу события (например, банкротство крупной компании или решение ФРС по ставке), а не прогноз и не инвестиционный совет.', main_empty: 'За 14 дней событий с важностью 90+ не было.', imp: 'Важность ', dir_down: '↓ обычно вниз', dir_up: '↑ обычно вверх', dir_move: '↕ возможен резкий ход', tr_toggle: 'Перевод заголовков', tr_label: 'Перевод: ', tr_unsupported: 'Перевод делает сам браузер на вашем устройстве, без отправки текста на сервер. Он работает в Chrome 138+ на компьютере; в этом браузере пока недоступен.', tr_wait: 'перевожу…', tab_feed: 'Лента событий', tab_market: 'Рынок крипты', tab_calendar: 'Календарь ЦБ', tab_sources: 'Источники',
+      search_ph: 'Поиск: тикер, компания, биржа, слово…', search_label: 'Поиск по ленте', kind_label: 'Тип события',
+      reset: 'Сбросить', my_list: 'Мой список:', add: 'Добавить', add_label: 'Добавить тикер в список',
+      only_watch: 'Только мой список', show_insider: 'Показывать Форму 4 (сделки инсайдеров)', only_new: 'Только новое',
+      watch_note: 'Список тикеров и отметка «новое» хранятся только в вашем браузере. Записи из списка подсвечиваются и показываются всегда, включая Форму 4. Блок «К чему может привести» — общий типовой сценарий для такого вида событий, а не прогноз и не инвестиционный совет.',
+      impact_h: 'К чему может привести',
+      more: 'Показать ещё', count: 'Событий: ', all_kinds: 'Все типы событий', remove: 'Убрать ',
+      empty_watch: 'Список отслеживания пуст. Добавьте тикер, например BTC или NVDA.',
+      empty: 'По этим фильтрам событий нет. Попробуйте сбросить фильтры.',
+      empty_new: 'Новых событий с прошлого визита под эти условия нет. Снимите галочку «Только новое», чтобы видеть всю ленту.',
+      src: 'Источник: ', trade_on: 'Торговать на ', quote_on: 'Котировка: ', trade_hint: 'Ссылка на страницу актива у биржи. Не реклама и не рекомендация; у ссылок нет партнёрской программы.', in_list: 'в списке', is_new: 'новое', copy_link: 'Ссылка на событие', copied: 'Ссылка скопирована', bad_ticker: 'Только латиница и цифры, до 12 символов',
+      updated: 'Данные обновлены {ago} ({at}). Источников на связи: {ok} из {n}.',
+      stale_all: ' Данные устарели: сборщик давно не запускался.',
+      stale_src: 'Не отвечают больше суток: {list}. В ленте их последние сохранённые записи.',
+      down_src: 'Сейчас не ответили: {list}. Показаны их последние сохранённые записи.',
+      now: 'только что', min: ' мин назад', hour: ' ч назад', day: ' дн назад',
+      st_listing: 'листингов', st_delisting: 'делистингов', st_hack: 'взломов DeFi', st_halt: 'остановок торгов в США',
+      st_filing: 'важных отчётов SEC', st_reg: 'сообщений регуляторов и ЦБ', st_7d: ' за 7 дней',
+      m_all: 'Всё', m_crypto: 'Крипта', m_us: 'Акции США', m_reg: 'Регуляторы', m_macro: 'Центробанки',
+      k_listing: 'Листинги', k_delisting: 'Делистинги', k_derivatives: 'Деривативы', k_exchange: 'Новости бирж',
+      k_warning: 'Предупреждения бирж', k_hack: 'Взломы', k_halt: 'Остановки торгов', k_filing: 'Отчёты SEC',
+      k_insider: 'Форма 4 (инсайдеры)', k_regulator: 'Регуляторы', k_enforcement: 'Санкции и нарушения', k_macro: 'Центробанки',
+      spikes_h: 'Всплески объёма за последний час',
+      spikes_note: 'Объём торгов за последний завершённый час на Coinbase Exchange сравнивается с медианой за 7 дней. Отклонение (z) — сколько «типичных разбросов» от нормы; от 3 и выше — заметный всплеск. «6 ч» — то же отклонение по каждому из последних 6 часов: так видно, разовый это выброс или он держится. Это сигнал «посмотреть», а не «покупать»: объём растёт и на падении.',
+      th_coin: 'Монета', th_ratio: 'Объём за час к медиане 7 дней', th_z: 'Отклонение (z)', th_hist: '6 ч', th_price: 'Цена',
+      th_24: '24 ч', th_hour: 'Час (ваше время)', th_vol: 'Объём 24 ч', th_mcap: 'Капитализация',
+      streak: 'держится {n} ч', top25: 'Топ-25 монет по капитализации', no_cb: 'Нет данных Coinbase.', no_cg: 'Нет данных CoinGecko.',
+      snapshot: 'Срез на {at} ({ago}).',
+      cal_h: 'Ближайшие заседания ФРС и ЕЦБ',
+      cal_note: 'Даты берутся с официальных страниц календарей ФРС и ЕЦБ. Указан день объявления решения. Время: ФРС обычно в 20:00 по Варшаве (зимой), ЕЦБ в 14:15 по Варшаве.',
+      th_date: 'Дата', th_event: 'Событие', th_in: 'Через', days: ' дн.', today: 'сегодня', no_cal: 'Нет данных календаря.',
+      src_h: 'Откуда данные и всё ли работает',
+      src_note: 'Если источник не ответил, в ленте остаются его последние сохранённые записи, а здесь видна ошибка. Фактов от себя мы не дописываем: подпись и блок «К чему может привести» — шаблоны по типу события, ниже всегда оригинальный заголовок и ссылка.',
+      th_src: 'Источник', th_status: 'Статус', th_count: 'Получено записей', th_last: 'Последний успешный ответ', th_note: 'Примечание',
+      ok: 'на связи', down: 'не отвечает', kept: 'Показаны последние сохранённые данные. ',
+      f_about: 'Как это работает', f_sources: 'Список источников', f_legal: 'Правила и конфиденциальность', f_contact: 'Контакт', f_rss: 'RSS',
+      disclaimer: 'Отсево — бесплатный информационный сервис. Не инвестиционная рекомендация и не предложение купить или продать актив. Решения вы принимаете сами и на свой риск. Проверяйте важное по ссылке на первоисточник.'
+    },
+    pl: {
+      skip: 'Przejdź do treści', nav_feed: 'Kanał', nav_about: 'Jak to działa', nav_legal: 'Zasady', free: 'za darmo',
+      h1: 'Co się wydarzyło na rynku — ze źródeł pierwotnych',
+      lead: 'Notowania i wycofania tokenów, włamania DeFi, raporty spółek w SEC, wstrzymania obrotu w USA, decyzje nadzorców i banków centralnych. Bez plotek z czatów: każdy wpis pochodzi z oficjalnej strony lub API i prowadzi do oryginału. To nie jest rekomendacja inwestycyjna.',
+      loading: 'Ładowanie danych…', load_error: 'Nie udało się załadować danych. Sprawdź połączenie. Strona spróbuje ponownie za 5 minut.',
+      dir_all: 'Dowolny kierunek', dir_hint: 'Reguła według typu zdarzenia, nie prognoza ani porada', dirf_up: '↑ Wzrost', dirf_down: '↓ Spadek', dirf_move: '↕ Gwałtowny ruch', dir_label: 'Typowa reakcja ceny na takie zdarzenia', tab_main: 'Najważniejsze', main_note: 'Najważniejsze zdarzenia z 14 dni: ocena ważności 90 i więcej. Ocena i strzałka to reguła według typu zdarzenia (np. upadłość dużej spółki lub decyzja Fed o stopach), a nie prognoza ani porada inwestycyjna.', main_empty: 'W ciągu 14 dni nie było zdarzeń o ważności 90+.', imp: 'Ważność ', dir_down: '↓ zwykle w dół', dir_up: '↑ zwykle w górę', dir_move: '↕ możliwy gwałtowny ruch', tr_toggle: 'Tłumacz tytuły', tr_label: 'Tłumaczenie: ', tr_unsupported: 'Tłumaczy sama przeglądarka na Twoim urządzeniu, bez wysyłania tekstu na serwer. Działa w Chrome 138+ na komputerze; w tej przeglądarce jest niedostępne.', tr_wait: 'tłumaczę…', tab_feed: 'Kanał zdarzeń', tab_market: 'Rynek krypto', tab_calendar: 'Kalendarz banków', tab_sources: 'Źródła',
+      search_ph: 'Szukaj: ticker, spółka, giełda, słowo…', search_label: 'Szukaj w kanale', kind_label: 'Typ zdarzenia',
+      reset: 'Wyczyść', my_list: 'Moja lista:', add: 'Dodaj', add_label: 'Dodaj ticker do listy',
+      only_watch: 'Tylko moja lista', show_insider: 'Pokaż Formularz 4 (transakcje insiderów)', only_new: 'Tylko nowe',
+      watch_note: 'Lista tickerów i znacznik „nowe” są przechowywane tylko w Twojej przeglądarce. Wpisy z listy są podświetlane i zawsze widoczne, również Formularz 4. Blok „Co to może oznaczać” to ogólny, typowy scenariusz dla tego rodzaju zdarzeń, a nie prognoza ani porada inwestycyjna.',
+      impact_h: 'Co to może oznaczać',
+      more: 'Pokaż więcej', count: 'Zdarzeń: ', all_kinds: 'Wszystkie typy', remove: 'Usuń ',
+      empty_watch: 'Lista jest pusta. Dodaj ticker, np. BTC lub NVDA.',
+      empty: 'Brak zdarzeń dla tych filtrów. Spróbuj je wyczyścić.',
+      empty_new: 'Brak nowych zdarzeń od ostatniej wizyty dla tych warunków. Odznacz „Tylko nowe”, aby zobaczyć cały kanał.',
+      src: 'Źródło: ', trade_on: 'Handel na ', quote_on: 'Notowania: ', trade_hint: 'Link do strony aktywa na giełdzie. To nie reklama ani rekomendacja; linki nie są partnerskie.', in_list: 'na liście', is_new: 'nowe', copy_link: 'Link do zdarzenia', copied: 'Link skopiowany', bad_ticker: 'Tylko litery łacińskie i cyfry, do 12 znaków',
+      updated: 'Dane zaktualizowane {ago} ({at}). Działających źródeł: {ok} z {n}.',
+      stale_all: ' Dane są nieaktualne: kolektor dawno nie działał.',
+      stale_src: 'Nie odpowiadają od ponad doby: {list}. W kanale ich ostatnie zapisane wpisy.',
+      down_src: 'Teraz nie odpowiedziały: {list}. Pokazano ostatnie zapisane wpisy.',
+      now: 'przed chwilą', min: ' min temu', hour: ' godz. temu', day: ' dni temu',
+      st_listing: 'notowań', st_delisting: 'wycofań', st_hack: 'włamań DeFi', st_halt: 'wstrzymań obrotu w USA',
+      st_filing: 'ważnych raportów SEC', st_reg: 'komunikatów nadzorców i banków', st_7d: ' w 7 dni',
+      m_all: 'Wszystko', m_crypto: 'Krypto', m_us: 'Akcje USA', m_reg: 'Nadzorcy', m_macro: 'Banki centralne',
+      k_listing: 'Notowania', k_delisting: 'Wycofania', k_derivatives: 'Derywaty', k_exchange: 'Komunikaty giełd',
+      k_warning: 'Ostrzeżenia giełd', k_hack: 'Włamania', k_halt: 'Wstrzymania obrotu', k_filing: 'Raporty SEC',
+      k_insider: 'Formularz 4 (insiderzy)', k_regulator: 'Nadzorcy', k_enforcement: 'Kary i naruszenia', k_macro: 'Banki centralne',
+      spikes_h: 'Skoki wolumenu w ostatniej godzinie',
+      spikes_note: 'Wolumen z ostatniej pełnej godziny na Coinbase Exchange porównany z medianą 7 dni. Odchylenie (z) — ile „typowych rozrzutów” od normy; od 3 — wyraźny skok. „6 godz.” — to samo odchylenie dla każdej z ostatnich 6 godzin. To sygnał „sprawdź”, a nie „kupuj”: wolumen rośnie też przy spadkach.',
+      th_coin: 'Token', th_ratio: 'Wolumen godz. / mediana 7 dni', th_z: 'Odchylenie (z)', th_hist: '6 godz.', th_price: 'Cena',
+      th_24: '24 godz.', th_hour: 'Godzina (Twój czas)', th_vol: 'Wolumen 24 godz.', th_mcap: 'Kapitalizacja',
+      streak: 'trwa {n} godz.', top25: 'Top 25 tokenów wg kapitalizacji', no_cb: 'Brak danych Coinbase.', no_cg: 'Brak danych CoinGecko.',
+      snapshot: 'Stan na {at} ({ago}).',
+      cal_h: 'Najbliższe posiedzenia Fed i EBC',
+      cal_note: 'Daty z oficjalnych kalendarzy Fed i EBC. Podano dzień ogłoszenia decyzji. Godziny: Fed zwykle 20:00 czasu polskiego (zimą), EBC 14:15.',
+      th_date: 'Data', th_event: 'Wydarzenie', th_in: 'Za', days: ' dni', today: 'dziś', no_cal: 'Brak danych kalendarza.',
+      src_h: 'Skąd dane i czy wszystko działa',
+      src_note: 'Jeśli źródło nie odpowiada, w kanale zostają jego ostatnie zapisane wpisy, a tutaj widać błąd. Nie dopisujemy faktów od siebie: podpis i blok „Co to może oznaczać” to szablony według typu zdarzenia, pod nimi zawsze oryginalny tytuł i link.',
+      th_src: 'Źródło', th_status: 'Status', th_count: 'Pobrano wpisów', th_last: 'Ostatnia udana odpowiedź', th_note: 'Uwagi',
+      ok: 'działa', down: 'nie odpowiada', kept: 'Pokazano ostatnie zapisane dane. ',
+      f_about: 'Jak to działa', f_sources: 'Lista źródeł', f_legal: 'Zasady i prywatność', f_contact: 'Kontakt', f_rss: 'RSS',
+      disclaimer: 'Otsevo to bezpłatny serwis informacyjny. Treści nie stanowią rekomendacji inwestycyjnej ani oferty kupna lub sprzedaży. Decyzje podejmujesz samodzielnie i na własne ryzyko. Ważne informacje sprawdzaj w źródle.'
+    },
+    en: {
+      skip: 'Skip to content', nav_feed: 'Feed', nav_about: 'How it works', nav_legal: 'Terms', free: 'free',
+      h1: 'What happened in the market — from primary sources',
+      lead: 'Exchange listings and delistings, DeFi hacks, SEC filings, US trading halts, regulator and central bank decisions. No rumours or chat retellings: every entry comes from an official site or API and links to the original. Not investment advice.',
+      loading: 'Loading data…', load_error: 'Could not load data. Check your connection. The page will retry in 5 minutes.',
+      dir_all: 'Any direction', dir_hint: 'A rule per event type, not a forecast or advice', dirf_up: '↑ Up', dirf_down: '↓ Down', dirf_move: '↕ Sharp move', dir_label: 'Typical price reaction to such events', tab_main: 'Top', main_note: 'The most important events of the last 14 days: importance 90 or higher. The score and arrow are a rule per event type (e.g. a large company bankruptcy or a Fed rate decision), not a forecast or investment advice.', main_empty: 'No events with importance 90+ in the last 14 days.', imp: 'Importance ', dir_down: '↓ usually down', dir_up: '↑ usually up', dir_move: '↕ sharp move possible', tr_toggle: 'Translate titles', tr_label: 'Translation: ', tr_unsupported: 'Translation is done by your browser on your device; no text is sent anywhere. It works in desktop Chrome 138+ and is not available in this browser.', tr_wait: 'translating…', tab_feed: 'Event feed', tab_market: 'Crypto market', tab_calendar: 'Central banks', tab_sources: 'Sources',
+      search_ph: 'Search: ticker, company, exchange, word…', search_label: 'Search the feed', kind_label: 'Event type',
+      reset: 'Reset', my_list: 'My list:', add: 'Add', add_label: 'Add a ticker to the list',
+      only_watch: 'Only my list', show_insider: 'Show Form 4 (insider trades)', only_new: 'Only new',
+      watch_note: 'Your ticker list and the “new” marker are stored only in your browser. Entries from the list are highlighted and always shown, Form 4 included. The “What it may lead to” block is a general, typical scenario for this kind of event, not a forecast or investment advice.',
+      impact_h: 'What it may lead to',
+      more: 'Show more', count: 'Events: ', all_kinds: 'All event types', remove: 'Remove ',
+      empty_watch: 'Your list is empty. Add a ticker, e.g. BTC or NVDA.',
+      empty: 'No events match these filters. Try resetting them.',
+      empty_new: 'No new events since your last visit match these filters. Untick “Only new” to see the whole feed.',
+      src: 'Source: ', trade_on: 'Trade on ', quote_on: 'Quote: ', trade_hint: 'Link to the asset page on the exchange. Not an ad or a recommendation; no affiliate links.', in_list: 'in list', is_new: 'new', copy_link: 'Link to event', copied: 'Link copied', bad_ticker: 'Latin letters and digits only, up to 12 characters',
+      updated: 'Data updated {ago} ({at}). Sources online: {ok} of {n}.',
+      stale_all: ' Data is stale: the collector has not run for a while.',
+      stale_src: 'Silent for over a day: {list}. Their last saved entries are shown.',
+      down_src: 'Did not answer just now: {list}. Their last saved entries are shown.',
+      now: 'just now', min: ' min ago', hour: ' h ago', day: ' d ago',
+      st_listing: 'listings', st_delisting: 'delistings', st_hack: 'DeFi hacks', st_halt: 'US trading halts',
+      st_filing: 'key SEC filings', st_reg: 'regulator and central bank notices', st_7d: ' in 7 days',
+      m_all: 'All', m_crypto: 'Crypto', m_us: 'US stocks', m_reg: 'Regulators', m_macro: 'Central banks',
+      k_listing: 'Listings', k_delisting: 'Delistings', k_derivatives: 'Derivatives', k_exchange: 'Exchange news',
+      k_warning: 'Exchange warnings', k_hack: 'Hacks', k_halt: 'Trading halts', k_filing: 'SEC filings',
+      k_insider: 'Form 4 (insiders)', k_regulator: 'Regulators', k_enforcement: 'Enforcement', k_macro: 'Central banks',
+      spikes_h: 'Volume spikes in the last hour',
+      spikes_note: 'Volume of the last completed hour on Coinbase Exchange vs the 7-day median. Deviation (z) is how many “typical spreads” away from normal; 3+ is a notable spike. “6 h” shows the same deviation for each of the last 6 hours, so you can see whether a spike persists. A signal to look, not to buy: volume also rises on sell-offs.',
+      th_coin: 'Coin', th_ratio: 'Hour volume / 7-day median', th_z: 'Deviation (z)', th_hist: '6 h', th_price: 'Price',
+      th_24: '24 h', th_hour: 'Hour (your time)', th_vol: '24 h volume', th_mcap: 'Market cap',
+      streak: 'lasting {n} h', top25: 'Top 25 coins by market cap', no_cb: 'No Coinbase data.', no_cg: 'No CoinGecko data.',
+      snapshot: 'Snapshot at {at} ({ago}).',
+      cal_h: 'Upcoming Fed and ECB meetings',
+      cal_note: 'Dates come from the official Fed and ECB calendars; the day shown is the decision day. Fed decisions are usually at 14:00 New York time, ECB at 14:15 CET.',
+      th_date: 'Date', th_event: 'Event', th_in: 'In', days: ' d', today: 'today', no_cal: 'No calendar data.',
+      src_h: 'Where the data comes from and whether it works',
+      src_note: 'If a source does not answer, its last saved entries stay in the feed and the error is shown here. We add no facts of our own: the label and the “What it may lead to” block are templates per event type, followed by the original title and link.',
+      th_src: 'Source', th_status: 'Status', th_count: 'Entries received', th_last: 'Last successful answer', th_note: 'Note',
+      ok: 'online', down: 'not answering', kept: 'Showing last saved data. ',
+      f_about: 'How it works', f_sources: 'Source list', f_legal: 'Terms and privacy', f_contact: 'Contact', f_rss: 'RSS',
+      disclaimer: 'Otsevo is a free information service. Not investment advice and not an offer to buy or sell any asset. You make your own decisions at your own risk. Check important facts at the original source.'
+    }
+  };
+  var LOCALES = { ru: 'ru-RU', pl: 'pl-PL', en: 'en-GB' };
+  var lang = (function () {
+    var l = null;
+    try { l = localStorage.getItem('otsevo.lang'); } catch (e) { /* ignore */ }
+    if (!I18N[l]) l = (navigator.language || 'ru').slice(0, 2);
+    return I18N[l] ? l : 'ru';
+  })();
+  function t(key, vars) {
+    var s = (I18N[lang] && I18N[lang][key]) || I18N.ru[key] || key;
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+    return s;
+  }
+  function L(v) { // localized value from collector: {ru,pl,en} or legacy string
+    if (!v) return '';
+    if (typeof v === 'string') return v;
+    return v[lang] || v.ru || '';
+  }
+
+  var MARKETS = ['all', 'crypto', 'us', 'reg', 'macro'];
+  var KINDS = ['listing', 'delisting', 'warning', 'derivatives', 'exchange', 'hack', 'halt', 'filing', 'insider', 'regulator', 'enforcement', 'macro'];
+  var HOT = { delisting: 1, hack: 1, halt: 1, enforcement: 1, warning: 1 };
+  var SHORT = {
+    binance: 'Binance', bybit: 'Bybit', okx: 'OKX', kraken: 'Kraken', upbit: 'Upbit', coinbase_pairs: 'Coinbase',
+    defillama: 'DefiLlama', sec_edgar: 'SEC EDGAR', sec_market: 'SEC EDGAR', nasdaq_halts: 'Nasdaq Trader',
+    sec_press: 'SEC', cftc: 'CFTC', fca: 'FCA', esma: 'ESMA', knf: 'KNF', fed: 'Fed', ecb: 'ECB',
+    kucoin: 'KuCoin', bitget: 'Bitget', nyse_halts: 'NYSE', cb_status: 'Coinbase Status', kraken_status: 'Kraken Status',
+    stables: 'DefiLlama', fed_enf: 'Fed', eba: 'EBA', boe: 'Bank of England', boj: 'Bank of Japan', bea: 'BEA'
+  };
+  var PAGE = 80;
+  var REFRESH_MS = 5 * 60 * 1000;
+
+  var state = {
+    feed: null, market: null, status: null,
+    market_f: 'all', kind: 'all', q: '', onlyWatch: false, showInsider: false, onlyNew: false, shown: PAGE, tr: false, dir: 'all',
+    focus: null, watch: loadWatch(), lastSeen: loadSeen()
+  };
+
+  // ---------------------------------------------------------------- utils
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    return e;
+  }
+  function link(href, text) {
+    if (typeof href === 'string' && href.indexOf('https://') === 0) {
+      var a = el('a', null, text);
+      a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
+      return a;
+    }
+    return el('span', null, text);
+  }
+  // ---------------------------------------------------------------- "where it trades" links
+  // Crypto: the spot page of the same exchange the news came from. US stocks: the public quote page
+  // (stocks are bought through any broker, we do not pick one).
+  var TRADE = {
+    binance: ['Binance', function (t) { return 'https://www.binance.com/en/trade/' + t + '_USDT?type=spot'; }],
+    upbit: ['Upbit', function (t, it) {
+      var m = /USDT\s*마켓|USDT market/i.test(it.title) && !/KRW/.test(it.title) ? 'USDT' : /BTC\s*마켓/.test(it.title) && !/KRW/.test(it.title) ? 'BTC' : 'KRW';
+      return 'https://upbit.com/exchange?code=CRIX.UPBIT.' + m + '-' + t; }],
+    coinbase_pairs: ['Coinbase', function (t) { return 'https://www.coinbase.com/advanced-trade/spot/' + (t.indexOf('-') > 0 ? t : t + '-USD'); }],
+    cb_status: ['Coinbase', function (t) { return 'https://www.coinbase.com/advanced-trade/spot/' + t + '-USD'; }],
+    kraken_status: ['Kraken', function (t) { return 'https://pro.kraken.com/app/trade/' + t.toLowerCase() + '-usd'; }],
+    okx: ['OKX', function (t) { return 'https://www.okx.com/trade-spot/' + t.toLowerCase() + '-usdt'; }],
+    bybit: ['Bybit', function (t) { return 'https://www.bybit.com/en/trade/spot/' + t + '/USDT'; }],
+    kucoin: ['KuCoin', function (t) { return 'https://www.kucoin.com/trade/' + t + '-USDT'; }],
+    bitget: ['Bitget', function (t) { return 'https://www.bitget.com/spot/' + t + 'USDT'; }]
+  };
+  var STOCK_SRC = { nasdaq_halts: 1, nyse_halts: 1, sec_edgar: 1, sec_market: 1 };
+  function tradeLinks(it) {
+    var tk = (it.tickers || []).filter(function (x) { return /^[A-Za-z0-9.-]{1,15}$/.test(x); }).slice(0, 3);
+    if (!tk.length) return [];
+    if (STOCK_SRC[it.source]) {
+      return tk.map(function (x) { return ['Nasdaq.com', x, 'https://www.nasdaq.com/market-activity/stocks/' + x.toLowerCase().replace('.', '-'), true]; });
+    }
+    var ex = TRADE[it.source];
+    // derivatives, Binance Alpha and stablecoin/fiat pairs have no plain spot page
+    if (!ex || /^deriv/.test(it.kind) || /\balpha\b|perpetual|futures|tradfi/i.test(it.title)) return [];
+    return tk.filter(function (x) { return !/^(USDT|USDC|USD|EUR|KRW)$/.test(x) && !/(USDT|USDC|PERP)$/.test(x); })
+      .map(function (x) { return [ex[0], x, ex[1](x.toUpperCase(), it), false]; });
+  }
+
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function loadWatch() {
+    try {
+      var w = JSON.parse(read('otsevo.watch') || '[]');
+      return Array.isArray(w) ? w.filter(function (x) { return /^[A-Z0-9.]{1,12}$/.test(x); }).slice(0, 50) : [];
+    } catch (e) { return []; }
+  }
+  function saveWatch() { store('otsevo.watch', JSON.stringify(state.watch)); }
+  function loadSeen() { var s = read('otsevo.seen'); return s && /^\d{4}-/.test(s) ? s : null; }
+
+  var fmt = {};
+  function makeFormats() {
+    var loc = LOCALES[lang];
+    fmt.time = new Intl.DateTimeFormat(loc, { hour: '2-digit', minute: '2-digit' });
+    fmt.day = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'long' });
+    fmt.full = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    fmt.date = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    fmt.dayUTC = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  }
+  function ago(iso) {
+    var m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (m < 1) return t('now');
+    if (m < 60) return m + t('min');
+    var h = Math.round(m / 60);
+    if (h < 48) return h + t('hour');
+    return Math.round(h / 24) + t('day');
+  }
+  function money(v) {
+    if (v === null || v === undefined) return '—';
+    var a = Math.abs(v), loc = LOCALES[lang];
+    var units = { ru: [' трлн', ' млрд', ' млн'], pl: [' bln', ' mld', ' mln'], en: ['T', 'B', 'M'] }[lang];
+    if (a >= 1e12) return '$' + (v / 1e12).toLocaleString(loc, { maximumFractionDigits: 2 }) + units[0];
+    if (a >= 1e9) return '$' + (v / 1e9).toLocaleString(loc, { maximumFractionDigits: 2 }) + units[1];
+    if (a >= 1e6) return '$' + (v / 1e6).toLocaleString(loc, { maximumFractionDigits: 1 }) + units[2];
+    if (a >= 1) return '$' + v.toLocaleString(loc, { maximumFractionDigits: 2 });
+    return '$' + v.toLocaleString(loc, { maximumSignificantDigits: 4 });
+  }
+  function num(v, d) { return v === null || v === undefined ? '—' : v.toLocaleString(LOCALES[lang], { maximumFractionDigits: d }); }
+  function pct(v) {
+    if (v === null || v === undefined) return el('span', 'muted', '—');
+    return el('span', v >= 0 ? 'up' : 'down', (v >= 0 ? '▲ ' : '▼ ') + num(Math.abs(v), 2) + '%');
+  }
+
+  // ---------------------------------------------------------------- static text
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    var ph = document.querySelectorAll('[data-i18n-ph]');
+    for (var j = 0; j < ph.length; j++) ph[j].setAttribute('placeholder', t(ph[j].getAttribute('data-i18n-ph')));
+    var al = document.querySelectorAll('[data-i18n-label]');
+    for (var k = 0; k < al.length; k++) al[k].setAttribute('aria-label', t(al[k].getAttribute('data-i18n-label')));
+    $('lang').value = lang;
+    document.dispatchEvent(new Event('otsevo:lang'));
+  }
+
+  var TABS = ['main', 'feed', 'market', 'calendar', 'sources'];
+  var DIRS = ['up', 'down', 'move'];
+
+  // ---------------------------------------------------------------- url state (#feed&m=crypto&k=listing&q=...&e=id)
+  function readHash() {
+    var h = (location.hash || '').replace(/^#/, '').split('&');
+    var tab = TABS.indexOf(h[0]) !== -1 ? h[0] : (h[0] ? 'feed' : 'main');
+    var p = {};
+    state.market_f = 'all'; state.kind = 'all'; state.q = '';
+    h.slice(1).forEach(function (kv) {
+      var i = kv.indexOf('=');
+      if (i > 0) { try { p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch (e) { /* ignore */ } }
+    });
+    if (MARKETS.indexOf(p.m) !== -1) state.market_f = p.m;
+    if (KINDS.indexOf(p.k) !== -1) state.kind = p.k;
+    if (typeof p.q === 'string') state.q = p.q.slice(0, 80).toLowerCase();
+    state.dir = DIRS.indexOf(p.d) !== -1 ? p.d : 'all';
+    state.focus = /^[0-9a-f]{16}$/.test(p.e || '') ? p.e : null;
+    return tab;
+  }
+  function writeHash(tab) {
+    var parts = [tab || 'feed'];
+    if (tab === 'feed' || !tab) {
+      if (state.market_f !== 'all') parts.push('m=' + state.market_f);
+      if (state.kind !== 'all') parts.push('k=' + state.kind);
+      if (state.q) parts.push('q=' + encodeURIComponent(state.q));
+    }
+    if ((tab === 'feed' || tab === 'main' || !tab) && state.dir !== 'all') parts.push('d=' + state.dir);
+    var h = '#' + parts.join('&');
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
+
+  // ---------------------------------------------------------------- data
+  function getJSON(name) {
+    return fetch('data/' + name + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-cache', credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error(name + ': HTTP ' + r.status); return r.json(); });
+  }
+  var firstLoad = true;
+  function load() {
+    return Promise.all([getJSON('feed.json'), getJSON('market.json'), getJSON('status.json')])
+      .then(function (r) {
+        state.feed = r[0]; state.market = r[1]; state.status = r[2];
+        $('error').hidden = true;
+        renderAll();
+        if (firstLoad) {
+          firstLoad = false;
+          if (state.focus) focusItem(state.focus);
+          // remember the newest entry: next visit marks everything after it as "new"
+          var newest = state.feed.items.length ? state.feed.items[0].ts : null;
+          if (newest) store('otsevo.seen', newest);
+        }
+      })
+      .catch(function () { $('error').hidden = false; });
+  }
+
+  // ---------------------------------------------------------------- filtering
+  function isWatched(it) {
+    if (!state.watch.length) return false;
+    for (var i = 0; i < state.watch.length; i++) {
+      var w = state.watch[i];
+      if (it.tickers && it.tickers.some(function (x) { return String(x).toUpperCase() === w; })) return true;
+      if (w.length >= 3 && new RegExp('(^|[^A-Z0-9])' + w.replace('.', '\\.') + '([^A-Z0-9]|$)').test(String(it.title).toUpperCase())) return true;
+    }
+    return false;
+  }
+  function isNew(it) { return !!state.lastSeen && it.ts > state.lastSeen; }
+  function baseFilter(it) {
+    if (it.id === state.focus) return true;
+    if (!state.showInsider && it.kind === 'insider' && !isWatched(it)) return false;
+    if (state.onlyWatch && !isWatched(it)) return false;
+    if (state.onlyNew && !isNew(it)) return false;
+    if (state.q) {
+      var hay = (it.title + ' ' + L(it.label) + ' ' + L(it.extra) + ' ' + (it.desc || '') + ' ' + (it.tickers || []).join(' ') + ' ' + (SHORT[it.source] || '')).toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  }
+  function dirOk(it) { return state.dir === 'all' || it.dir === state.dir; }
+
+  function renderDirs(boxId, base) {
+    var box = $(boxId); clear(box);
+    [['all', t('dir_all')]].concat(DIRS.map(function (d) { return [d, t('dirf_' + d)]; })).forEach(function (o) {
+      var n = base.filter(function (it) { return o[0] === 'all' || it.dir === o[0]; }).length;
+      var b = el('button', 'chip dirchip ' + o[0]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', state.dir === o[0] ? 'true' : 'false');
+      b.appendChild(document.createTextNode(o[1] + ' '));
+      b.appendChild(el('span', 'n', String(n)));
+      b.addEventListener('click', function () {
+        state.dir = o[0]; state.shown = PAGE; state.focus = null;
+        writeHash(currentTab());
+        renderFeed(); renderMain();
+        var again = $(boxId).querySelector('.dirchip.' + o[0]);
+        if (again) again.focus();
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderAllDirs() {
+    renderDirs('dirs-feed', state.feed.items.filter(function (it) {
+      return baseFilter(it) && (state.market_f === 'all' || it.market === state.market_f) && (state.kind === 'all' || it.kind === state.kind);
+    }));
+    renderDirs('dirs-main', state.feed.items.filter(function (it) { return (it.score || 0) >= MAIN_SCORE; }));
+  }
+
+  function filtered() {
+    return state.feed.items.filter(function (it) {
+      return baseFilter(it) && (it.id === state.focus || ((state.market_f === 'all' || it.market === state.market_f) &&
+        (state.kind === 'all' || it.kind === state.kind) && dirOk(it)));
+    });
+  }
+
+  // ---------------------------------------------------------------- render
+  function renderAll() {
+    if (!state.feed) return;
+    renderUpdated(); renderStats(); renderChips(); renderKinds(); renderFeed(); renderMain();
+    renderMarket(); renderCalendar(); renderSources(); renderWatch();
+  }
+
+  function renderUpdated() {
+    var g = state.feed.generated_at;
+    var stale = Date.now() - Date.parse(g) > 90 * 60000;
+    var ok = state.status.sources.filter(function (s) { return s.ok; }).length;
+    var u = $('updated');
+    u.className = 'updated' + (stale ? ' stale' : '');
+    u.textContent = t('updated', { ago: ago(g), at: fmt.full.format(new Date(g)), ok: ok, n: state.status.sources.length }) + (stale ? t('stale_all') : '');
+    var staleSrc = state.status.sources.filter(function (s) { return s.stale; }).map(function (s) { return SHORT[s.id] || L(s.name); });
+    var down = state.status.sources.filter(function (s) { return !s.ok && !s.stale; }).map(function (s) { return SHORT[s.id] || L(s.name); });
+    var b = $('alert');
+    if (staleSrc.length) { b.hidden = false; b.className = 'updated stale'; b.textContent = t('stale_src', { list: staleSrc.join(', ') }); }
+    else if (down.length) { b.hidden = false; b.className = 'updated'; b.textContent = t('down_src', { list: down.join(', ') }); }
+    else b.hidden = true;
+  }
+
+  function renderStats() {
+    var since = Date.now() - 7 * 24 * 3600 * 1000;
+    var c = { listing: 0, delisting: 0, hack: 0, halt: 0, filing: 0, reg: 0 };
+    state.feed.items.forEach(function (it) {
+      if (Date.parse(it.ts) < since) return;
+      if (it.kind in c) c[it.kind]++;
+      if (it.market === 'reg' || it.market === 'macro') c.reg++;
+    });
+    var box = $('stats'); clear(box);
+    [['listing', 'k=listing'], ['delisting', 'k=delisting'], ['hack', 'k=hack'], ['halt', 'k=halt'], ['filing', 'k=filing'], ['reg', 'm=reg']].forEach(function (d) {
+      var s = el('a', 'stat');
+      s.href = '#feed&' + d[1];
+      s.appendChild(el('b', null, c[d[0]]));
+      s.appendChild(el('span', null, t('st_' + d[0]) + t('st_7d')));
+      box.appendChild(s);
+    });
+  }
+
+  function renderChips() {
+    var box = $('markets'); clear(box);
+    MARKETS.forEach(function (m) {
+      var n = state.feed.items.filter(function (it) { return baseFilter(it) && (m === 'all' || it.market === m); }).length;
+      var b = el('button', 'chip', t('m_' + m));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', state.market_f === m ? 'true' : 'false');
+      b.appendChild(el('span', 'n', n));
+      b.addEventListener('click', function () { state.market_f = m; state.kind = 'all'; state.shown = PAGE; state.focus = null; writeHash('feed'); renderChips(); renderKinds(); renderFeed(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderKinds() {
+    var s = $('kind'); clear(s);
+    var counts = {};
+    state.feed.items.forEach(function (it) {
+      if (baseFilter(it) && (state.market_f === 'all' || it.market === state.market_f)) counts[it.kind] = (counts[it.kind] || 0) + 1;
+    });
+    var all = el('option', null, t('all_kinds')); all.value = 'all'; s.appendChild(all);
+    KINDS.forEach(function (k) {
+      if (!counts[k] && state.kind !== k) return;
+      var o = el('option', null, t('k_' + k) + ' (' + (counts[k] || 0) + ')'); o.value = k; s.appendChild(o);
+    });
+    s.value = state.kind;
+  }
+
+  // ---------------------------------------------------------------- translation (on-device, Chrome Translator API)
+  var SRC_LANG = { upbit: 'ko', knf: 'pl' };
+  var trCache = {}, trJobs = {}, trQueue = Promise.resolve();
+  function trSupported() { return typeof self !== 'undefined' && 'Translator' in self; }
+  var trFailed = false;
+  function translator(src, target) {
+    var key = src + '>' + target;
+    if (!trJobs[key]) {
+      trJobs[key] = self.Translator.create({ sourceLanguage: src, targetLanguage: target })
+        .catch(function (e) { delete trJobs[key]; throw e; });
+    }
+    return trJobs[key];
+  }
+  function addTranslation(li, titleNode, it) {
+    var src = SRC_LANG[it.source] || 'en';
+    if (!state.tr || !trSupported() || src === lang || !it.title) return;
+    var key = lang + '|' + it.id;
+    var box = el('div', 'tr');
+    box.appendChild(el('span', 'tr-k', t('tr_label')));
+    var txt = el('span', null, trCache[key] || t('tr_wait'));
+    txt.setAttribute('data-tr', key);
+    box.appendChild(txt);
+    li.insertBefore(box, titleNode.nextSibling);
+    if (trCache[key]) return;
+    if (trFailed) { box.remove(); return; }
+    var target = lang;
+    trQueue = trQueue.then(function () {
+      if (trCache[key]) return trCache[key];
+      if (!box.isConnected || lang !== target) return null;  // card re-rendered or language switched meanwhile
+      return translator(src, target).then(function (tr) { return tr.translate(it.title); });
+    }).then(function (out) {
+      if (out === null) return;
+      trCache[key] = String(out || '').slice(0, 400);
+      document.querySelectorAll('[data-tr="' + key + '"]').forEach(function (n) { n.textContent = trCache[key]; });
+      if (!trCache[key]) box.remove();
+    }, function () {
+      box.remove();
+      if (!trFailed) {
+        trFailed = true;
+        $('tr-note-feed').textContent = $('tr-note-main').textContent = t('tr_unsupported');
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------- "Главное"
+  var MAIN_SCORE = 90;
+  function renderMain() {
+    var box = $('main-list'); clear(box);
+    var list = state.feed.items.filter(function (it) { return (it.score || 0) >= MAIN_SCORE && dirOk(it); });
+    if (!list.length) { box.appendChild(el('div', 'empty', t('main_empty'))); return; }
+    var day = '', ul = null;
+    list.forEach(function (it) {
+      var d = it.date_only ? fmt.dayUTC.format(new Date(it.ts)) : fmt.day.format(new Date(it.ts));
+      if (d !== day) { day = d; box.appendChild(el('h3', 'day', d)); ul = el('ul', 'feed'); box.appendChild(ul); }
+      ul.appendChild(card(it, true));
+    });
+  }
+
+  function impactText(it) {
+    var tbl = (window.OTSEVO_IMPACT || {})[lang] || {};
+    var key = it.impact || it.kind;
+    return tbl[key] || tbl[String(key).split(':')[0]] || tbl[it.kind] || '';
+  }
+
+  function card(it, inMain) {
+    var li = el('li', 'card' + (isWatched(it) ? ' hl' : '') + (it.id === state.focus && !inMain ? ' focus' : ''));
+    li.id = (inMain ? 'm-' : 'e-') + it.id;
+    var t1 = el('time', null, it.date_only ? '—' : fmt.time.format(new Date(it.ts)));
+    t1.dateTime = it.ts;
+    t1.title = it.date_only ? fmt.date.format(new Date(it.ts)) : fmt.full.format(new Date(it.ts));
+    li.appendChild(t1);
+    var lab = el('div', 'label');
+    lab.appendChild(el('span', 'k' + (HOT[it.kind] ? ' hot' : '')));
+    lab.appendChild(document.createTextNode(L(it.label)));
+    if (isNew(it)) lab.appendChild(el('span', 'badge new', t('is_new')));
+    li.appendChild(lab);
+    var trades = tradeLinks(it), used = 0;
+    if (typeof it.score === 'number' && (it.score >= 60 || it.dir)) {  // low-score items without a direction: no badge noise
+      var sc = el('div', 'score');
+      sc.title = t('dir_hint');
+      sc.appendChild(el('span', 'imp' + (it.score >= 90 ? ' top' : it.score >= 80 ? ' mid' : ''), t('imp') + it.score));
+      if (it.dir) {
+        var first = trades[0];
+        if (first) {  // the arrow itself opens the page where the asset trades
+          var da = link(first[2], t('dir_' + it.dir) + ' ↗');
+          da.className = 'dir ' + it.dir + ' trade-dir';
+          da.title = (first[3] ? t('quote_on') + first[1] + ' (' + first[0] + ')' : t('trade_on') + first[0] + ': ' + first[1]) + '. ' + t('trade_hint');
+          da.setAttribute('aria-label', t('dir_' + it.dir) + '. ' + da.title);
+          sc.appendChild(da);
+          used = 1;
+        } else sc.appendChild(el('span', 'dir ' + it.dir, t('dir_' + it.dir)));
+      }
+      li.appendChild(sc);
+    }
+    var title = el('div', 'title');
+    title.appendChild(link(it.url, it.title));
+    li.appendChild(title);
+    addTranslation(li, title, it);
+    var ex = L(it.extra) || it.desc;
+    if (ex && ex !== it.title) li.appendChild(el('div', 'extra', ex));
+    var imp = impactText(it);
+    if (imp) {
+      var box = el('div', 'impact');
+      box.appendChild(el('b', null, t('impact_h')));
+      box.appendChild(el('span', null, imp));
+      li.appendChild(box);
+    }
+    var meta = el('div', 'meta');
+    meta.appendChild(el('span', null, t('src') + (SHORT[it.source] || it.source)));
+    (it.tickers || []).slice(0, 6).forEach(function (tk) { meta.appendChild(el('span', 'tk', tk)); });
+    if (isWatched(it)) meta.appendChild(el('span', 'badge hot', t('in_list')));
+    trades.slice(used).forEach(function (x) {
+      var a = link(x[2], (x[3] ? t('quote_on') + x[1] + ' (' + x[0] + ')' : t('trade_on') + x[0] + ': ' + x[1]) + ' ↗');
+      a.className = 'trade'; a.title = t('trade_hint');
+      meta.appendChild(a);
+    });
+    var perm = el('a', 'perm', '#');
+    perm.href = '#feed&e=' + it.id;
+    perm.title = t('copy_link'); perm.setAttribute('aria-label', t('copy_link'));
+    perm.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;  // let the browser open a new tab
+      e.preventDefault();
+      var url = location.href.split('#')[0] + '#feed&e=' + it.id;
+      history.replaceState(null, '', location.hash || '#' + currentTab());
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { perm.textContent = '✓'; perm.title = t('copied'); }, function () { /* ignore */ });
+    });
+    meta.appendChild(perm);
+    li.appendChild(meta);
+    return li;
+  }
+
+  function renderFeed() {
+    renderAllDirs();
+    var box = $('feed'); clear(box);
+    var list = filtered();
+    $('count').textContent = t('count') + list.length;
+    if (!list.length) {
+      box.appendChild(el('div', 'empty', state.onlyWatch && !state.watch.length ? t('empty_watch') : (state.onlyNew && state.lastSeen && !state.q ? t('empty_new') : t('empty'))));
+      $('more').hidden = true;
+      return;
+    }
+    var day = '', ul = null;
+    list.slice(0, state.shown).forEach(function (it) {
+      var d = it.date_only ? fmt.dayUTC.format(new Date(it.ts)) : fmt.day.format(new Date(it.ts));
+      if (d !== day) {
+        day = d;
+        box.appendChild(el('h3', 'day', d));
+        ul = el('ul', 'feed'); box.appendChild(ul);
+      }
+      ul.appendChild(card(it));
+    });
+    $('more').hidden = list.length <= state.shown;
+  }
+
+  function focusItem(id) {
+    var list = filtered();
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) { idx = i; break; }
+    if (idx === -1) return;
+    if (idx >= state.shown) { state.shown = idx + 10; renderFeed(); }
+    var node = $('e-' + id);
+    if (node) { node.setAttribute('tabindex', '-1'); node.scrollIntoView({ block: 'center' }); node.focus({ preventScroll: true }); }
+  }
+
+  function renderWatch() {
+    var box = $('watchlist'); clear(box);
+    state.watch.forEach(function (w) {
+      var tg = el('span', 'tag', w);
+      var x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', t('remove') + w);
+      x.addEventListener('click', function () {
+        state.watch = state.watch.filter(function (v) { return v !== w; });
+        saveWatch(); renderWatch(); if (state.feed) { renderChips(); renderKinds(); renderFeed(); }
+      });
+      tg.appendChild(x); box.appendChild(tg);
+    });
+  }
+
+  function table(head, rows, numCols) {
+    var wrap = el('div', 'tbl-wrap'), tb0 = el('table'), th = el('thead'), tr = el('tr');
+    head.forEach(function (h, i) { var c = el('th', numCols.indexOf(i) !== -1 ? 'num' : null, h); c.scope = 'col'; tr.appendChild(c); });
+    th.appendChild(tr); tb0.appendChild(th);
+    var tb = el('tbody');
+    rows.forEach(function (r) {
+      var row = el('tr');
+      r.forEach(function (v, i) {
+        var td = el('td', numCols.indexOf(i) !== -1 ? 'num' : null);
+        if (v instanceof Node) td.appendChild(v); else td.textContent = v;
+        row.appendChild(td);
+      });
+      tb.appendChild(row);
+    });
+    tb0.appendChild(tb); wrap.appendChild(tb0);
+    return wrap;
+  }
+
+  function spark(hist) {
+    var bars = '▁▂▃▄▅▆▇█';
+    var s = el('span', 'spark');
+    (hist || []).forEach(function (z) {
+      var lvl = Math.max(0, Math.min(7, Math.round((z + 1) * 1.4)));
+      var b = el('span', z >= 3 ? 'hot' : null, bars[lvl]);
+      b.title = 'z = ' + num(z, 1);
+      s.appendChild(b);
+    });
+    return s;
+  }
+
+  function renderMarket() {
+    var m = state.market;
+    var sp = $('spikes'); clear(sp);
+    if (m.spikes && m.spikes.length) {
+      sp.appendChild(table([t('th_coin'), t('th_ratio'), t('th_z'), t('th_hist'), t('th_price'), t('th_24'), t('th_hour')],
+        m.spikes.map(function (r) {
+          var ratio = el('span', r.z >= 3 ? 'badge hot' : null, r.ratio === null ? '—' : '×' + num(r.ratio, 2));
+          var z = el('span', null, num(r.z, 1));
+          if (r.streak >= 2) { z.appendChild(document.createTextNode(' ')); z.appendChild(el('span', 'badge hot', t('streak', { n: r.streak }))); }
+          return [link(r.url, r.symbol), ratio, z, spark(r.hist), money(r.close), pct(r.chg24), fmt.time.format(new Date(r.hour))];
+        }), [1, 2, 4, 5, 6]));
+    } else sp.appendChild(el('div', 'empty', t('no_cb')));
+    var cg = $('coins'); clear(cg);
+    if (m.coins && m.coins.length) {
+      cg.appendChild(table(['#', t('th_coin'), t('th_price'), t('th_24'), t('th_vol'), t('th_mcap')],
+        m.coins.map(function (c, i) {
+          var name = el('span'); name.appendChild(link(c.url, c.name)); name.appendChild(el('span', 'muted', ' ' + c.symbol));
+          return [String(i + 1), name, money(c.price), pct(c.chg24), money(c.vol24), money(c.mcap)];
+        }), [2, 3, 4, 5]));
+    } else cg.appendChild(el('div', 'empty', t('no_cg')));
+    $('market-updated').textContent = t('snapshot', { at: fmt.full.format(new Date(m.generated_at)), ago: ago(m.generated_at) });
+  }
+
+  function renderCalendar() {
+    var box = $('calendar'); clear(box);
+    var cal = state.market.calendar || [];
+    if (!cal.length) { box.appendChild(el('div', 'empty', t('no_cal'))); return; }
+    var today = new Date(); today.setUTCHours(0, 0, 0, 0);
+    box.appendChild(table([t('th_date'), t('th_event'), t('th_in')], cal.map(function (c) {
+      var d = new Date(c.date + 'T00:00:00Z');
+      var n = Math.round((d - today) / 86400000);
+      return [fmt.date.format(d), link(c.url, L(c.label)), n <= 0 ? t('today') : n + t('days')];
+    }), [2]));
+  }
+
+  function renderSources() {
+    var box = $('sources'); clear(box);
+    box.appendChild(table([t('th_src'), t('th_status'), t('th_count'), t('th_last'), t('th_note')],
+      state.status.sources.map(function (s) {
+        var st = el('span', 'badge ' + (s.ok ? 'ok' : 'bad'), s.ok ? t('ok') : t('down'));
+        var note = el('span', 'muted', s.error ? t('kept') + s.error : (s.warning || ''));
+        return [link(s.url, L(s.name)), st, String(s.count), s.last_ok ? fmt.full.format(new Date(s.last_ok)) : '—', note];
+      }), [2]));
+    var cells = box.querySelectorAll('td:last-child');
+    for (var i = 0; i < cells.length; i++) cells[i].className = 'note';
+  }
+
+  // ---------------------------------------------------------------- tabs
+  function currentTab() {
+    return TABS.filter(function (x) { return $('tab-' + x).getAttribute('aria-selected') === 'true'; })[0] || 'main';
+  }
+  function showTab(name) {
+    TABS.forEach(function (tb) {
+      $('tab-' + tb).setAttribute('aria-selected', tb === name ? 'true' : 'false');
+      $('tab-' + tb).tabIndex = tb === name ? 0 : -1;
+      $('panel-' + tb).hidden = tb !== name;
+    });
+  }
+
+  // ---------------------------------------------------------------- wiring
+  document.addEventListener('DOMContentLoaded', function () {
+    makeFormats();
+    applyStatic();
+    var tab0 = readHash();
+    showTab(tab0);
+    $('q').value = state.q;
+
+    TABS.forEach(function (tb, i) {
+      var b = $('tab-' + tb);
+      b.addEventListener('click', function () { writeHash(tb); showTab(tb); });
+      b.addEventListener('keydown', function (e) {
+        var n = e.key === 'Home' ? TABS[0] : e.key === 'End' ? TABS[TABS.length - 1] :
+          e.key === 'ArrowRight' ? TABS[(i + 1) % TABS.length] : e.key === 'ArrowLeft' ? TABS[(i - 1 + TABS.length) % TABS.length] : null;
+        if (!n) return;
+        e.preventDefault();
+        $('tab-' + n).focus(); $('tab-' + n).click();
+      });
+    });
+    window.addEventListener('hashchange', function () {
+      var tb = readHash(); showTab(tb); $('q').value = state.q; state.shown = PAGE;
+      if (state.feed) { renderChips(); renderKinds(); renderFeed(); renderMain(); if (state.focus) focusItem(state.focus); }
+    });
+
+    $('lang').addEventListener('change', function (e) {
+      lang = I18N[e.target.value] ? e.target.value : 'ru';
+      store('otsevo.lang', lang);
+      makeFormats(); applyStatic(); renderAll();
+    });
+
+    var timer = null;
+    $('q').addEventListener('input', function (e) {
+      clearTimeout(timer);
+      timer = setTimeout(function () { state.q = e.target.value.trim().toLowerCase(); state.shown = PAGE; state.focus = null; writeHash('feed'); renderChips(); renderKinds(); renderFeed(); }, 150);
+    });
+    $('kind').addEventListener('change', function (e) { state.kind = e.target.value; state.shown = PAGE; state.focus = null; writeHash('feed'); renderFeed(); });
+    function toggle(id, key) {
+      $(id).addEventListener('change', function (e) { state[key] = e.target.checked; state.shown = PAGE; state.focus = null; renderChips(); renderKinds(); renderFeed(); });
+    }
+    toggle('only-watch', 'onlyWatch'); toggle('show-insider', 'showInsider'); toggle('only-new', 'onlyNew');
+    state.tr = read('otsevo.tr') === '1' && trSupported();
+    ['tr-feed', 'tr-main'].forEach(function (id) {
+      $(id).checked = state.tr;
+      $(id).addEventListener('change', function (e) {
+        var on = e.target.checked;
+        if (on && !trSupported()) {
+          e.target.checked = false;
+          $('tr-note-feed').textContent = $('tr-note-main').textContent = t('tr_unsupported');
+          return;
+        }
+        state.tr = on; store('otsevo.tr', on ? '1' : '0');
+        $('tr-feed').checked = $('tr-main').checked = on;
+        renderFeed(); renderMain();
+      });
+    });
+    $('more').addEventListener('click', function () { state.shown += PAGE; renderFeed(); });
+    $('reset').addEventListener('click', function () {
+      state.market_f = 'all'; state.kind = 'all'; state.q = ''; state.onlyWatch = false; state.onlyNew = false; state.shown = PAGE; state.focus = null; state.dir = 'all';
+      $('q').value = ''; $('only-watch').checked = false; $('only-new').checked = false;
+      writeHash('feed'); renderChips(); renderKinds(); renderFeed(); renderMain();
+    });
+    $('watch-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var inp = $('watch-input');
+      var v = inp.value.trim().toUpperCase().replace(/^\$/, '');
+      if (!/^[A-Z0-9.]{1,12}$/.test(v)) { inp.setCustomValidity(t('bad_ticker')); inp.reportValidity(); return; }
+      inp.setCustomValidity('');
+      if (state.watch.indexOf(v) === -1 && state.watch.length < 50) state.watch.push(v);
+      inp.value = '';
+      saveWatch(); renderWatch(); if (state.feed) { renderChips(); renderKinds(); renderFeed(); }
+    });
+    $('watch-input').addEventListener('input', function () { this.setCustomValidity(''); });
+
+    renderWatch();
+    load();
+    setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && state.feed && Date.now() - Date.parse(state.feed.generated_at) > REFRESH_MS) load();
+    });
+  });
+})();

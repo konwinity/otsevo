@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Отсево — лента событий рынка из официальных источников</title>
+<meta name="description" content="Бесплатная лента на русском: листинги и делистинги бирж, взломы DeFi, отчёты SEC, остановки торгов в США, решения регуляторов и центробанков. Только официальные источники, ссылка на оригинал у каждой записи.">
+<meta name="theme-color" content="#1A1A1D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Отсево">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Отсево — лента событий рынка из официальных источников">
+<meta property="og:description" content="Листинги, делистинги, взломы, отчёты SEC, остановки торгов, регуляторы. Бесплатно, со ссылкой на первоисточник.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Отсево — RSS" href="feed.xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=20261222j">
+<script src="theme.js?v=20261222j"></script>
+<script src="impact.js?v=20261222j" defer></script>
+<script src="app.js?v=20261222j" defer></script>
+<script src="config.js?v=20261222j" defer></script>
+<script src="account.js?v=20261222j" defer></script>
+<script src="tour.js?v=20261222j" defer></script>
+</head>
+<body>
+<a class="skip" href="#content" data-i18n="skip">К содержимому</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Отсево">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="#4E4E50"><circle cx="10" cy="10" r="1.8"/><circle cx="15" cy="10" r="1.8"/><circle cx="20" cy="10" r="1.8"/><circle cx="10" cy="15" r="1.8"/><circle cx="20" cy="15" r="1.8"/><circle cx="10" cy="20" r="1.8"/><circle cx="15" cy="20" r="1.8"/><circle cx="20" cy="20" r="1.8"/></g><circle cx="15" cy="15" r="2.6" fill="#C3073F"/></svg>
+      <b>отсево</b><small data-i18n="free">бесплатно</small>
+    </a>
+    <nav class="main" aria-label="Menu">
+      <a href="./" aria-current="page" data-i18n="nav_feed">Лента</a>
+      <a href="about.html" data-i18n="nav_about">Как это работает</a>
+      <a href="legal.html" data-i18n="nav_legal">Правила</a>
+      <select id="lang" aria-label="Язык / Język / Language">
+        <option value="ru">RU</option><option value="pl">PL</option><option value="en">EN</option>
+      </select>
+      <button class="btn" id="theme" type="button">Тёмная тема</button>
+      <button class="btn" id="tour-open" type="button" aria-label="Как пользоваться" title="Как пользоваться">?</button>
+      <button class="btn primary" id="acc-open" type="button" hidden>Войти</button>
+    </nav>
+  </div>
+</header>
+<dialog id="acc-dialog" aria-labelledby="acc-title">
+  <div class="acc-head"><h2 id="acc-title">Вход и синхронизация</h2><button class="btn" id="acc-close" type="button">Закрыть</button></div>
+  <div id="acc-body"></div>
+  <p id="acc-msg" class="acc-msg" role="status" aria-live="polite"></p>
+</dialog>
+
+<main id="content" class="wrap" tabindex="-1">
+  <section class="hero">
+    <h1 data-i18n="h1">Что произошло на рынке — из первоисточников</h1>
+    <p data-i18n="lead">Листинги и делистинги бирж, взломы DeFi, отчёты компаний в SEC, остановки торгов в США, решения регуляторов и центробанков.</p>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <p class="updated" id="updated" data-i18n="loading">Загружаем данные…</p>
+    <p class="updated" id="alert" hidden></p>
+    <p class="updated stale" id="error" hidden data-i18n="load_error">Не удалось загрузить данные.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Tabs">
+    <button type="button" role="tab" id="tab-main" aria-controls="panel-main" aria-selected="true" data-i18n="tab_main">Главное</button>
+    <button type="button" role="tab" id="tab-feed" aria-controls="panel-feed" aria-selected="false" tabindex="-1" data-i18n="tab_feed">Лента событий</button>
+    <button type="button" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="false" tabindex="-1" data-i18n="tab_market">Рынок крипты</button>
+    <button type="button" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1" data-i18n="tab_calendar">Календарь ЦБ</button>
+    <button type="button" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-i18n="tab_sources">Источники</button>
+  </div>
+
+  <section class="panel" id="panel-main" role="tabpanel" aria-labelledby="tab-main">
+    <p class="note" data-i18n="main_note"></p>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="tr-main"> <span data-i18n="tr_toggle">Перевод заголовков</span></label>
+      <span class="muted" id="tr-note-main" class="tr-note" aria-live="polite"></span>
+    </div>
+    <div class="row" id="dirs-main" role="group" data-i18n-label="dir_label" aria-label="Типичная реакция цены на такие события"></div>
+    <div id="main-list"></div>
+  </section>
+
+  <section class="panel" id="panel-feed" role="tabpanel" aria-labelledby="tab-feed" hidden>
+    <div class="filters">
+      <div class="row" id="markets"></div>
+      <div class="row" id="dirs-feed" role="group" data-i18n-label="dir_label" aria-label="Типичная реакция цены на такие события"></div>
+      <div class="row">
+        <input type="search" id="q" data-i18n-ph="search_ph" data-i18n-label="search_label" placeholder="Поиск" aria-label="Поиск" autocomplete="off" spellcheck="false">
+        <select id="kind" data-i18n-label="kind_label" aria-label="Тип события"></select>
+        <button type="button" class="btn" id="reset" data-i18n="reset">Сбросить</button>
+      </div>
+      <div class="row">
+        <div class="watch">
+          <span data-i18n="my_list">Мой список:</span>
+          <span id="watchlist" class="row"></span>
+          <form id="watch-form" autocomplete="off">
+            <input type="text" id="watch-input" placeholder="BTC, NVDA…" data-i18n-label="add_label" aria-label="Добавить тикер" maxlength="12" spellcheck="false">
+            <button type="submit" class="btn" data-i18n="add">Добавить</button>
+          </form>
+        </div>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="only-watch"> <span data-i18n="only_watch">Только мой список</span></label>
+        <label class="check"><input type="checkbox" id="only-new"> <span data-i18n="only_new">Только новое</span></label>
+        <label class="check"><input type="checkbox" id="show-insider"> <span data-i18n="show_insider">Показывать Форму 4</span></label>
+        <label class="check"><input type="checkbox" id="tr-feed"> <span data-i18n="tr_toggle">Перевод заголовков</span></label>
+        <span class="muted" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <p class="muted tr-note" id="tr-note-feed" aria-live="polite"></p>
+    <div id="feed"></div>
+    <button type="button" class="btn more" id="more" hidden data-i18n="more">Показать ещё</button>
+    <p class="note" data-i18n="watch_note"></p>
+  </section>
+
+  <section class="panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market" hidden>
+    <h2 data-i18n="spikes_h">Всплески объёма за последний час</h2>
+    <p class="note" data-i18n="spikes_note"></p>
+    <div id="spikes"></div>
+    <h2 data-i18n="top25">Топ-25 монет по капитализации</h2>
+    <div id="coins"></div>
+    <p class="note" id="market-updated"></p>
+    <p class="note">Data provided by <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer">CoinGecko</a>. Candles: <a href="https://docs.cdp.coinbase.com/exchange/" target="_blank" rel="noopener noreferrer">Coinbase Exchange public API</a>.</p>
+  </section>
+
+  <section class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+    <h2 data-i18n="cal_h">Ближайшие заседания ФРС и ЕЦБ</h2>
+    <p class="note" data-i18n="cal_note"></p>
+    <div id="calendar"></div>
+  </section>
+
+  <section class="panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+    <h2 data-i18n="src_h">Откуда данные и всё ли работает</h2>
+    <p class="note" data-i18n="src_note"></p>
+    <div id="sources"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Links">
+      <a href="about.html" data-i18n="f_about">Как это работает</a>
+      <a href="about.html#sources" data-i18n="f_sources">Список источников</a>
+      <a href="legal.html" data-i18n="f_legal">Правила и конфиденциальность</a>
+      <a href="legal.html#contact" data-i18n="f_contact">Контакт</a>
+      <a href="feed.xml" data-i18n="f_rss">RSS</a>
+    </nav>
+    <p data-i18n="disclaimer">Отсево — бесплатный информационный сервис. Не инвестиционная рекомендация.</p>
+    <p lang="pl">Rynek kryptoaktywów jest wysoce ryzykowny. Serwis ma charakter wyłącznie informacyjny i nie stanowi rekomendacji inwestycyjnej.</p>
+  </div>
+</footer>
+</body>
+</html>

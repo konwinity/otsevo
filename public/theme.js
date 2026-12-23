@@ -1,0 +1,38 @@
+// Theme: saved choice, else system preference. Loaded in <head> to avoid a flash.
+(function () {
+  // Clickjacking fallback for hosts that ignore _headers (GitHub Pages): never render inside a frame.
+  if (window.self !== window.top) {
+    document.documentElement.style.display = 'none';
+    try { window.top.location = window.self.location.href; } catch (e) { /* cross-origin top: stay hidden */ }
+    return;
+  }
+  var TEXT = {
+    ru: ['Тёмная тема', 'Светлая тема'], pl: ['Ciemny motyw', 'Jasny motyw'], en: ['Dark theme', 'Light theme']
+  };
+  var t = null;
+  try { t = localStorage.getItem('otsevo.theme'); } catch (e) { /* storage blocked */ }
+  if (t !== 'light' && t !== 'dark') {
+    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+  function paint() {
+    var b = document.getElementById('theme');
+    if (!b) return;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var words = TEXT[document.documentElement.lang] || TEXT.ru;
+    b.textContent = dark ? words[1] : words[0];
+    b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  document.addEventListener('otsevo:lang', paint);
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('theme');
+    if (!b) return;
+    paint();
+    b.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('otsevo.theme', next); } catch (e) { /* ignore */ }
+      paint();
+    });
+  });
+})();

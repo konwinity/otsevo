@@ -1,0 +1,7 @@
+/* Otsevo — public site config. Filled by tools/set_supabase.py (do not edit by hand).
+   The Supabase "anon"/publishable key is public by design: access is limited by Row Level Security
+   (supabase/schema.sql). Never put the service_role / secret key here. Empty values = accounts off. */
+window.OTSEVO_CONFIG = Object.freeze({
+  supabaseUrl: '',
+  supabaseAnonKey: ''
+});
