@@ -66,3 +66,26 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4
+
+  # GitHub's free cron is unreliable (runs are delayed for hours or dropped, worst on new repositories).
+  # So every run schedules the next one itself: wait ~13 min, then start this workflow again.
+  # Runs triggered with GITHUB_TOKEN via workflow_dispatch are allowed to start new runs.
+  # The cron above stays as a backup that restarts the chain if it ever breaks.
+  next:
+    needs: [build, deploy]
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: write
+    steps:
+      - name: Wait, then start the next update (only if no other run is already queued)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sleep 780
+          busy=$(gh run list --workflow update.yml --limit 20 --json status,databaseId \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status != \"completed\")] | length")
+          if [ "$busy" -gt 0 ]; then echo "Another run is already queued or running; not chaining."; exit 0; fi
+          gh workflow run update.yml --ref main
