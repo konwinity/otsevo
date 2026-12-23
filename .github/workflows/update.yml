@@ -1,5 +1,5 @@
 # Free hosting: GitHub Pages + GitHub Actions (public repository => no cost).
-# Every 15 minutes: collect data from official sources and publish site/public.
+# Every 15 minutes (at :07/:22/:37/:52): collect data from official sources and publish site/public.
 # Setup (once): repository Settings -> Pages -> Source: "GitHub Actions".
 # Optional: Settings -> Secrets and variables -> Actions -> Variables:
 #   PREV_URL        the site address, e.g. https://<user>.github.io/<repo>  (keeps data of a source that is down,
@@ -11,7 +11,7 @@ name: update-site
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"  # off the :00/:15 rush, when GitHub drops scheduled runs
   workflow_dispatch:
   push:
     branches: [main]
