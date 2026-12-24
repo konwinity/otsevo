@@ -2,6 +2,6 @@
    The Supabase "anon"/publishable key is public by design: access is limited by Row Level Security
    (supabase/schema.sql). Never put the service_role / secret key here. Empty values = accounts off. */
 window.OTSEVO_CONFIG = Object.freeze({
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://wggzxsxjokjauubuhrhi.supabase.co',
+  supabaseAnonKey: 'sb_publishable_GGr21B-Wgu5_5eMryy_y5Q_X_oyyj4i'
 });
