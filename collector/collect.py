@@ -635,9 +635,22 @@ def parse_knf(page: str):
 
 
 def src_knf():
+    """Official KNF news RSS first (stable); the HTML list (now rendered by JavaScript) is only a fallback."""
+    rss_err = None
+    try:
+        out = []
+        for title, link, dt, _ in list(rss_items(fetch_xml("https://www.knf.gov.pl/api/rss")))[:30]:
+            if dt and title.strip() and link.startswith("https://www.knf.gov.pl/"):
+                enf = bool(KNF_ENF.search(title))
+                out.append(item("knf", dt, "reg", "enforcement" if enf else "regulator",
+                                tr("knf_enf" if enf else "knf"), title, link, []))
+        if out:
+            return out
+    except Exception as e:  # noqa: BLE001 - fall back to the HTML list below
+        rss_err = type(e).__name__
     rows = parse_knf(fetch_text("https://www.knf.gov.pl/komunikacja/komunikaty"))
     if not rows:
-        raise RuntimeError("KNF: page format changed, no items parsed")
+        raise RuntimeError(f"KNF: RSS ({rss_err or 'empty'}) and page both gave no items")
     out = []
     for aid, title, dt in rows:
         enf = bool(KNF_ENF.search(title))
