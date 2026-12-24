@@ -1,7 +1,7 @@
 # Used only if the site is hosted on Cloudflare Pages or Netlify (GitHub Pages ignores this file;
-# the same CSP is also set by <meta> in every page). No inline scripts, no third-party requests.
+# the same CSP is also set by <meta> in every page). No inline scripts; the only third-party request is the cookieless GoatCounter pixel (stats.js).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://wggzxsxjokjauubuhrhi.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://otsevo.goatcounter.com; font-src 'self'; connect-src 'self' https://wggzxsxjokjauubuhrhi.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

@@ -18,7 +18,7 @@ PORT = int(os.environ.get("PORT", "8080"))
 EVERY = 15 * 60
 
 HEADERS = {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://otsevo.goatcounter.com; font-src 'self'; "
                                "connect-src 'self' https://wggzxsxjokjauubuhrhi.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; "
                                "frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
     "X-Content-Type-Options": "nosniff",
