@@ -39,6 +39,9 @@ jobs:
           PREV_URL: ${{ vars.PREV_URL }}
           SITE_URL: ${{ vars.PREV_URL }}
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          # optional: Reddit for the «Обсуждают» section (free app at reddit.com/prefs/apps, type "script")
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
         run: python -I collector/collect.py --out public/data
       - name: Check output before publishing
         run: |

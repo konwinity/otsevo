@@ -484,6 +484,33 @@ def src_cftc():
     return out
 
 
+def src_deribit():
+    d = fetch_json("https://www.deribit.com/api/v2/public/get_announcements?count=30")
+    out = []
+    for a in d["result"]:
+        title = re.sub(r"^[^\w(]+", "", a.get("title") or "").strip()  # drop leading emoji like "🚨 "
+        if not title or is_promo(title):
+            continue
+        out.append(ex_item("deribit", from_ms(a["publication_timestamp"]), title,
+                           "https://www.deribit.com/kb/announcements", classify_exchange(title)))
+    return out
+
+
+def src_sec_susp():
+    """SEC trading suspensions: the SEC stops trading in a stock for up to 10 days (usually suspected fraud)."""
+    root = fetch_xml("https://www.sec.gov/enforcement-litigation/trading-suspensions/rss", SEC_UA or GENERIC_UA)
+    out = []
+    for title, link, dt, _ in list(rss_items(root))[:25]:
+        if dt and title.strip():
+            out.append(item("sec_susp", dt, "us", "halt", tr("sec_susp"), title, link, tickers_in(title), impact="halt"))
+    return out
+
+
+DOJ_MARKET = (r"crypto|virtual currenc|digital asset|bitcoin|stablecoin|securities fraud|insider trading|"
+              r"market manipulation|pump.and.dump|ponzi|investment fraud|money transmitting|exchange founder")
+FINMA_KEEP = r"crypto|stablecoin|token|enforcement|proceedings|licen[cs]e|bank|insurance|ubs|warning"
+
+
 # =========================================================================== more exchanges
 def src_kucoin():
     out = []
@@ -506,9 +533,12 @@ def src_bitget():
     out = []
     for ann_type in ("coin_listings", "symbol_delisting", "maintenance_system_updates"):
         d = fetch_json(f"https://api.bitget.com/api/v2/public/annoucements?language=en_US&annType={ann_type}")
-        for a in d.get("data", []):
-            title = a["annTitle"]
-            if is_promo(title) or re.search(r"copy trad", title, re.I):
+        data = d.get("data") or []
+        if isinstance(data, dict):  # since 2026-12: {"data": {"list": [...]}}
+            data = data.get("list") or []
+        for a in data:
+            title = re.sub(r"^【[^】]*】\s*", "", a["annTitle"])
+            if is_promo(title) or re.search(r"copy trad|[\u4e00-\u9fff]", title, re.I):  # copy trading; Chinese-only notices
                 continue
             guess = classify_exchange(title)
             if ann_type == "coin_listings":
@@ -518,7 +548,7 @@ def src_bitget():
                     else ("delisting", "delisting")
             else:
                 kk = ("exchange", "deposit") if re.search(r"deposit|withdraw", title, re.I) else guess
-            out.append(ex_item("bitget", from_ms(int(a["cTime"])), title, a.get("annUrl"), kk))
+            out.append(ex_item("bitget", from_ms(int(a.get("cTime") or a["createdTime"])), title, a.get("annUrl"), kk))
     return out
 
 
@@ -1079,6 +1109,12 @@ FEED_SOURCES = [
                   r"^(?!.*enforcement action)")),
     ("ecb", "https://www.ecb.europa.eu/press/pr/html/index.en.html",
      rss_source("ecb", "https://www.ecb.europa.eu/rss/press.html", "macro", "macro", "ecb")),
+    ("deribit", "https://www.deribit.com/kb/announcements", src_deribit),
+    ("sec_susp", "https://www.sec.gov/enforcement-litigation/trading-suspensions", src_sec_susp),
+    ("finma", "https://www.finma.ch/en/news/",
+     filtered_rss("finma", "https://www.finma.ch/en/rss/news/", "reg", "regulator", "finma", FINMA_KEEP)),
+    ("doj", "https://www.justice.gov/news",
+     filtered_rss("doj", "https://www.justice.gov/news/rss?type=press_release&m=1", "reg", "enforcement", "doj", DOJ_MARKET)),
 ]
 MARKET_SOURCES = [
     ("coinbase", "https://exchange.coinbase.com/", src_spikes),
@@ -1383,9 +1419,21 @@ def run(out_dir: str) -> int:
         prev_market = {}
 
     jobs = [(s, "feed") for s in FEED_SOURCES] + [(s, "market") for s in MARKET_SOURCES]
-    results = {}
+    try:
+        import buzz  # unofficial "being discussed" layer; never allowed to break the official feed
+        buzz_jobs = buzz.fetchers()
+    except Exception as e:  # noqa: BLE001
+        buzz, buzz_jobs = None, []
+        print(f"  WARN buzz disabled: {e}")
+    results, buzz_results = {}, {}
     with cf.ThreadPoolExecutor(max_workers=8) as ex:
         futs = {ex.submit(s[2]): s[0] for s, _ in jobs}
+        bfuts = {ex.submit(fn): sid for sid, fn in buzz_jobs}
+        for fut in cf.as_completed(bfuts):
+            try:
+                buzz_results[bfuts[fut]] = ("ok", fut.result(), None)
+            except Exception as e:  # noqa: BLE001
+                buzz_results[bfuts[fut]] = ("error", None, f"{type(e).__name__}: {e}"[:300])
         for fut in cf.as_completed(futs):
             sid = futs[fut]
             try:
@@ -1453,6 +1501,12 @@ def run(out_dir: str) -> int:
     write_json(out_dir, "market.json", market)
     write_json(out_dir, "status.json", {"generated_at": iso(NOW), "sources": status})
     write_file(os.path.dirname(out_dir), "feed.xml", build_rss(feed, os.environ.get("SITE_URL", "").strip()))
+    if buzz:
+        try:
+            bstat = buzz.run(out_dir, buzz_results, feed, NOW)
+            print(f"  buzz: sources_ok={sum(1 for s in bstat if s['ok'])}/{len(bstat)}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  WARN buzz failed: {type(e).__name__}: {e}"[:300])
 
     ok = sum(1 for s in status if s["ok"])
     gha = os.environ.get("GITHUB_ACTIONS") == "true"

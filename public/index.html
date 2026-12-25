@@ -22,14 +22,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Отсево — RSS" href="feed.xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=20261224a">
-<script src="theme.js?v=20261224a"></script>
+<link rel="stylesheet" href="style.css?v=20261225a">
+<script src="theme.js?v=20261225a"></script>
 <script src="stats.js?v=20261225a" defer></script>
-<script src="impact.js?v=20261224a" defer></script>
-<script src="app.js?v=20261224a" defer></script>
-<script src="config.js?v=20261224a" defer></script>
-<script src="account.js?v=20261224a" defer></script>
-<script src="tour.js?v=20261224a" defer></script>
+<script src="impact.js?v=20261225a" defer></script>
+<script src="app.js?v=20261225a" defer></script>
+<script src="config.js?v=20261225a" defer></script>
+<script src="account.js?v=20261225a" defer></script>
+<script src="tour.js?v=20261225a" defer></script>
 </head>
 <body>
 <a class="skip" href="#content" data-i18n="skip">К содержимому</a>
@@ -70,6 +70,7 @@
 
   <div class="tabs" role="tablist" aria-label="Tabs">
     <button type="button" role="tab" id="tab-main" aria-controls="panel-main" aria-selected="true" data-i18n="tab_main">Главное</button>
+    <button type="button" role="tab" id="tab-buzz" aria-controls="panel-buzz" aria-selected="false" tabindex="-1" data-i18n="tab_buzz">Обсуждают</button>
     <button type="button" role="tab" id="tab-feed" aria-controls="panel-feed" aria-selected="false" tabindex="-1" data-i18n="tab_feed">Лента событий</button>
     <button type="button" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="false" tabindex="-1" data-i18n="tab_market">Рынок крипты</button>
     <button type="button" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1" data-i18n="tab_calendar">Календарь ЦБ</button>
@@ -84,6 +85,11 @@
     </div>
     <div class="row" id="dirs-main" role="group" data-i18n-label="dir_label" aria-label="Типичная реакция цены на такие события"></div>
     <div id="main-list"></div>
+  </section>
+
+  <section class="panel" id="panel-buzz" role="tabpanel" aria-labelledby="tab-buzz" hidden>
+    <p class="note" id="buzz-note"></p>
+    <div id="buzz-list"></div>
   </section>
 
   <section class="panel" id="panel-feed" role="tabpanel" aria-labelledby="tab-feed" hidden>
@@ -139,6 +145,7 @@
     <h2 data-i18n="src_h">Откуда данные и всё ли работает</h2>
     <p class="note" data-i18n="src_note"></p>
     <div id="sources"></div>
+    <div id="buzz-sources"></div>
   </section>
 </main>
 

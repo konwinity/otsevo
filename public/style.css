@@ -236,3 +236,10 @@ dialog.tour p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; }
 input[type="search"], input[type="text"], select, .acc-field input { border-radius: 0; }
 /* clip-path would hide the keyboard focus ring */
 .chip:focus-visible, .btn:focus-visible, #lang:focus-visible, .tag:focus-visible, .card .score a:focus-visible, .card .meta a.trade:focus-visible { clip-path: none; }
+
+/* «Обсуждают»: unofficial stories reported by several independent outlets */
+.card .buzz-src { list-style: none; margin: 6px 0 0; padding: 0; font-size: 14px; display: grid; gap: 4px; }
+.card .buzz-src li { overflow-wrap: anywhere; }
+.card .buzz-src b { font-weight: 600; }
+.card .buzz-off { margin-top: 8px; font-size: 13px; color: var(--muted); padding: 6px 10px; border-left: 3px solid var(--line); border-radius: 0 8px 8px 0; overflow-wrap: anywhere; }
+.card .buzz-off.yes { border-left-color: var(--accent); color: var(--text); }
