@@ -15,6 +15,11 @@
     t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   document.documentElement.setAttribute('data-theme', t);
+  // The feed requires an account: without a saved session the page shows the sign-in screen
+  // (account.js lifts the gate if accounts are not configured, so the site never locks everyone out).
+  var signed = null;
+  try { signed = localStorage.getItem('otsevo.session'); } catch (e) { /* storage blocked */ }
+  if (!signed) document.documentElement.classList.add('gated');
   function paint() {
     var b = document.getElementById('theme');
     if (!b) return;

@@ -12,21 +12,21 @@
   // Note: tokens live in localStorage. Publish on a custom domain (not a shared *.github.io origin) once accounts are on.
 
   var TXT = {
-    ru: { login: 'Войти', account: 'Аккаунт', title: 'Вход и синхронизация', intro: 'Аккаунт нужен только чтобы «Мой список» и настройки были одинаковыми на всех устройствах. Пароля нет: мы пришлём код на почту.',
+    ru: { login: 'Войти', account: 'Аккаунт', title: 'Вход и синхронизация', intro: 'Вход нужен, чтобы пользоваться лентой. Пароля нет: мы пришлём код на почту. «Мой список» и настройки будут одинаковыми на всех ваших устройствах.',
       email: 'Почта', send: 'Получить код', code: 'Код из письма', verify: 'Войти', consent: 'Я согласен(а) с правилами и политикой конфиденциальности',
       sent: 'Код отправлен. Проверьте почту (и папку «Спам»).', bad_email: 'Введите корректную почту', bad_code: 'Неверный или просроченный код',
       need_consent: 'Нужно согласие с правилами', fail: 'Не получилось. Попробуйте позже.', rate: 'Слишком много попыток. Подождите немного.',
       signed: 'Вы вошли как ', plan: 'Тариф: ', free: 'бесплатный', synced: 'Настройки синхронизированы', logout: 'Выйти',
       del: 'Удалить аккаунт', del_confirm: 'Удалить аккаунт и сохранённые настройки без возможности восстановления? Нажмите ещё раз для подтверждения.',
       deleted: 'Аккаунт удалён', close: 'Закрыть' },
-    pl: { login: 'Zaloguj', account: 'Konto', title: 'Logowanie i synchronizacja', intro: 'Konto służy tylko do tego, by „Moja lista” i ustawienia były takie same na wszystkich urządzeniach. Bez hasła: wyślemy kod e-mailem.',
+    pl: { login: 'Zaloguj', account: 'Konto', title: 'Logowanie i synchronizacja', intro: 'Logowanie jest potrzebne, by korzystać z kanału. Bez hasła: wyślemy kod e-mailem. „Moja lista” i ustawienia będą takie same na wszystkich urządzeniach.',
       email: 'E-mail', send: 'Wyślij kod', code: 'Kod z e-maila', verify: 'Zaloguj', consent: 'Akceptuję regulamin i politykę prywatności',
       sent: 'Kod wysłany. Sprawdź pocztę (i folder „Spam”).', bad_email: 'Podaj poprawny e-mail', bad_code: 'Błędny lub wygasły kod',
       need_consent: 'Wymagana zgoda na regulamin', fail: 'Nie udało się. Spróbuj później.', rate: 'Zbyt wiele prób. Odczekaj chwilę.',
       signed: 'Zalogowano jako ', plan: 'Plan: ', free: 'darmowy', synced: 'Ustawienia zsynchronizowane', logout: 'Wyloguj',
       del: 'Usuń konto', del_confirm: 'Usunąć konto i zapisane ustawienia bez możliwości przywrócenia? Kliknij ponownie, aby potwierdzić.',
       deleted: 'Konto usunięte', close: 'Zamknij' },
-    en: { login: 'Sign in', account: 'Account', title: 'Sign in and sync', intro: 'An account only keeps “My list” and settings the same on all your devices. No password: we e-mail you a code.',
+    en: { login: 'Sign in', account: 'Account', title: 'Sign in and sync', intro: 'Sign in to use the feed. No password: we e-mail you a code. “My list” and settings stay the same on all your devices.',
       email: 'E-mail', send: 'Get code', code: 'Code from the e-mail', verify: 'Sign in', consent: 'I agree to the terms and privacy policy',
       sent: 'Code sent. Check your inbox (and spam).', bad_email: 'Enter a valid e-mail', bad_code: 'Wrong or expired code',
       need_consent: 'Please accept the terms', fail: 'Something went wrong. Try again later.', rate: 'Too many attempts. Please wait.',
@@ -212,8 +212,8 @@
         if (!saveSession(s)) throw new Error('auth');
         // signed in: sync problems below are not "wrong code"
         return pull().then(function (changed) {
-          return push().then(function () { startSync(); if (changed) location.reload(); else { render(); say(t('synced')); } });
-        }).catch(function () { startSync(); render(); say(t('fail'), true); });
+          return push().then(function () { location.reload(); });
+        }).catch(function () { location.reload(); });  // signed in anyway: open the feed, sync retries later
       }, function (e) { say(e && e.message === 'rate' ? t('rate') : t('bad_code'), true); });
   }
   function logout() {
@@ -232,19 +232,26 @@
       if (!s) throw new Error('nosession');
       return api('/rest/v1/rpc/delete_me', { method: 'POST', body: {} }, s.access_token).then(function () {
         forgetLocal(); state.step = 'email'; render(); say(t('deleted'));
+        setTimeout(function () { location.reload(); }, 1500);
       });
     }).catch(function (e) { say(errText(e), true); });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    if (!BASE || !KEY || typeof fetch !== 'function') return;  // accounts not configured: no button at all
+    var root = document.documentElement;
+    function ungate() { root.classList.remove('gated'); }
+    if (!BASE || !KEY || typeof fetch !== 'function') return ungate();  // accounts not configured: never lock the site
     var open = $('acc-open'); dlg = $('acc-dialog'); msg = $('acc-msg'); body = $('acc-body');
-    if (!open || !dlg || typeof dlg.showModal !== 'function') return;
+    if (!open || !dlg || typeof dlg.showModal !== 'function') return ungate();
+    function openLogin() { render(); say(''); dlg.showModal(); var i = $('acc-email'); if (i) i.focus(); }
+    var gb = document.querySelectorAll('[data-login]');
+    for (var g = 0; g < gb.length; g++) gb[g].addEventListener('click', openLogin);
     open.hidden = false;
-    open.addEventListener('click', function () { render(); say(''); dlg.showModal(); });
+    open.addEventListener('click', openLogin);
     $('acc-close').addEventListener('click', function () { dlg.close(); });
     $('lang').addEventListener('change', function () { setTimeout(render, 0); });
     render();
+    if (!session()) root.classList.add('gated');  // session dropped (expired / signed out in another tab)
     if (session()) {
       pull().then(function (changed) { if (changed) location.reload(); else render(); }).catch(function () { /* offline */ });
       startSync();

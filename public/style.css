@@ -360,3 +360,14 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
   #panel-feed > .filters .watch form { min-width: 0; }
   #panel-feed > .filters .watch input { min-width: 0; }
 }
+
+/* sign-in gate: the feed requires an account (html.gated is set in theme.js before first paint) */
+.gate { display: none; }
+.gated .gate { display: block; max-width: 620px; margin: 20px 0 48px; padding: 22px 22px 18px; background: var(--surface); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-strong); border-radius: 0 14px 14px 0; box-shadow: var(--shadow-1); }
+.gate h2 { margin: 0 0 10px; font-size: 22px; }
+.gate ul { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 4px; }
+.gate p { margin: 0 0 14px; font-size: 14.5px; }
+.gate-btn { min-height: 48px; padding: 12px 22px; font-size: 16px; font-weight: 600; }
+.gate-legal { margin: 14px 0 0 !important; font-size: 13px !important; }
+.gated .tabs, .gated .panel, .gated #stats, .gated #updated, .gated #alert, .gated #since, .gated #error, .gated #intro, .gated #tour-open { display: none !important; }
