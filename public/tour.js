@@ -7,11 +7,11 @@
     ru: { help: 'Как пользоваться', next: 'Далее', back: 'Назад', skip: 'Пропустить', end: 'Понятно', of: ' из ',
       steps: [
         ['Добро пожаловать в Отсево', 'Здесь события рынка только из официальных источников: биржи, SEC, центробанки, регуляторы. Несколько коротких шагов — и всё понятно.'],
-        ['«Главное»', 'Самые важные события за 14 дней (важность 90+). Начинайте отсюда, если времени мало.'],
+        ['«Важное»', 'Самые важные события за 14 дней (важность 90+). Начинайте отсюда, если времени мало.'],
         ['Карточка события', 'Сверху тип события и оценка важности. Ниже оригинальный заголовок и блок «К чему может привести» — общее пояснение для такого типа событий.'],
         ['Стрелка — типичная реакция', '↑ обычно вверх, ↓ обычно вниз, ↕ возможен резкий ход: типичная реакция рынка на такой тип события, не прогноз и не совет. Внизу карточки — источник, тикеры, страница актива и кнопка «Поделиться».'],
         ['Фильтры по направлению', 'Оставьте только события, после которых цена обычно растёт, падает или резко двигается.'],
-        ['Вся лента и «Мой список»', 'Во вкладке «Лента событий» — всё подряд, поиск и фильтры. Добавьте свои тикеры (BTC, NVDA…) в «Мой список», и их события будут подсвечены.'],
+        ['Вся лента и «Мой список»', 'Во вкладке «Всё подряд» — всё подряд, поиск и фильтры. Добавьте свои тикеры (BTC, NVDA…) в «Мой список», и их события будут подсвечены.'],
         ['Язык, тема и перевод', 'Язык и тема — вверху справа. «Перевод заголовков» переводит корейские и английские заголовки прямо в браузере. Обучение можно открыть снова кнопкой «?».']
       ] },
     pl: { help: 'Jak korzystać', next: 'Dalej', back: 'Wstecz', skip: 'Pomiń', end: 'Rozumiem', of: ' z ',
@@ -21,7 +21,7 @@
         ['Karta zdarzenia', 'U góry typ zdarzenia i ocena ważności. Niżej oryginalny tytuł i blok „Do czego może prowadzić” — ogólne wyjaśnienie dla tego typu zdarzeń.'],
         ['Strzałka — typowa reakcja', '↑ zwykle w górę, ↓ zwykle w dół, ↕ możliwy gwałtowny ruch: typowa reakcja rynku na taki typ zdarzenia, nie prognoza ani porada. Na dole karty — źródło, tickery, strona aktywa i przycisk „Udostępnij”.'],
         ['Filtry kierunku', 'Zostaw tylko zdarzenia, po których cena zwykle rośnie, spada lub gwałtownie się porusza.'],
-        ['Cały kanał i „Moja lista”', 'W zakładce „Kanał zdarzeń” jest wszystko, wyszukiwarka i filtry. Dodaj swoje tickery (BTC, NVDA…) do „Mojej listy”, a ich zdarzenia będą podświetlone.'],
+        ['Cały kanał i „Moja lista”', 'W zakładce „Wszystko” jest wszystko, wyszukiwarka i filtry. Dodaj swoje tickery (BTC, NVDA…) do „Mojej listy”, a ich zdarzenia będą podświetlone.'],
         ['Język, motyw i tłumaczenie', 'Język i motyw — w prawym górnym rogu. „Tłumaczenie tytułów” tłumaczy tytuły w przeglądarce. Samouczek otworzysz ponownie przyciskiem „?”.']
       ] },
     en: { help: 'How to use', next: 'Next', back: 'Back', skip: 'Skip', end: 'Got it', of: ' of ',
@@ -31,7 +31,7 @@
         ['An event card', 'On top: event type and importance score. Below: the original title and “What it may lead to” — a general note for this type of event.'],
         ['The arrow is the typical reaction', '↑ usually up, ↓ usually down, ↕ sharp move possible: the typical market reaction to this type of event, not a forecast or advice. At the bottom of the card: source, tickers, asset page and a “Share” button.'],
         ['Direction filters', 'Keep only events after which the price usually rises, falls or moves sharply.'],
-        ['Full feed and “My list”', 'The “Event feed” tab has everything, with search and filters. Add your tickers (BTC, NVDA…) to “My list” to highlight their events.'],
+        ['Full feed and “My list”', 'The “Everything” tab has everything, with search and filters. Add your tickers (BTC, NVDA…) to “My list” to highlight their events.'],
         ['Language, theme, translation', 'Language and theme are top right. “Translate titles” translates titles inside your browser. Reopen this tour with the “?” button.']
       ] }
   };

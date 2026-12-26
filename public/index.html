@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Отсево">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Рынок без слухов: события из первоисточников">
+<meta property="og:title" content="Отсево — отсеиваем шум, оставляем факты">
 <meta property="og:description" content="Крипта и акции США в одной бесплатной ленте: листинги, делистинги, взломы, SEC, центробанки. Ссылка на оригинал у каждой записи. Не инвестиционная рекомендация.">
 <meta property="og:url" content="https://otsevo.com/">
 <meta property="og:image" content="https://otsevo.com/og.png">
@@ -24,14 +24,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Отсево — RSS" href="feed.xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=20261226a">
-<script src="theme.js?v=20261226a"></script>
-<script src="stats.js?v=20261226a" defer></script>
-<script src="impact.js?v=20261226a" defer></script>
-<script src="app.js?v=20261226a" defer></script>
-<script src="config.js?v=20261226a" defer></script>
-<script src="account.js?v=20261226a" defer></script>
-<script src="tour.js?v=20261226a" defer></script>
+<link rel="stylesheet" href="style.css?v=20261226b">
+<script src="theme.js?v=20261226b"></script>
+<script src="stats.js?v=20261226b" defer></script>
+<script src="impact.js?v=20261226b" defer></script>
+<script src="app.js?v=20261226b" defer></script>
+<script src="config.js?v=20261226b" defer></script>
+<script src="account.js?v=20261226b" defer></script>
+<script src="tour.js?v=20261226b" defer></script>
 </head>
 <body>
 <a class="skip" href="#content" data-i18n="skip">К содержимому</a>
@@ -62,7 +62,7 @@
 
 <main id="content" class="wrap" tabindex="-1">
   <section class="hero">
-    <h1 data-i18n="h1">Рынок без слухов: события из первоисточников</h1>
+    <h1 data-i18n="h1">Отсеиваем шум — оставляем факты</h1>
     <p data-i18n="lead">Крипта и акции США: листинги, делистинги, взломы, остановки торгов, SEC и центробанки. У каждой записи — ссылка на оригинал.</p>
     <div class="intro" id="intro" hidden></div>
     <div class="stats" id="stats" aria-live="polite"></div>
@@ -73,11 +73,11 @@
   </section>
 
   <div class="tabs" role="tablist" aria-label="Tabs">
-    <button type="button" role="tab" id="tab-main" aria-controls="panel-main" aria-selected="true" data-i18n="tab_main">Главное</button>
-    <button type="button" role="tab" id="tab-buzz" aria-controls="panel-buzz" aria-selected="false" tabindex="-1" data-i18n="tab_buzz">Обсуждают</button>
-    <button type="button" role="tab" id="tab-feed" aria-controls="panel-feed" aria-selected="false" tabindex="-1" data-i18n="tab_feed">Лента событий</button>
-    <button type="button" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="false" tabindex="-1" data-i18n="tab_market">Рынок крипты</button>
-    <button type="button" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1" data-i18n="tab_calendar">Календарь ЦБ</button>
+    <button type="button" role="tab" id="tab-main" aria-controls="panel-main" aria-selected="true" data-i18n="tab_main">Важное</button>
+    <button type="button" role="tab" id="tab-feed" aria-controls="panel-feed" aria-selected="false" tabindex="-1" data-i18n="tab_feed">Всё подряд</button>
+    <button type="button" role="tab" id="tab-buzz" aria-controls="panel-buzz" aria-selected="false" tabindex="-1" data-i18n="tab_buzz">СМИ пишут</button>
+    <button type="button" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="false" tabindex="-1" data-i18n="tab_market">Объёмы и цены</button>
+    <button type="button" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1" data-i18n="tab_calendar">Заседания ЦБ</button>
     <button type="button" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-i18n="tab_sources">Источники</button>
   </div>
 
@@ -99,29 +99,34 @@
   <section class="panel" id="panel-feed" role="tabpanel" aria-labelledby="tab-feed" hidden>
     <div class="filters">
       <div class="row" id="markets"></div>
-      <div class="row" id="dirs-feed" role="group" data-i18n-label="dir_label" aria-label="Типичная реакция цены на такие события"></div>
       <div class="row">
         <input type="search" id="q" data-i18n-ph="search_ph" data-i18n-label="search_label" placeholder="Поиск" aria-label="Поиск" autocomplete="off" spellcheck="false">
-        <select id="kind" data-i18n-label="kind_label" aria-label="Тип события"></select>
-        <button type="button" class="btn" id="reset" data-i18n="reset">Сбросить</button>
       </div>
-      <div class="row">
-        <div class="watch">
-          <span data-i18n="my_list">Мой список:</span>
-          <span id="watchlist" class="row"></span>
-          <form id="watch-form" autocomplete="off">
-            <input type="text" id="watch-input" placeholder="BTC, NVDA…" data-i18n-label="add_label" aria-label="Добавить тикер" maxlength="12" spellcheck="false">
-            <button type="submit" class="btn" data-i18n="add">Добавить</button>
-          </form>
+      <details class="more-filters" id="more-filters">
+        <summary><span data-i18n="filters">Фильтры</span> <span class="n" id="f-count"></span></summary>
+        <div class="row" id="dirs-feed" role="group" data-i18n-label="dir_label" aria-label="Типичная реакция цены на такие события"></div>
+        <div class="row">
+          <select id="kind" data-i18n-label="kind_label" aria-label="Тип события"></select>
+          <button type="button" class="btn" id="reset" data-i18n="reset">Сбросить</button>
         </div>
-      </div>
-      <div class="row">
-        <label class="check"><input type="checkbox" id="only-watch"> <span data-i18n="only_watch">Только мой список</span></label>
-        <label class="check"><input type="checkbox" id="only-new"> <span data-i18n="only_new">Только новое</span></label>
-        <label class="check"><input type="checkbox" id="show-insider"> <span data-i18n="show_insider">Показывать Форму 4</span></label>
-        <label class="check"><input type="checkbox" id="tr-feed"> <span data-i18n="tr_toggle">Перевод заголовков</span></label>
-        <span class="muted" id="count" aria-live="polite"></span>
-      </div>
+        <div class="row">
+          <div class="watch">
+            <span data-i18n="my_list">Мой список:</span>
+            <span id="watchlist" class="row"></span>
+            <form id="watch-form" autocomplete="off">
+              <input type="text" id="watch-input" placeholder="BTC, NVDA…" data-i18n-label="add_label" aria-label="Добавить тикер" maxlength="12" spellcheck="false">
+              <button type="submit" class="btn" data-i18n="add">Добавить</button>
+            </form>
+          </div>
+        </div>
+        <div class="row checks">
+          <label class="check"><input type="checkbox" id="only-watch"> <span data-i18n="only_watch">Только мой список</span></label>
+          <label class="check"><input type="checkbox" id="only-new"> <span data-i18n="only_new">Только новое</span></label>
+          <label class="check"><input type="checkbox" id="show-insider"> <span data-i18n="show_insider">Показывать Форму 4</span></label>
+          <label class="check"><input type="checkbox" id="tr-feed"> <span data-i18n="tr_toggle">Перевод заголовков</span></label>
+        </div>
+      </details>
+      <span class="muted" id="count" aria-live="polite"></span>
     </div>
     <p class="muted tr-note" id="tr-note-feed" aria-live="polite"></p>
     <div id="feed"></div>

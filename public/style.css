@@ -324,3 +324,39 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
   #markets .chip { flex: 0 0 auto; }
 }
 @media (min-width: 561px) { .card time { padding-top: 1px; } }
+
+/* feed filters: collapsible block on phones, always open on wider screens (JS sets [open]) */
+.more-filters { display: flex; flex-direction: column; gap: 10px; }
+.more-filters[open] { display: flex; }
+.more-filters > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px;
+  border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; align-self: flex-start; }
+.more-filters > summary::-webkit-details-marker { display: none; }
+.more-filters > summary::after { content: "▾"; font-size: 12px; color: var(--muted); transition: transform .15s; }
+.more-filters[open] > summary::after { transform: rotate(180deg); }
+.more-filters > summary .n { color: var(--accent-strong); }
+.more-filters[open] > summary { margin-bottom: 10px; }
+#count { font-size: 13.5px; }
+@media (min-width: 769px) {
+  .more-filters > summary { display: none; }
+  .more-filters[open] > summary { margin: 0; }
+}
+/* wide screens: feed on the left, filters in a sticky sidebar */
+@media (min-width: 1024px) {
+  #panel-feed:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0 32px; align-items: start; }
+  #panel-feed > * { grid-column: 1; }
+  #panel-feed > .filters { grid-column: 2; grid-row: 1 / span 6; position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow-y: auto;
+    margin: 0; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; scrollbar-width: thin; }
+  #panel-feed > .filters .row { gap: 6px; }
+  #panel-feed > .filters input[type="search"], #panel-feed > .filters select { flex: 1 1 100%; }
+  #panel-feed > .filters .watch form { flex: 1 1 100%; }
+  #panel-feed > .filters .watch input { flex: 1; width: auto; }
+  #panel-feed > .filters .checks { flex-direction: column; align-items: flex-start; }
+  #panel-feed > .filters .chip { font-size: 13px; padding-left: 10px; padding-right: 10px; }
+  #panel-feed > .filters #markets { flex-wrap: wrap; }
+}
+@media (min-width: 1024px) {
+  #panel-feed > .filters { overflow-x: hidden; }
+  #panel-feed > .filters .row, #panel-feed > .filters .watch { width: 100%; min-width: 0; }
+  #panel-feed > .filters .watch form { min-width: 0; }
+  #panel-feed > .filters .watch input { min-width: 0; }
+}
