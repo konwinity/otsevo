@@ -20,8 +20,10 @@
     if (!b) return;
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     var words = TEXT[document.documentElement.lang] || TEXT.ru;
-    b.textContent = dark ? words[1] : words[0];
-    b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    // icon button: the label says what a click does
+    b.textContent = dark ? '\u2600' : '\u263E';
+    b.setAttribute('aria-label', dark ? words[1] : words[0]);
+    b.title = dark ? words[1] : words[0];
   }
   document.addEventListener('otsevo:lang', paint);
   document.addEventListener('DOMContentLoaded', function () {

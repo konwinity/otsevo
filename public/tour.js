@@ -1,4 +1,4 @@
-/* Otsevo — short first-visit tour. Shown once (localStorage otsevo.tour), replay with the "?" button.
+/* Otsevo — short tour. Opened by the "?" button or «Как читать карточки» (never starts by itself).
    Non-modal: the page stays visible, the current part is highlighted. */
 (function () {
   'use strict';
@@ -9,7 +9,7 @@
         ['Добро пожаловать в Отсево', 'Здесь события рынка только из официальных источников: биржи, SEC, центробанки, регуляторы. Несколько коротких шагов — и всё понятно.'],
         ['«Главное»', 'Самые важные события за 14 дней (важность 90+). Начинайте отсюда, если времени мало.'],
         ['Карточка события', 'Сверху тип события и оценка важности. Ниже оригинальный заголовок и блок «К чему может привести» — общее пояснение для такого типа событий.'],
-        ['Стрелка — это ещё и ссылка', '↑ обычно вверх, ↓ обычно вниз, ↕ возможен резкий ход: типичная реакция рынка, не прогноз. Нажмите на стрелку — откроется страница актива на бирже, откуда пришла новость (для акций — котировка).'],
+        ['Стрелка — типичная реакция', '↑ обычно вверх, ↓ обычно вниз, ↕ возможен резкий ход: типичная реакция рынка на такой тип события, не прогноз и не совет. Внизу карточки — источник, тикеры, страница актива и кнопка «Поделиться».'],
         ['Фильтры по направлению', 'Оставьте только события, после которых цена обычно растёт, падает или резко двигается.'],
         ['Вся лента и «Мой список»', 'Во вкладке «Лента событий» — всё подряд, поиск и фильтры. Добавьте свои тикеры (BTC, NVDA…) в «Мой список», и их события будут подсвечены.'],
         ['Язык, тема и перевод', 'Язык и тема — вверху справа. «Перевод заголовков» переводит корейские и английские заголовки прямо в браузере. Обучение можно открыть снова кнопкой «?».']
@@ -19,7 +19,7 @@
         ['Witaj w Otsevo', 'Tu są zdarzenia rynkowe wyłącznie z oficjalnych źródeł: giełdy, SEC, banki centralne, regulatorzy. Kilka krótkich kroków.'],
         ['„Najważniejsze”', 'Najważniejsze zdarzenia z 14 dni (ważność 90+). Zacznij tutaj, jeśli masz mało czasu.'],
         ['Karta zdarzenia', 'U góry typ zdarzenia i ocena ważności. Niżej oryginalny tytuł i blok „Do czego może prowadzić” — ogólne wyjaśnienie dla tego typu zdarzeń.'],
-        ['Strzałka to też link', '↑ zwykle w górę, ↓ zwykle w dół, ↕ możliwy gwałtowny ruch: typowa reakcja rynku, nie prognoza. Kliknij strzałkę — otworzy się strona aktywa na giełdzie, z której pochodzi wiadomość (dla akcji — notowania).'],
+        ['Strzałka — typowa reakcja', '↑ zwykle w górę, ↓ zwykle w dół, ↕ możliwy gwałtowny ruch: typowa reakcja rynku na taki typ zdarzenia, nie prognoza ani porada. Na dole karty — źródło, tickery, strona aktywa i przycisk „Udostępnij”.'],
         ['Filtry kierunku', 'Zostaw tylko zdarzenia, po których cena zwykle rośnie, spada lub gwałtownie się porusza.'],
         ['Cały kanał i „Moja lista”', 'W zakładce „Kanał zdarzeń” jest wszystko, wyszukiwarka i filtry. Dodaj swoje tickery (BTC, NVDA…) do „Mojej listy”, a ich zdarzenia będą podświetlone.'],
         ['Język, motyw i tłumaczenie', 'Język i motyw — w prawym górnym rogu. „Tłumaczenie tytułów” tłumaczy tytuły w przeglądarce. Samouczek otworzysz ponownie przyciskiem „?”.']
@@ -29,20 +29,23 @@
         ['Welcome to Otsevo', 'Market events from official sources only: exchanges, the SEC, central banks, regulators. A few short steps.'],
         ['“Top”', 'The most important events of the last 14 days (importance 90+). Start here if you are short on time.'],
         ['An event card', 'On top: event type and importance score. Below: the original title and “What it may lead to” — a general note for this type of event.'],
-        ['The arrow is also a link', '↑ usually up, ↓ usually down, ↕ sharp move possible: the typical market reaction, not a forecast. Click the arrow to open the asset page on the exchange the news came from (for stocks, the quote page).'],
+        ['The arrow is the typical reaction', '↑ usually up, ↓ usually down, ↕ sharp move possible: the typical market reaction to this type of event, not a forecast or advice. At the bottom of the card: source, tickers, asset page and a “Share” button.'],
         ['Direction filters', 'Keep only events after which the price usually rises, falls or moves sharply.'],
         ['Full feed and “My list”', 'The “Event feed” tab has everything, with search and filters. Add your tickers (BTC, NVDA…) to “My list” to highlight their events.'],
         ['Language, theme, translation', 'Language and theme are top right. “Translate titles” translates titles inside your browser. Reopen this tour with the “?” button.']
       ] }
   };
   // what each step highlights (first visible match wins); null = no highlight
-  var TARGETS = [null, ['#tab-main'], ['#main-list .card'], ['#main-list .trade-dir', '#main-list .score'], ['#dirs-main'],
+  var TARGETS = [null, ['#tab-main'], ['#main-list .card'], ['#main-list .score'], ['#dirs-main'],
     ['#tab-feed'], ['#lang']];
   var NEEDS_MAIN = { 2: 1, 3: 1, 4: 1 };
 
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
-  function lang() { var l = read('otsevo.lang'); return TXT[l] ? l : 'ru'; }
+  function lang() {
+    var l = read('otsevo.lang') || document.documentElement.lang || (navigator.language || '').slice(0, 2);
+    return TXT[l] ? l : 'ru';
+  }
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
@@ -107,11 +110,5 @@
         setTimeout(function () { help.title = TXT[lang()].help; help.setAttribute('aria-label', TXT[lang()].help); if (box && box.open) render(); }, 0);
       });
     }
-    if (read(DONE) || location.hash.indexOf('e=') !== -1) return;  // once; not on shared deep links
-    var tries = 0;
-    (function wait() {  // start once the feed has rendered
-      if (document.querySelector('#main-list .card') || ++tries > 40) start();
-      else setTimeout(wait, 150);
-    })();
   });
 })();

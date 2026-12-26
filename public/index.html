@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://otsevo.goatcounter.com; font-src 'self'; connect-src 'self' https://wggzxsxjokjauubuhrhi.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Отсево — лента событий рынка из официальных источников</title>
-<meta name="description" content="Бесплатная лента на русском: листинги и делистинги бирж, взломы DeFi, отчёты SEC, остановки торгов в США, решения регуляторов и центробанков. Только официальные источники, ссылка на оригинал у каждой записи.">
-<meta name="theme-color" content="#1A1A1D">
+<title>Отсево — события крипторынка и акций США из первоисточников</title>
+<meta name="description" content="Листинги, делистинги, взломы, остановки торгов, SEC и центробанки из официальных источников. Бесплатно, на русском, со ссылкой на оригинал у каждой записи.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4EEEF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18181B">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Отсево">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Отсево — лента событий рынка из официальных источников">
-<meta property="og:description" content="Листинги, делистинги, взломы, отчёты SEC, остановки торгов, регуляторы. Бесплатно, со ссылкой на первоисточник.">
+<meta property="og:title" content="Рынок без слухов: события из первоисточников">
+<meta property="og:description" content="Крипта и акции США в одной бесплатной ленте: листинги, делистинги, взломы, SEC, центробанки. Ссылка на оригинал у каждой записи. Не инвестиционная рекомендация.">
 <meta property="og:url" content="https://otsevo.com/">
 <meta property="og:image" content="https://otsevo.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,27 +24,27 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Отсево — RSS" href="feed.xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=20261225a">
-<script src="theme.js?v=20261225a"></script>
-<script src="stats.js?v=20261225a" defer></script>
-<script src="impact.js?v=20261225a" defer></script>
-<script src="app.js?v=20261225a" defer></script>
-<script src="config.js?v=20261225a" defer></script>
-<script src="account.js?v=20261225a" defer></script>
-<script src="tour.js?v=20261225a" defer></script>
+<link rel="stylesheet" href="style.css?v=20261226a">
+<script src="theme.js?v=20261226a"></script>
+<script src="stats.js?v=20261226a" defer></script>
+<script src="impact.js?v=20261226a" defer></script>
+<script src="app.js?v=20261226a" defer></script>
+<script src="config.js?v=20261226a" defer></script>
+<script src="account.js?v=20261226a" defer></script>
+<script src="tour.js?v=20261226a" defer></script>
 </head>
 <body>
 <a class="skip" href="#content" data-i18n="skip">К содержимому</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Отсево">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="#4E4E50"><circle cx="10" cy="10" r="1.8"/><circle cx="15" cy="10" r="1.8"/><circle cx="20" cy="10" r="1.8"/><circle cx="10" cy="15" r="1.8"/><circle cx="20" cy="15" r="1.8"/><circle cx="10" cy="20" r="1.8"/><circle cx="15" cy="20" r="1.8"/><circle cx="20" cy="20" r="1.8"/></g><circle cx="15" cy="15" r="2.6" fill="#C3073F"/></svg>
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor" opacity=".55"><circle cx="10" cy="10" r="1.8"/><circle cx="15" cy="10" r="1.8"/><circle cx="20" cy="10" r="1.8"/><circle cx="10" cy="15" r="1.8"/><circle cx="20" cy="15" r="1.8"/><circle cx="10" cy="20" r="1.8"/><circle cx="15" cy="20" r="1.8"/><circle cx="20" cy="20" r="1.8"/></g><circle cx="15" cy="15" r="2.6" fill="#C3073F"/></svg>
       <b>отсево</b><small data-i18n="free">бесплатно</small>
     </a>
     <nav class="main" aria-label="Menu">
-      <a href="./" aria-current="page" data-i18n="nav_feed">Лента</a>
-      <a href="about.html" data-i18n="nav_about">Как это работает</a>
-      <a href="legal.html" data-i18n="nav_legal">Правила</a>
+      <a class="nav-doc" href="./" aria-current="page" data-i18n="nav_feed">Лента</a>
+      <a class="nav-doc" href="about.html" data-i18n="nav_about">Как это работает</a>
+      <a class="nav-doc" href="legal.html" data-i18n="nav_legal">Правила</a>
       <select id="lang" aria-label="Язык / Język / Language">
         <option value="ru">RU</option><option value="pl">PL</option><option value="en">EN</option>
       </select>
@@ -60,12 +62,14 @@
 
 <main id="content" class="wrap" tabindex="-1">
   <section class="hero">
-    <h1 data-i18n="h1">Что произошло на рынке — из первоисточников</h1>
-    <p data-i18n="lead">Листинги и делистинги бирж, взломы DeFi, отчёты компаний в SEC, остановки торгов в США, решения регуляторов и центробанков.</p>
+    <h1 data-i18n="h1">Рынок без слухов: события из первоисточников</h1>
+    <p data-i18n="lead">Крипта и акции США: листинги, делистинги, взломы, остановки торгов, SEC и центробанки. У каждой записи — ссылка на оригинал.</p>
+    <div class="intro" id="intro" hidden></div>
     <div class="stats" id="stats" aria-live="polite"></div>
     <p class="updated" id="updated" data-i18n="loading">Загружаем данные…</p>
     <p class="updated" id="alert" hidden></p>
-    <p class="updated stale" id="error" hidden data-i18n="load_error">Не удалось загрузить данные.</p>
+    <p class="updated stale" id="error" hidden><span data-i18n="load_error">Не удалось загрузить данные.</span> <button type="button" class="btn" id="retry" data-i18n="retry">Повторить</button></p>
+    <p class="since" id="since" hidden aria-live="polite"></p>
   </section>
 
   <div class="tabs" role="tablist" aria-label="Tabs">
@@ -81,10 +85,10 @@
     <p class="note" data-i18n="main_note"></p>
     <div class="row">
       <label class="check"><input type="checkbox" id="tr-main"> <span data-i18n="tr_toggle">Перевод заголовков</span></label>
-      <span class="muted" id="tr-note-main" class="tr-note" aria-live="polite"></span>
+      <span class="muted tr-note" id="tr-note-main" aria-live="polite"></span>
     </div>
     <div class="row" id="dirs-main" role="group" data-i18n-label="dir_label" aria-label="Типичная реакция цены на такие события"></div>
-    <div id="main-list"></div>
+    <div id="main-list"><ul class="feed" aria-hidden="true"><li class="card sk"><span class="sk-line w30"></span><span class="sk-line w90"></span><span class="sk-line w60"></span></li><li class="card sk"><span class="sk-line w30"></span><span class="sk-line w90"></span><span class="sk-line w60"></span></li><li class="card sk"><span class="sk-line w30"></span><span class="sk-line w90"></span><span class="sk-line w60"></span></li></ul></div>
   </section>
 
   <section class="panel" id="panel-buzz" role="tabpanel" aria-labelledby="tab-buzz" hidden>
