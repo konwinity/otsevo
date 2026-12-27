@@ -7,5 +7,5 @@ window.OTSEVO_CONFIG = Object.freeze({
   // «Ошибка» / «Шум» buttons: turn on only after the feedback table from supabase/schema.sql exists
   feedback: true,
   // Cloudflare Turnstile SITE key (public). Empty = no captcha. The SECRET key goes only into Supabase → Attack Protection.
-  captchaSiteKey: ''
+  captchaSiteKey: '0x4AAAAAAHD1C5uwFeuxhFRq'
 });
