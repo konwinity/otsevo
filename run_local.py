@@ -18,9 +18,9 @@ PORT = int(os.environ.get("PORT", "8080"))
 EVERY = 15 * 60
 
 HEADERS = {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://otsevo.goatcounter.com; font-src 'self'; "
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://otsevo.goatcounter.com; font-src 'self'; "
                                "connect-src 'self' https://wggzxsxjokjauubuhrhi.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; "
-                               "frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
+                               "frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types otsevo-captcha",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",

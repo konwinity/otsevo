@@ -457,3 +457,7 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
 /* watchbar: "only my list" switch */
 .watchbar .watch-only { min-height: 36px; font-size: 13px; }
 .watchbar .watch-only[aria-pressed="true"] { border-color: var(--accent-strong); }
+
+/* sign-in: Cloudflare Turnstile box */
+.acc-captcha { margin: 10px 0; min-height: 65px; }
+.acc-captcha:empty { min-height: 0; margin: 0; }

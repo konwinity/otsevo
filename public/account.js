@@ -16,21 +16,21 @@
     ru: { sent_to: 'Код отправлен на ', change: 'Изменить почту', resend: 'Отправить код ещё раз', resend_in: 'Отправить ещё раз через {s} с', sending: 'Отправляем…', checking: 'Проверяем…', spam: 'Проверьте и папку «Спам».', login: 'Войти', account: 'Аккаунт', title: 'Вход и синхронизация', intro: 'Вход нужен, чтобы пользоваться лентой. Пароля нет: мы пришлём код на почту. «Мой список» и настройки будут одинаковыми на всех ваших устройствах.',
       email: 'Почта', send: 'Получить код', code: 'Код из письма', verify: 'Войти', consent: 'Я согласен(а) с правилами и политикой конфиденциальности',
       sent: 'Код отправлен. Проверьте почту (и папку «Спам»).', bad_email: 'Введите корректную почту', bad_code: 'Неверный или просроченный код',
-      need_consent: 'Нужно согласие с правилами', fail: 'Не получилось. Попробуйте позже.', rate: 'Слишком много попыток. Подождите немного.',
+      need_consent: 'Нужно согласие с правилами', need_captcha: 'Подождите, пока завершится проверка «я не робот»', captcha_fail: 'Не загрузилась проверка «я не робот». Отключите блокировщик для challenges.cloudflare.com или попробуйте позже.', fail: 'Не получилось. Попробуйте позже.', rate: 'Слишком много попыток. Подождите немного.',
       signed: 'Вы вошли как ', plan: 'Тариф: ', free: 'бесплатный', synced: 'Настройки синхронизированы', logout: 'Выйти',
       del: 'Удалить аккаунт', del_confirm: 'Удалить аккаунт и сохранённые настройки без возможности восстановления? Нажмите ещё раз для подтверждения.',
       deleted: 'Аккаунт удалён', close: 'Закрыть' },
     pl: { sent_to: 'Kod wysłany na ', change: 'Zmień e-mail', resend: 'Wyślij kod ponownie', resend_in: 'Wyślij ponownie za {s} s', sending: 'Wysyłamy…', checking: 'Sprawdzamy…', spam: 'Sprawdź też folder „Spam”.', login: 'Zaloguj', account: 'Konto', title: 'Logowanie i synchronizacja', intro: 'Logowanie jest potrzebne, by korzystać z kanału. Bez hasła: wyślemy kod e-mailem. „Moja lista” i ustawienia będą takie same na wszystkich urządzeniach.',
       email: 'E-mail', send: 'Wyślij kod', code: 'Kod z e-maila', verify: 'Zaloguj', consent: 'Akceptuję regulamin i politykę prywatności',
       sent: 'Kod wysłany. Sprawdź pocztę (i folder „Spam”).', bad_email: 'Podaj poprawny e-mail', bad_code: 'Błędny lub wygasły kod',
-      need_consent: 'Wymagana zgoda na regulamin', fail: 'Nie udało się. Spróbuj później.', rate: 'Zbyt wiele prób. Odczekaj chwilę.',
+      need_consent: 'Wymagana zgoda na regulamin', need_captcha: 'Poczekaj, aż zakończy się weryfikacja „nie jestem robotem”', captcha_fail: 'Nie wczytała się weryfikacja „nie jestem robotem”. Wyłącz bloker dla challenges.cloudflare.com lub spróbuj później.', fail: 'Nie udało się. Spróbuj później.', rate: 'Zbyt wiele prób. Odczekaj chwilę.',
       signed: 'Zalogowano jako ', plan: 'Plan: ', free: 'darmowy', synced: 'Ustawienia zsynchronizowane', logout: 'Wyloguj',
       del: 'Usuń konto', del_confirm: 'Usunąć konto i zapisane ustawienia bez możliwości przywrócenia? Kliknij ponownie, aby potwierdzić.',
       deleted: 'Konto usunięte', close: 'Zamknij' },
     en: { sent_to: 'Code sent to ', change: 'Change e-mail', resend: 'Send the code again', resend_in: 'Resend in {s} s', sending: 'Sending…', checking: 'Checking…', spam: 'Check your spam folder too.', login: 'Sign in', account: 'Account', title: 'Sign in and sync', intro: 'Sign in to use the feed. No password: we e-mail you a code. “My list” and settings stay the same on all your devices.',
       email: 'E-mail', send: 'Get code', code: 'Code from the e-mail', verify: 'Sign in', consent: 'I agree to the terms and privacy policy',
       sent: 'Code sent. Check your inbox (and spam).', bad_email: 'Enter a valid e-mail', bad_code: 'Wrong or expired code',
-      need_consent: 'Please accept the terms', fail: 'Something went wrong. Try again later.', rate: 'Too many attempts. Please wait.',
+      need_consent: 'Please accept the terms', need_captcha: 'Please wait for the “I am not a robot” check to finish', captcha_fail: 'The “I am not a robot” check did not load. Allow challenges.cloudflare.com in your blocker or try later.', fail: 'Something went wrong. Try again later.', rate: 'Too many attempts. Please wait.',
       signed: 'Signed in as ', plan: 'Plan: ', free: 'free', synced: 'Settings synced', logout: 'Sign out',
       del: 'Delete account', del_confirm: 'Delete the account and saved settings permanently? Click again to confirm.',
       deleted: 'Account deleted', close: 'Close' }
@@ -55,6 +55,60 @@
         return r.status === 204 ? null : r.text().then(function (s) { return s ? JSON.parse(s) : null; });
       });
   }
+  // ------------------------------------------------------------------ captcha (Cloudflare Turnstile)
+  // Loaded only when the sign-in form opens. The script URL goes through a Trusted Types policy that accepts
+  // exactly this one URL (the page CSP allows no other script source or policy).
+  var CAPTCHA_KEY = typeof CFG.captchaSiteKey === 'string' && /^[0-9A-Za-z_-]{10,64}$/.test(CFG.captchaSiteKey) ? CFG.captchaSiteKey : '';
+  var TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  var captcha = { token: '', widget: null, loading: null };
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (captcha.loading) return captcha.loading;
+    captcha.loading = new Promise(function (resolve, reject) {
+      var url = TURNSTILE;
+      if (window.trustedTypes && window.trustedTypes.createPolicy) {
+        url = window.trustedTypes.createPolicy('otsevo-captcha', {
+          createScriptURL: function (u) { if (u !== TURNSTILE) throw new Error('blocked script url'); return u; }
+        }).createScriptURL(TURNSTILE);
+      }
+      var sc = document.createElement('script');
+      sc.async = true; sc.src = url;
+      var timer = setTimeout(function () { reject(new Error('captcha timeout')); }, 15000);
+      sc.onload = function () { clearTimeout(timer); window.turnstile ? resolve(window.turnstile) : reject(new Error('captcha')); };
+      sc.onerror = function () { clearTimeout(timer); reject(new Error('captcha load')); };
+      document.head.appendChild(sc);
+    });
+    captcha.loading.catch(function () { captcha.loading = null; });  // allow a retry on the next open
+    return captcha.loading;
+  }
+  function unmountCaptcha() {
+    if (captcha.widget !== null && window.turnstile) { try { window.turnstile.remove(captcha.widget); } catch (e) { /* gone */ } }
+    captcha.widget = null; captcha.token = '';
+  }
+  function mountCaptcha() {
+    var box = $('acc-captcha');
+    if (!CAPTCHA_KEY || !box) return;
+    loadTurnstile().then(function (ts) {
+      if (!box.isConnected) return;  // the dialog was re-rendered meanwhile
+      captcha.widget = ts.render(box, {
+        sitekey: CAPTCHA_KEY, language: lang(), theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'auto',
+        size: 'flexible', action: 'login',
+        callback: function (tok) { captcha.token = String(tok || ''); },
+        'expired-callback': function () { captcha.token = ''; },
+        'error-callback': function () { captcha.token = ''; }
+      });
+    }, function () { say(t('captcha_fail'), true); });
+  }
+  function captchaBody(body) {  // Supabase checks the token server-side once CAPTCHA is on in Attack Protection
+    if (CAPTCHA_KEY) body.gotrue_meta_security = { captcha_token: captcha.token };
+    return body;
+  }
+  function captchaUsed() {  // a token is single-use: get a fresh one for the next request
+    captcha.token = '';
+    if (captcha.widget !== null && window.turnstile) { try { window.turnstile.reset(captcha.widget); } catch (e) { /* gone */ } }
+  }
+  function captchaMissing() { return CAPTCHA_KEY && !captcha.token; }
+
   function session() { try { return JSON.parse(read(SESSION) || 'null'); } catch (e) { return null; } }
   function saveSession(s) {
     if (!s || !s.access_token || !s.user) { write(SESSION, null); return null; }
@@ -192,6 +246,7 @@
 
   function render() {
     while (body.firstChild) body.removeChild(body.firstChild);
+    unmountCaptcha();
     var s = session();
     $('acc-title').textContent = t('title');
     if (s) {
@@ -209,6 +264,7 @@
       c.appendChild(cb); c.appendChild(document.createTextNode(' ' + t('consent') + ' '));
       var a = el('a', null, '↗'); a.href = 'legal.html'; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a);
       f1.appendChild(c);
+      if (CAPTCHA_KEY) f1.appendChild(el('div', 'acc-captcha', null)).id = 'acc-captcha';
       f1.appendChild(submit(t('send')));
       body.appendChild(f1);
       if (state.email) $('acc-email').value = state.email;
@@ -226,6 +282,7 @@
       var rs = button(t('resend'), '', resend); rs.id = 'acc-resend';
       row2.appendChild(rs);
       f2.appendChild(row2);
+      if (CAPTCHA_KEY) f2.appendChild(el('div', 'acc-captcha', null)).id = 'acc-captcha';  // for "send again"
       body.appendChild(f2);
       var ci = $('acc-code');
       // the code is 8 digits: send it as soon as it is complete (typed or pasted); shorter codes go with Enter
@@ -237,6 +294,7 @@
       resendTick();
       if (!resendTimer && resendAt > Date.now()) resendTimer = setInterval(resendTick, 1000);
     }
+    if (!s) mountCaptcha();
     var b = $('acc-open');
     b.textContent = s ? t('account') : t('login');
     $('acc-close').textContent = t('close');
@@ -245,21 +303,23 @@
     var email = $('acc-email').value.trim().toLowerCase();
     if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(email)) return say(t('bad_email'), true);
     if (!$('acc-consent').checked) return say(t('need_consent'), true);
+    if (captchaMissing()) return say(t('need_captcha'), true);
     if (sending) return;
     sending = true; say(''); busy(true, t('sending'));
-    api('/auth/v1/otp', { method: 'POST', body: { email: email, create_user: true } })
+    api('/auth/v1/otp', { method: 'POST', body: captchaBody({ email: email, create_user: true }) })
       .then(function () {
         sending = false; state.email = email; state.step = 'code'; resendAt = Date.now() + RESEND_S * 1000;
         render(); say(''); var i = $('acc-code'); if (i) i.focus();
-      }, function (e) { sending = false; busy(false); say(errText(e), true); });
+      }, function (e) { sending = false; busy(false); captchaUsed(); say(errText(e), true); });
   }
   var sending = false, verifying = false;
   function resend() {
     if (sending || resendAt > Date.now() || !state.email) return;
+    if (captchaMissing()) return say(t('need_captcha'), true);
     sending = true; say(t('sending'));
-    api('/auth/v1/otp', { method: 'POST', body: { email: state.email, create_user: true } })
-      .then(function () { sending = false; resendAt = Date.now() + RESEND_S * 1000; say(t('sent')); resendTick(); if (!resendTimer) resendTimer = setInterval(resendTick, 1000); },
-        function (e) { sending = false; resendAt = Date.now() + RESEND_S * 1000; resendTick(); if (!resendTimer) resendTimer = setInterval(resendTick, 1000); say(errText(e), true); });
+    api('/auth/v1/otp', { method: 'POST', body: captchaBody({ email: state.email, create_user: true }) })
+      .then(function () { captchaUsed(); sending = false; resendAt = Date.now() + RESEND_S * 1000; say(t('sent')); resendTick(); if (!resendTimer) resendTimer = setInterval(resendTick, 1000); },
+        function (e) { captchaUsed(); sending = false; resendAt = Date.now() + RESEND_S * 1000; resendTick(); if (!resendTimer) resendTimer = setInterval(resendTick, 1000); say(errText(e), true); });
   }
   function verify() {
     var code = $('acc-code').value.replace(/\s/g, '');

@@ -5,5 +5,7 @@ window.OTSEVO_CONFIG = Object.freeze({
   supabaseUrl: 'https://wggzxsxjokjauubuhrhi.supabase.co',
   supabaseAnonKey: 'sb_publishable_GGr21B-Wgu5_5eMryy_y5Q_X_oyyj4i',
   // «Ошибка» / «Шум» buttons: turn on only after the feedback table from supabase/schema.sql exists
-  feedback: true
+  feedback: true,
+  // Cloudflare Turnstile SITE key (public). Empty = no captcha. The SECRET key goes only into Supabase → Attack Protection.
+  captchaSiteKey: ''
 });
