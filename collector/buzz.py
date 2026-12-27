@@ -30,7 +30,6 @@ MAX_CLUSTERS = 60
 
 # the same publisher in two channels (RSS + Telegram) counts once
 MEDIA_RSS = {
-    "coindesk": ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
     "theblock": ("The Block", "https://www.theblock.co/rss.xml"),
     "cointelegraph": ("Cointelegraph", "https://cointelegraph.com/rss"),
     "decrypt": ("Decrypt", "https://decrypt.co/feed"),
@@ -57,7 +56,8 @@ REDDIT_MIN_SCORE = 300
 SOURCES = (
     [(f"rss:{k}", PUBLISHER_NAMES[k], v[1]) for k, v in MEDIA_RSS.items()]
     + [(f"tg:{k}", PUBLISHER_NAMES[k] + " (Telegram)", f"https://t.me/s/{ch}") for k, ch in TELEGRAM.items()]
-    + [("reddit", "Reddit (r/" + ", r/".join(SUBREDDITS) + ")", "https://www.reddit.com/")]
+    + ([("reddit", "Reddit (r/" + ", r/".join(SUBREDDITS) + ")", "https://www.reddit.com/")]
+       if os.environ.get("REDDIT_CLIENT_ID") else [])  # shown only once the OAuth key is configured
 )
 
 STOP = set("""a an the and or of to in on for at by with from as is are was were be been it its this that these those
@@ -173,7 +173,8 @@ def fetch_reddit() -> list[dict]:
 def fetchers() -> list[tuple[str, object]]:
     jobs = [(f"rss:{k}", (lambda k=k: fetch_rss(k))) for k in MEDIA_RSS]
     jobs += [(f"tg:{k}", (lambda k=k: fetch_telegram(k))) for k in TELEGRAM]
-    jobs.append(("reddit", fetch_reddit))
+    if os.environ.get("REDDIT_CLIENT_ID"):
+        jobs.append(("reddit", fetch_reddit))
     return jobs
 
 

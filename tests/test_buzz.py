@@ -95,7 +95,7 @@ class Run(unittest.TestCase):
                 out = json.load(fh)
         self.assertEqual(len(out["items"]), 1)
         self.assertEqual(len(st), len(buzz.SOURCES))
-        self.assertFalse(next(s for s in st if s["id"] == "reddit")["ok"])
+        self.assertNotIn("reddit", {s["id"] for s in st})  # hidden until the OAuth key is configured
 
     def test_buzz_never_enters_main_feed(self):
         self.assertFalse({s[0] for s in collect.FEED_SOURCES} & {s[0] for s in buzz.SOURCES})

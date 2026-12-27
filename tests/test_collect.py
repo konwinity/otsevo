@@ -5,6 +5,7 @@ Run:  python -m unittest discover -s tests -v      (from the site folder)
 import os
 import sys
 import unittest
+from unittest import mock
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "collector"))
@@ -145,18 +146,6 @@ class Sec(unittest.TestCase):
 
 
 class Pages(unittest.TestCase):
-    def test_knf(self):
-        page = ('[\\"$\\",\\"$L35\\",\\"101252-0\\",{\\"href\\":\\"/komunikacja/komunikaty?articleId=101252\\u0026p_id=18\\",'
-                '\\"className\\":\\"x\\",\\"children\\":[[\\"$\\",\\"div\\",null,{\\"className\\":\\"flex-1\\",\\"children\\":'
-                '[[\\"$\\",\\"h2\\",null,{\\"className\\":\\"text-base\\",\\"children\\":\\"Podejrzenie manipulacji w obrocie akcjami X SA\\"}],'
-                '[\\"$\\",\\"p\\",null,{\\"className\\":\\"text-xs\\",\\"children\\":[\\"Data aktualizacji:\\",\\" \\",\\"18 grudnia 2026\\"]}]]}]')
-        rows = collect.parse_knf(page)
-        self.assertEqual(len(rows), 1)
-        aid, title, dt = rows[0]
-        self.assertEqual(aid, "101252")
-        self.assertEqual(dt.date().isoformat(), "2026-12-18")
-        self.assertTrue(collect.KNF_ENF.search(title))
-
     def test_fomc(self):
         page = ('<h4>2027 FOMC Meetings</h4>'
                 '<div class="fomc-meeting__month col"><strong>January</strong></div> <div class="fomc-meeting__date col">26-27</div>'
@@ -541,3 +530,27 @@ class ImpactMore(unittest.TestCase):
             src = fh.read().lower()
         for w in ("покупайте", "продавайте", "гарантир", "buy now", "sell now", "kupuj", "sprzedawaj"):
             self.assertNotIn(w, src)
+
+
+class TelegramFallback(unittest.TestCase):
+    """Exchange API refused -> official Telegram channel: keep real notices, drop ads and known titles."""
+
+    def post(self, n, text):
+        return ('<div class="tgme_widget_message_wrap x"><div class="tgme_widget_message_text js" dir="auto">'
+                f'{text}</div><a class="tgme_widget_message_date" href="https://t.me/Chan/{n}">'
+                '<time datetime="2026-12-23T11:00:01+00:00"></time></a></div>')
+
+    def test_filters(self):
+        page = (self.post(1, "<b>New Perpetual Contract Listing: ABCUSDT, XYZUSDT</b>")
+                + self.post(2, "We have launched a 438K USDC pool just for you on Hold-to-Earn")
+                + self.post(3, "Bybit will delist the following spot trading pairs: FOO/USDT")
+                + self.post(4, "Old already known delisting of BAR/USDT spot pair"))
+        prev = collect.PREV.get("feed.json")
+        collect.PREV["feed.json"] = {"items": [{"source": "bybit", "title": "Old already known delisting of BAR/USDT spot pair"}]}
+        try:
+            with mock.patch.object(collect, "fetch_text", return_value=page):
+                out = collect.tg_exchange("bybit", "Chan")
+        finally:
+            collect.PREV["feed.json"] = prev
+        self.assertEqual([i["impact"] for i in out], ["deriv_new", "delisting"])
+        self.assertEqual(out[0]["url"], "https://t.me/Chan/1")

@@ -324,6 +324,58 @@ def src_binance():
     return out
 
 
+TG_MSG = re.compile(r'<div class="tgme_widget_message_wrap.*?(?=<div class="tgme_widget_message_wrap|\Z)', re.S)
+TG_TEXT = re.compile(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', re.S)
+TG_DATE = re.compile(r'<a class="tgme_widget_message_date" href="(https://t\.me/[A-Za-z0-9_]+/\d+)">'
+                     r'<time datetime="([^"]+)"')
+TG_KEEP = {"listing", "delisting", "deriv_new", "deriv_change", "network", "maintenance", "deposit", "warning"}
+
+
+def _title_key(t: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", t.lower())[:40]
+
+
+def tg_exchange(source: str, channel: str) -> list[dict]:
+    """Fallback when an exchange API refuses the runner's IP: the exchange's own verified Telegram channel
+    (t.me/s web preview). Only clear listing/delisting/derivatives/network/deposit posts; ads are dropped."""
+    page = fetch_text(f"https://t.me/s/{channel}")
+    known = {_title_key(i.get("title", "")) for i in (PREV.get("feed.json") or {}).get("items", [])
+             if isinstance(i, dict) and i.get("source") == source}
+    out = []
+    for block in TG_MSG.findall(page):
+        m_text, m_date = TG_TEXT.search(block), TG_DATE.search(block)
+        if not m_text or not m_date:
+            continue
+        text = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<br\s*/?>", "\n", m_text.group(1))))
+        title = next((ln.strip() for ln in text.split("\n") if len(ln.strip()) > 15), "")
+        title = re.sub(r"^[^\w$(]+", "", title)[:220]
+        ts = parse_date(m_date.group(2))
+        if not title or not ts or is_promo(title) or _title_key(title) in known:
+            continue
+        kk = classify_exchange(title)
+        if kk[1] == "exchange" and re.search(r"deposit|withdraw", title, re.I):
+            kk = ("exchange", "deposit")
+        if re.search(r"perpetual|futures", title, re.I) and re.search(r"\blist|\blaunch", title, re.I):
+            kk = ("derivatives", "deriv_new")
+        elif kk[1] == "listing" and not re.search(r"\blist", title, re.I):
+            continue  # "we've launched a pool..." is an ad, not a listing
+        if kk[1] in TG_KEEP:
+            out.append(ex_item(source, ts, title, m_date.group(1), kk))
+    return out
+
+
+def with_tg_fallback(api, source: str, channel: str):
+    def run():
+        try:
+            return api()
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError, KeyError) as e:
+            try:
+                return tg_exchange(source, channel)
+            except Exception:  # noqa: BLE001 - report the original API error, not the fallback's
+                raise e from None
+    return run
+
+
 def src_bybit():
     d = fetch_json("https://api.bybit.com/v5/announcements/index?locale=en-US&limit=30")
     out = []
@@ -644,52 +696,6 @@ def filtered_rss(source, url, market, kind, key, pattern, limit=40):
 
 PL_MONTHS = {"stycznia": 1, "lutego": 2, "marca": 3, "kwietnia": 4, "maja": 5, "czerwca": 6, "lipca": 7,
              "sierpnia": 8, "września": 9, "października": 10, "listopada": 11, "grudnia": 12}
-KNF_ENF = re.compile(r"kar[aęy]|podejrzeni|manipulac|zawiadomieni|ostrzeż|nieuprawnion|cofnięci|ostateczna decyzja", re.I)
-
-
-def parse_knf(page: str):
-    """-> list of (article_id, title, date). The page is a Next.js app; read the flight data."""
-    s = page.replace('\\"', '"').replace("\\u0026", "&")
-    out = []
-    for m in re.finditer(r'href":"/komunikacja/komunikaty\?articleId=(\d+)&p_id=18".{0,600}?"children":"([^"]+)"\}\]'
-                         r'.{0,300}?Data aktualizacji:"," ","(\d{1,2}) (\w+) (\d{4})"', s, re.S):
-        aid, title, d, mon, y = m.groups()
-        if mon in PL_MONTHS:
-            out.append((aid, html.unescape(title), datetime(int(y), PL_MONTHS[mon], int(d), 12, tzinfo=timezone.utc)))
-    seen, res = set(), []
-    for r in out:
-        if r[0] not in seen:
-            seen.add(r[0])
-            res.append(r)
-    return res
-
-
-def src_knf():
-    """Official KNF news RSS first (stable); the HTML list (now rendered by JavaScript) is only a fallback."""
-    rss_err = None
-    try:
-        out = []
-        for title, link, dt, _ in list(rss_items(fetch_xml("https://www.knf.gov.pl/api/rss")))[:30]:
-            if dt and title.strip() and link.startswith("https://www.knf.gov.pl/"):
-                enf = bool(KNF_ENF.search(title))
-                out.append(item("knf", dt, "reg", "enforcement" if enf else "regulator",
-                                tr("knf_enf" if enf else "knf"), title, link, []))
-        if out:
-            return out
-    except Exception as e:  # noqa: BLE001 - fall back to the HTML list below
-        rss_err = type(e).__name__
-    rows = parse_knf(fetch_text("https://www.knf.gov.pl/komunikacja/komunikaty"))
-    if not rows:
-        raise RuntimeError(f"KNF: RSS ({rss_err or 'empty'}) and page both gave no items")
-    out = []
-    for aid, title, dt in rows:
-        enf = bool(KNF_ENF.search(title))
-        out.append(item("knf", dt, "reg", "enforcement" if enf else "regulator", tr("knf_enf" if enf else "knf"), title,
-                        f"https://www.knf.gov.pl/komunikacja/komunikaty?articleId={aid}&p_id=18", [], date_only=True))
-    return out
-
-
-# =========================================================================== US: halts, SEC
 def parse_halts(root: ET.Element):
     out = []
     for it in root.iter("item"):
@@ -1067,8 +1073,8 @@ def src_coingecko():
 # =========================================================================== registry
 FEED_SOURCES = [
     ("binance", "https://www.binance.com/en/support/announcement", src_binance),
-    ("bybit", "https://announcements.bybit.com/", src_bybit),
-    ("okx", "https://www.okx.com/help/category/announcements", src_okx),
+    ("bybit", "https://announcements.bybit.com/", with_tg_fallback(src_bybit, "bybit", "Bybit_Announcements")),
+    ("okx", "https://www.okx.com/help/category/announcements", with_tg_fallback(src_okx, "okx", "OKXAnnouncements")),
     ("kraken", "https://blog.kraken.com/", src_kraken),
     ("upbit", "https://upbit.com/service_center/notice", src_upbit),
     ("coinbase_pairs", "https://exchange.coinbase.com/", src_coinbase_pairs),
@@ -1083,7 +1089,6 @@ FEED_SOURCES = [
      rss_source("fca", "https://www.fca.org.uk/news/rss.xml", "reg", "regulator", "fca")),
     ("esma", "https://www.esma.europa.eu/press-news/esma-news",
      rss_source("esma", "https://www.esma.europa.eu/rss.xml", "reg", "regulator", "esma")),
-    ("knf", "https://www.knf.gov.pl/komunikacja/komunikaty", src_knf),
     ("kucoin", "https://www.kucoin.com/announcement", src_kucoin),
     ("bitget", "https://www.bitget.com/support/categories/11865590960081", src_bitget),
     ("nyse_halts", "https://www.nyse.com/trade-halt-current", src_nyse_halts),
