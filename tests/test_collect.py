@@ -511,3 +511,33 @@ class Calendar(unittest.TestCase):
         out = collect.valid_prev_items([item])
         self.assertEqual(len(out), 1)
         self.assertNotIn("first_seen", out[0])
+
+
+class ImpactMore(unittest.TestCase):
+    """impact-more.js ("what to watch") covers every impact key in all 3 languages and adds no unknown keys."""
+
+    @staticmethod
+    def keys(lang):
+        path = os.path.join(ROOT, "public", "impact-more.js")
+        with open(path, encoding="utf-8") as fh:
+            src = fh.read()
+        block = re.search(r"var " + lang + r" = \{(.*?)\n  \};", src, re.S).group(1)
+        out = set(re.findall(r"^\s+'?([\w:. -]+?)'?: '", block, re.M))
+        out |= set(re.findall(lang + r"\['([^']+)'\] = ", src))
+        return out
+
+    def test_same_keys_and_coverage(self):
+        main = Impact.tables()["ru"]
+        ru = self.keys("ru")
+        self.assertEqual(ru, self.keys("pl"))
+        self.assertEqual(ru, self.keys("en"))
+        self.assertTrue(ru <= main, ru - main)
+        for k in main:  # every short text has a "what to watch" (exact key or its group)
+            self.assertTrue(k in ru or k.split(":")[0] in ru, k)
+
+    def test_no_advice_words(self):
+        path = os.path.join(ROOT, "public", "impact-more.js")
+        with open(path, encoding="utf-8") as fh:
+            src = fh.read().lower()
+        for w in ("покупайте", "продавайте", "гарантир", "buy now", "sell now", "kupuj", "sprzedawaj"):
+            self.assertNotIn(w, src)

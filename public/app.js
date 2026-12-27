@@ -20,6 +20,7 @@
       watch_note: 'Список тикеров хранится в вашем аккаунте и одинаков на всех ваших устройствах. Отметка «новое» снимается кнопкой «Отметить прочитанным» или сама, если вы пробыли на сайте пару минут. Записи из списка подсвечиваются и показываются всегда, включая Форму 4. Блок «К чему может привести» — общий типовой сценарий для такого вида событий, а не прогноз и не инвестиционный совет.',
       mark_read: 'Отметить прочитанным', marked: 'Отмечено как прочитанное', since_w: 'Из вашего списка: {w}.', added: 'Добавлено в список: {v}', welcome: 'Вы вошли. Лента открыта.', popular: 'Популярные:', gate_prev: 'Сейчас в ленте', gate_more: 'Ещё событий за 7 дней: {n}. Они откроются после входа.', shared_h: 'Вам прислали событие', shared_cta: 'Войдите, чтобы видеть всю ленту', shared_gone: 'Этого события уже нет в ленте: записи хранятся 14 дней.', rel_m: ' мин', rel_h: ' ч', stale_warn: ' Обновление задерживается.',
       asset_back: '← К ленте', asset_note: 'Все события по {t} за 14 дней — столько хранит лента. Не инвестиционная рекомендация.', asset_empty: 'За 14 дней событий по {t} нет.', asset_add: '+ В мой список', asset_in: '✓ В вашем списке', asset_spike: 'Всплеск объёма за час: ×{r} к медиане 7 дней', asset_open: 'Все события по тикеру', onb_h: 'Добавьте 2–3 тикера, которые вы держите или смотрите: их события будут подсвечены и всегда видны.', onb_skip: 'Пропустить', dg_h: 'За сутки:', dg_n: 'событий — {n}, важных — {m}', dg_w: 'по вашему списку — {w}', dg_cal: 'ближайшее заседание: {e}, {d}', ics: 'Добавить в свой календарь (.ics)', ics_note: 'Файл можно импортировать или подписаться на ссылку — тогда даты обновятся сами.', found_at: 'у нас с {t}', found_hint: 'Когда наш сборщик впервые увидел запись. Разница с временем публикации — наша задержка.', fb_err: 'Ошибка', fb_noise: 'Шум', fb_err_t: 'Сообщить: в записи ошибка', fb_noise_t: 'Сообщить: это шум, а не важное событие', fb_thanks: 'Спасибо, учтём', fb_fail: 'Не получилось отправить', top: '↑ Наверх',
+      impact_more_h: 'На что смотреть:',
       impact_h: 'К чему может привести',
       more: 'Показать ещё', count: 'Событий: ', all_kinds: 'Все типы событий', remove: 'Убрать ',
       empty_watch: 'Добавьте тикер, например BTC или NVDA, и здесь останутся только ваши события.',
@@ -68,6 +69,7 @@
       watch_note: 'Lista tickerów jest zapisana na Twoim koncie i jest taka sama na wszystkich urządzeniach. Znacznik „nowe” znika po kliknięciu „Oznacz jako przeczytane” albo sam, gdy spędzisz na stronie kilka minut. Wpisy z listy są podświetlane i zawsze widoczne, również Formularz 4. Blok „Co to może oznaczać” to ogólny, typowy scenariusz dla tego rodzaju zdarzeń, a nie prognoza ani porada inwestycyjna.',
       mark_read: 'Oznacz jako przeczytane', marked: 'Oznaczono jako przeczytane', since_w: 'Z Twojej listy: {w}.', added: 'Dodano do listy: {v}', welcome: 'Zalogowano. Kanał jest otwarty.', popular: 'Popularne:', gate_prev: 'Teraz w kanale', gate_more: 'Kolejne zdarzenia z 7 dni: {n}. Zobaczysz je po zalogowaniu.', shared_h: 'Ktoś udostępnił Ci zdarzenie', shared_cta: 'Zaloguj się, aby zobaczyć cały kanał', shared_gone: 'Tego zdarzenia nie ma już w kanale: wpisy przechowujemy 14 dni.', rel_m: ' min', rel_h: ' godz.', stale_warn: ' Aktualizacja się opóźnia.',
       asset_back: '← Do kanału', asset_note: 'Wszystkie zdarzenia dla {t} z 14 dni — tyle przechowuje kanał. To nie jest rekomendacja inwestycyjna.', asset_empty: 'Brak zdarzeń dla {t} w ciągu 14 dni.', asset_add: '+ Do mojej listy', asset_in: '✓ Na Twojej liście', asset_spike: 'Skok wolumenu w godzinie: ×{r} mediany 7 dni', asset_open: 'Wszystkie zdarzenia tickera', onb_h: 'Dodaj 2–3 tickery, które masz lub obserwujesz: ich zdarzenia będą podświetlone i zawsze widoczne.', onb_skip: 'Pomiń', dg_h: 'Ostatnie 24 godz.:', dg_n: 'zdarzeń — {n}, ważnych — {m}', dg_w: 'z Twojej listy — {w}', dg_cal: 'najbliższe posiedzenie: {e}, {d}', ics: 'Dodaj do swojego kalendarza (.ics)', ics_note: 'Plik można zaimportować albo zasubskrybować link — wtedy daty zaktualizują się same.', found_at: 'u nas od {t}', found_hint: 'Kiedy nasz kolektor po raz pierwszy zobaczył wpis. Różnica względem publikacji to nasze opóźnienie.', fb_err: 'Błąd', fb_noise: 'Szum', fb_err_t: 'Zgłoś: we wpisie jest błąd', fb_noise_t: 'Zgłoś: to szum, a nie ważne zdarzenie', fb_thanks: 'Dzięki, weźmiemy pod uwagę', fb_fail: 'Nie udało się wysłać', top: '↑ Do góry',
+      impact_more_h: 'Na co zwrócić uwagę:',
       impact_h: 'Co to może oznaczać',
       more: 'Pokaż więcej', count: 'Zdarzeń: ', all_kinds: 'Wszystkie typy', remove: 'Usuń ',
       empty_watch: 'Lista jest pusta. Dodaj ticker, np. BTC lub NVDA.',
@@ -116,6 +118,7 @@
       watch_note: 'Your ticker list is stored in your account and is the same on all your devices. The “new” marker clears when you press “Mark all as read”, or by itself after you have spent a couple of minutes on the site. Entries from the list are highlighted and always shown, Form 4 included. The “What it may lead to” block is a general, typical scenario for this kind of event, not a forecast or investment advice.',
       mark_read: 'Mark all as read', marked: 'Marked as read', since_w: 'From your list: {w}.', added: 'Added to your list: {v}', welcome: 'You are signed in. The feed is open.', popular: 'Popular:', gate_prev: 'In the feed now', gate_more: 'More events from the last 7 days: {n}. Sign in to see them.', shared_h: 'Someone shared an event with you', shared_cta: 'Sign in to see the whole feed', shared_gone: 'This event is no longer in the feed: entries are kept for 14 days.', rel_m: ' min', rel_h: ' h', stale_warn: ' The update is running late.',
       asset_back: '← Back to feed', asset_note: 'All events for {t} in the last 14 days — that is how long the feed keeps entries. Not investment advice.', asset_empty: 'No events for {t} in the last 14 days.', asset_add: '+ Add to my list', asset_in: '✓ In your list', asset_spike: 'Hourly volume spike: ×{r} the 7-day median', asset_open: 'All events for this ticker', onb_h: 'Add 2–3 tickers you hold or watch: their events will be highlighted and always shown.', onb_skip: 'Skip', dg_h: 'Last 24 hours:', dg_n: '{n} events, {m} important', dg_w: '{w} from your list', dg_cal: 'next meeting: {e}, {d}', ics: 'Add to your calendar (.ics)', ics_note: 'Import the file or subscribe to the link — then the dates update by themselves.', found_at: 'found by us at {t}', found_hint: 'When our collector first saw the entry. The gap to the publication time is our delay.', fb_err: 'Error', fb_noise: 'Noise', fb_err_t: 'Report: this entry has an error', fb_noise_t: 'Report: this is noise, not an important event', fb_thanks: 'Thanks, noted', fb_fail: 'Could not send', top: '↑ Top',
+      impact_more_h: 'What to watch:',
       impact_h: 'What it may lead to',
       more: 'Show more', count: 'Events: ', all_kinds: 'All event types', remove: 'Remove ',
       empty_watch: 'Your list is empty. Add a ticker, e.g. BTC or NVDA.',
@@ -841,6 +844,11 @@
       }), [2]));
   }
 
+  function impactMore(it) {  // impact-more.js: typical mechanics, deadlines, what to check
+    var tbl = (window.OTSEVO_IMPACT_MORE || {})[lang] || {};
+    var key = it.impact || it.kind;
+    return tbl[key] || tbl[String(key).split(':')[0]] || tbl[it.kind] || '';
+  }
   function impactText(it) {
     var tbl = (window.OTSEVO_IMPACT || {})[lang] || {};
     var key = it.impact || it.kind;
@@ -891,6 +899,13 @@
         box.appendChild(el('b', null, t('impact_h')));
       }
       box.appendChild(el('span', null, imp));
+      var more = impactMore(it);
+      if (more) {
+        var mp = el('p', 'impact-more');
+        mp.appendChild(el('b', null, t('impact_more_h') + ' '));
+        mp.appendChild(document.createTextNode(more));
+        box.appendChild(mp);
+      }
       li.appendChild(box);
     }
     var meta = el('div', 'meta');

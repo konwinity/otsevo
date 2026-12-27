@@ -449,3 +449,7 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
   .watch .tag button { min-width: 40px; min-height: 40px; }
   .card .meta .fb { min-height: 36px; }
 }
+
+/* impact: "what to watch" under the short scenario */
+.card .impact .impact-more { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text); opacity: .92; }
+.card .impact .impact-more b { display: inline; font-size: inherit; letter-spacing: 0; text-transform: none; font-weight: 600; color: inherit; }
