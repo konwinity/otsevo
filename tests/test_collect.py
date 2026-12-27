@@ -489,3 +489,25 @@ class HostileSources(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Calendar(unittest.TestCase):
+    def test_ics_escapes_and_folds(self):
+        cal = [{"date": "2027-01-27", "bank": "fed", "label": {"ru": "ФРС; решение, ставка", "en": "Fed"},
+                "url": "https://www.federalreserve.gov/x"},
+               {"date": "bad-date", "bank": "ecb", "label": {"ru": "x"}, "url": "javascript:alert(1)"}]
+        out = collect.build_ics(cal).decode("utf-8")
+        self.assertTrue(out.startswith("BEGIN:VCALENDAR\r\n") and out.endswith("END:VCALENDAR\r\n"))
+        self.assertEqual(out.count("BEGIN:VEVENT"), 1)  # broken date skipped
+        self.assertIn("DTSTART;VALUE=DATE:20270127", out)
+        self.assertIn("ФРС\\; решение\\, ставка", out)
+        self.assertNotIn("javascript", out)
+        self.assertTrue(all(len(line.encode("utf-8")) <= 75 for line in out.split("\r\n")))
+
+    def test_prev_first_seen_validated(self):
+        item = {"id": "0123456789abcdef", "ts": "2026-12-20T10:00:00Z", "source": "binance", "kind": "listing",
+                "market": "crypto", "title": "x", "url": "https://www.binance.com/", "label": {"ru": "Листинг"},
+                "first_seen": "<script>"}
+        out = collect.valid_prev_items([item])
+        self.assertEqual(len(out), 1)
+        self.assertNotIn("first_seen", out[0])

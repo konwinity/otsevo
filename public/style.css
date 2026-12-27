@@ -414,3 +414,38 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
 .btn.link { border: 0; padding: 0 2px; min-height: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
 #acc-code { font: 600 22px/1.2 "JetBrains Mono", monospace; letter-spacing: .3em; text-align: center; }
 .btn[disabled] { opacity: .6; cursor: default; }
+
+/* ---- 2026-12-27 second wave: digest, ticker page, calmer cards, onboarding hint, .ics, back to top ---- */
+.digest { margin: 4px 0 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 14.5px; }
+.digest a { color: inherit; }
+
+.asset-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 18px 0 6px; }
+.asset-head h2 { margin: 0; font: 700 26px/1.1 "JetBrains Mono", monospace; }
+.asset-head .btn { min-height: 40px; }
+.asset-quote { margin: 4px 0; font-size: 15px; }
+
+.card .meta a.tk { color: var(--text); text-decoration: underline dotted; text-underline-offset: 3px; }
+.card .meta a.tk:hover { text-decoration-style: solid; }
+.card .meta .found { font-size: 12.5px; }
+.card .meta .fb { border: 1px solid var(--line); background: none; color: var(--muted); border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 12.5px; min-height: 30px; cursor: pointer; }
+.card .meta .fb:hover { color: var(--text); }
+.card details.impact > summary { cursor: pointer; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); list-style-position: inside; }
+.card details.impact[open] > summary { margin-bottom: 4px; }
+.card details.impact:not([open]) { padding-top: 6px; padding-bottom: 6px; }
+
+.card.buzz { border-style: dashed; }
+.card .label .k.buzzdot { background: var(--muted); }
+.card .label .k.buzzdot.ok { background: var(--up); }
+
+.watchbar.onboard { border-color: var(--accent-strong); box-shadow: 0 0 0 3px var(--hl); }
+.watch-onb:not([hidden]) { flex: 0 0 100%; width: 100%; margin: 0 0 4px; font-size: 14.5px; }
+.watchbar #watchlist:empty { display: none; }
+
+.ics { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 40; background: var(--surface); box-shadow: var(--shadow-1); min-height: 44px; }
+@media (max-width: 560px) {
+  .chip { min-height: 40px; }
+  .watch .tag button { min-width: 40px; min-height: 40px; }
+  .card .meta .fb { min-height: 36px; }
+}

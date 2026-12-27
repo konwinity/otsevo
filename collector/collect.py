@@ -1299,6 +1299,8 @@ def valid_prev_items(items) -> list[dict]:
                     del i[f]
             if i.get("impact") is not None and not isinstance(i.get("impact"), str):
                 i["impact"] = None
+            if "first_seen" in i and not ISO_RE.match(str(i.get("first_seen"))):
+                del i["first_seen"]
             if not i["label"] or (i["source"] == "stables" and re.search(r"\(\d{4}-\d\d-\d\d\)$", i["title"])):
                 continue
             out.append(i)
@@ -1368,6 +1370,51 @@ def write_json(out_dir: str, name: str, obj) -> None:
 def label_ru(it) -> str:
     lab = it.get("label")
     return lab.get("ru", "") if isinstance(lab, dict) else str(lab or "")
+
+
+def _ics_text(v: str) -> str:
+    return re.sub(r"[\r\n]+", " ", str(v)).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
+
+
+def _ics_fold(line: str) -> str:
+    out, cur = [], b""
+    for ch in line:
+        b = ch.encode("utf-8")
+        if len(cur) + len(b) > (75 if not out else 74):
+            out.append(cur.decode("utf-8"))
+            cur = b""
+        cur += b
+    out.append(cur.decode("utf-8"))
+    return "\r\n ".join(out)
+
+
+ICS_TIME = {"fed": "Решение ФРС обычно в 14:00 по Нью-Йорку (20:00 по Варшаве зимой).",
+            "ecb": "Решение ЕЦБ обычно в 14:15 по Франкфурту/Варшаве."}
+
+
+def build_ics(cal: list[dict]) -> bytes:
+    """Fed/ECB decision days as an all-day iCalendar feed (calendar.ics) for subscription or import."""
+    stamp = NOW.strftime("%Y%m%dT%H%M%SZ")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Otsevo//Central bank calendar//RU", "CALSCALE:GREGORIAN",
+             "METHOD:PUBLISH", "X-WR-CALNAME:" + _ics_text("Отсево — заседания ФРС и ЕЦБ"), "X-PUBLISHED-TTL:PT12H"]
+    for c in cal:
+        try:
+            d = date.fromisoformat(str(c.get("date")))
+        except ValueError:
+            continue
+        bank = c.get("bank") if c.get("bank") in ICS_TIME else "fed"
+        label = c.get("label") if isinstance(c.get("label"), dict) else {}
+        url = safe_url(c.get("url"))
+        desc = f"{ICS_TIME[bank]} Источник: {url} Не инвестиционная рекомендация. otsevo.com"
+        lines += ["BEGIN:VEVENT", f"UID:{d.strftime('%Y%m%d')}-{bank}@otsevo.com", f"DTSTAMP:{stamp}",
+                  f"DTSTART;VALUE=DATE:{d.strftime('%Y%m%d')}", f"DTEND;VALUE=DATE:{(d + timedelta(days=1)).strftime('%Y%m%d')}",
+                  "SUMMARY:" + _ics_text(clean(label.get("ru") or label.get("en") or bank.upper(), 200)),
+                  "DESCRIPTION:" + _ics_text(desc), "TRANSP:TRANSPARENT"]
+        if url:
+            lines.append("URL:" + url)
+        lines.append("END:VEVENT")
+    lines.append("END:VCALENDAR")
+    return ("\r\n".join(_ics_fold(x) for x in lines) + "\r\n").encode("utf-8")
 
 
 def build_rss(feed: list[dict], site_url: str) -> bytes:
@@ -1490,6 +1537,17 @@ def run(out_dir: str) -> int:
             seen_url.add(key_url)
         feed.append(i)
     feed = feed[:MAX_ITEMS]
+    # first_seen: when this collector first saw the entry (shows the real detection delay). Entries already in the
+    # previous feed without it stay unknown instead of pretending they were found now.
+    prev_seen = {i["id"]: i.get("first_seen") for i in prev_feed["items"]}
+    for i in feed:
+        if i["id"] in prev_seen:
+            if prev_seen[i["id"]]:
+                i["first_seen"] = prev_seen[i["id"]]
+            else:
+                i.pop("first_seen", None)
+        else:
+            i["first_seen"] = iso(NOW)
     coins = results.get("coingecko", ("", None, None))[1] or prev_market.get("coins", [])
     apply_scores(feed, MAJOR_COINS | {c["symbol"] for c in coins})
 
@@ -1502,6 +1560,7 @@ def run(out_dir: str) -> int:
     write_json(out_dir, "market.json", market)
     write_json(out_dir, "status.json", {"generated_at": iso(NOW), "sources": status})
     write_file(os.path.dirname(out_dir), "feed.xml", build_rss(feed, os.environ.get("SITE_URL", "").strip()))
+    write_file(os.path.dirname(out_dir), "calendar.ics", build_ics(market.get("calendar") or []))
     if buzz:
         try:
             bstat = buzz.run(out_dir, buzz_results, feed, NOW)

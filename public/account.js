@@ -297,6 +297,18 @@
     }).catch(function (e) { say(errText(e), true); });
   }
 
+  // «Ошибка» / «Шум» on a card: insert-only row (item id + fixed kind), see supabase/schema.sql
+  if (BASE && KEY && CFG.feedback === true) {
+    window.OTSEVO_FEEDBACK = function (itemId, kind) {
+      if (!/^[0-9a-f]{16}$/.test(itemId) || (kind !== 'error' && kind !== 'noise')) return Promise.reject(new Error('bad'));
+      return token().then(function (s) {
+        if (!s) throw new Error('nosession');
+        return api('/rest/v1/feedback', { method: 'POST', body: { item_id: itemId, kind: kind }, prefer: 'return=minimal' }, s.access_token)
+          .catch(function (e) { if (e.status === 409) return null; throw e; });  // already marked: fine
+      });
+    };
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var root = document.documentElement;
     function ungate() { root.classList.remove('gated'); }

@@ -24,14 +24,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Отсево — RSS" href="feed.xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=20261227a">
-<script src="theme.js?v=20261227a"></script>
-<script src="stats.js?v=20261227a" defer></script>
-<script src="impact.js?v=20261227a" defer></script>
-<script src="app.js?v=20261227a" defer></script>
-<script src="config.js?v=20261227a" defer></script>
-<script src="account.js?v=20261227a" defer></script>
-<script src="tour.js?v=20261227a" defer></script>
+<link rel="stylesheet" href="style.css?v=20261227b">
+<script src="theme.js?v=20261227b"></script>
+<script src="stats.js?v=20261227b" defer></script>
+<script src="impact.js?v=20261227b" defer></script>
+<script src="app.js?v=20261227b" defer></script>
+<script src="config.js?v=20261227b" defer></script>
+<script src="account.js?v=20261227b" defer></script>
+<script src="tour.js?v=20261227b" defer></script>
 </head>
 <body>
 <a class="skip" href="#content" data-i18n="skip">К содержимому</a>
@@ -82,6 +82,7 @@
     <p class="updated stale" id="error" hidden><span data-i18n="load_error">Не удалось загрузить данные.</span> <button type="button" class="btn" id="retry" data-i18n="retry">Повторить</button></p>
     <p class="since" id="since" hidden aria-live="polite"></p>
     <div class="watchbar watch" id="watchbar">
+      <p class="watch-onb" id="watch-onb" hidden></p>
       <span class="watchbar-h" data-i18n="my_list">Мой список:</span>
       <span id="watchlist" class="row"></span>
       <form id="watch-form" autocomplete="off">
@@ -102,6 +103,7 @@
   </div>
 
   <section class="panel" id="panel-main" role="tabpanel" aria-labelledby="tab-main">
+    <p class="digest" id="digest" aria-live="polite"></p>
     <p class="note" data-i18n="main_note"></p>
     <div class="row">
       <label class="check"><input type="checkbox" id="tr-main"> <span data-i18n="tr_toggle">Перевод заголовков</span></label>
@@ -144,6 +146,10 @@
     <p class="note" data-i18n="watch_note"></p>
   </section>
 
+  <section class="panel" id="panel-asset" aria-live="polite" hidden>
+    <div id="asset"></div>
+  </section>
+
   <section class="panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market" hidden>
     <h2 data-i18n="spikes_h">Всплески объёма за последний час</h2>
     <p class="note" data-i18n="spikes_note"></p>
@@ -182,5 +188,6 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="btn to-top" id="to-top" hidden data-i18n="top">↑ Наверх</button>
 </body>
 </html>

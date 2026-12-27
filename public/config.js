@@ -3,5 +3,7 @@
    (supabase/schema.sql). Never put the service_role / secret key here. Empty values = accounts off. */
 window.OTSEVO_CONFIG = Object.freeze({
   supabaseUrl: 'https://wggzxsxjokjauubuhrhi.supabase.co',
-  supabaseAnonKey: 'sb_publishable_GGr21B-Wgu5_5eMryy_y5Q_X_oyyj4i'
+  supabaseAnonKey: 'sb_publishable_GGr21B-Wgu5_5eMryy_y5Q_X_oyyj4i',
+  // «Ошибка» / «Шум» buttons: turn on only after the feedback table from supabase/schema.sql exists
+  feedback: false
 });

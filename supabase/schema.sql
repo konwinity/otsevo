@@ -55,3 +55,32 @@ end $$;
 revoke all on function public.delete_me() from public, anon;
 revoke all on function public.delete_me() from authenticated;
 grant execute on function public.delete_me() to authenticated;
+
+-- ------------------------------------------------------------------ feedback («Ошибка» / «Шум» on a card)
+-- Insert-only for signed-in users; nobody can read others' rows through the API. Fixed kinds, no free text
+-- (no personal data beyond the account id). Rows go away with the account (on delete cascade).
+create table if not exists public.feedback (
+  id         bigint generated always as identity primary key,
+  user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  item_id    text not null check (item_id ~ '^[0-9a-f]{16}$'),
+  kind       text not null check (kind in ('error', 'noise')),
+  created_at timestamptz not null default now(),
+  unique (user_id, item_id, kind)
+);
+alter table public.feedback enable row level security;
+revoke all on public.feedback from public, anon, authenticated;
+grant insert (item_id, kind) on public.feedback to authenticated;
+drop policy if exists feedback_insert_own on public.feedback;
+create policy feedback_insert_own on public.feedback for insert to authenticated with check (user_id = auth.uid());
+
+-- at most 50 marks per user per day: the free database must not be flooded
+create or replace function public.feedback_limit() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.feedback f where f.user_id = new.user_id and f.created_at > now() - interval '1 day') >= 50 then
+    raise exception 'feedback limit reached';
+  end if;
+  return new;
+end $$;
+revoke all on function public.feedback_limit() from public, anon, authenticated;
+drop trigger if exists feedback_limit on public.feedback;
+create trigger feedback_limit before insert on public.feedback for each row execute function public.feedback_limit();
