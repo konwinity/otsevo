@@ -15,6 +15,10 @@
     t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   document.documentElement.setAttribute('data-theme', t);
+  // colour accent: a thank-you for voluntary supporters (support.html), purely cosmetic
+  var ac = null;
+  try { ac = localStorage.getItem('otsevo.accent'); } catch (e) { /* storage blocked */ }
+  if (ac === 'teal' || ac === 'blue' || ac === 'amber' || ac === 'violet') document.documentElement.setAttribute('data-accent', ac);
   // The feed is open to everyone; an account only syncs the watch list and settings between devices.
   function paint() {
     var b = document.getElementById('theme');

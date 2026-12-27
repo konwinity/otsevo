@@ -7,7 +7,7 @@
   var CFG = window.OTSEVO_CONFIG || {};
   var BASE = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(CFG.supabaseUrl || '') ? CFG.supabaseUrl : '';
   var KEY = typeof CFG.supabaseAnonKey === 'string' ? CFG.supabaseAnonKey : '';
-  var SYNC_KEYS = ['otsevo.watch', 'otsevo.lang', 'otsevo.theme', 'otsevo.tr', 'otsevo.seen'];
+  var SYNC_KEYS = ['otsevo.watch', 'otsevo.lang', 'otsevo.theme', 'otsevo.tr', 'otsevo.seen', 'otsevo.accent'];
   var ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
   var SESSION = 'otsevo.session';
   // Note: tokens live in localStorage. Publish on a custom domain (not a shared *.github.io origin) once accounts are on.
@@ -155,7 +155,7 @@
       var w = JSON.parse(r['otsevo.watch'] || '[]');
       if (Array.isArray(w)) o['otsevo.watch'] = JSON.stringify(w.filter(function (x) { return typeof x === 'string' && /^[A-Z0-9.]{1,12}$/.test(x); }).slice(0, 50));
     } catch (e) { /* ignore broken value */ }
-    ['otsevo.lang', 'otsevo.theme', 'otsevo.tr'].forEach(function (k) {
+    ['otsevo.lang', 'otsevo.theme', 'otsevo.tr', 'otsevo.accent'].forEach(function (k) {
       if (typeof r[k] === 'string' && /^[a-z0-9]{1,8}$/.test(r[k])) o[k] = r[k];
     });
     var sn = r['otsevo.seen'];

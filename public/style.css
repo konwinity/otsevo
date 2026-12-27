@@ -461,3 +461,29 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
 /* sign-in: Cloudflare Turnstile box */
 .acc-captcha { margin: 10px 0; min-height: 65px; }
 .acc-captcha:empty { min-height: 0; margin: 0; }
+
+/* ---- 2026-12-28: voluntary support (support.js) + supporter colour accents ---- */
+[data-accent="teal"]   { --accent: #0E6B63; --accent-strong: #0E7C72; --hl: rgba(14,124,114,.08); }
+[data-accent="blue"]   { --accent: #1E4DA0; --accent-strong: #2563EB; --hl: rgba(37,99,235,.08); }
+[data-accent="amber"]  { --accent: #8A5A00; --accent-strong: #B45309; --hl: rgba(180,83,9,.08); }
+[data-accent="violet"] { --accent: #5B2A9E; --accent-strong: #7C3AED; --hl: rgba(124,58,237,.08); }
+[data-theme="dark"][data-accent="teal"]   { --accent: #5ED1C4; --accent-strong: #0E7C72; --hl: rgba(94,209,196,.12); }
+[data-theme="dark"][data-accent="blue"]   { --accent: #8DB4FF; --accent-strong: #2563EB; --hl: rgba(141,180,255,.12); }
+[data-theme="dark"][data-accent="amber"]  { --accent: #F2C062; --accent-strong: #B45309; --hl: rgba(242,192,98,.12); }
+[data-theme="dark"][data-accent="violet"] { --accent: #C4A5FF; --accent-strong: #7C3AED; --hl: rgba(196,165,255,.12); }
+.support-card:not([hidden]) { position: relative; display: block; max-width: 720px; margin: 28px 0 8px; padding: 16px 44px 14px 18px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.support-card h2 { margin: 0 0 6px; font-size: 17px; }
+.support-card p { margin: 0 0 10px; font-size: 14.5px; color: var(--muted); }
+.support-x { position: absolute; top: 6px; right: 6px; min-width: 36px; min-height: 36px; border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer; }
+.support-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.support-btn { text-decoration: none; }
+.support-more { font-size: 14px; }
+.support-later { background: none; }
+#support-link[hidden] { display: none; }
+.accent-chip::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; background: #C3073F; vertical-align: -1px; }
+.accent-chip[data-swatch="teal"]::before { background: #0E7C72; }
+.accent-chip[data-swatch="blue"]::before { background: #2563EB; }
+.accent-chip[data-swatch="amber"]::before { background: #B45309; }
+.accent-chip[data-swatch="violet"]::before { background: #7C3AED; }
+.accent-chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-text); }

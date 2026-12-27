@@ -307,10 +307,10 @@ class Assets(unittest.TestCase):
         import re
         pub = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
         versions = set()
-        for page in ("index.html", "about.html", "legal.html"):
+        for page in ("index.html", "about.html", "legal.html", "support.html"):
             with open(os.path.join(pub, page), encoding="utf-8") as fh:
                 html = fh.read()
-            refs = re.findall(r'(?:src|href)="((?:style\.css|theme\.js|impact\.js|app\.js)[^"]*)"', html)
+            refs = re.findall(r'(?:src|href)="((?:style\.css|theme\.js|impact\.js|app\.js|support\.js|config\.js)[^"]*)"', html)
             self.assertTrue(refs, page)
             for r in refs:
                 self.assertIn("?v=", r, page)
@@ -584,6 +584,48 @@ class CoinbasePairs(unittest.TestCase):
     def test_press_releases_not_collapsed(self):
         self.assertNotIn("sec_press", collect.SEC_FILINGS)
         self.assertNotIn("sec_susp", collect.SEC_FILINGS)
+
+
+class Support(unittest.TestCase):
+    """Voluntary support: links allow-listed, never a paywall, strings in all three languages."""
+    PUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
+
+    def _read(self, name):
+        with open(os.path.join(self.PUB, name), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_config_links_allowlisted(self):
+        import re
+        cfg = self._read("config.js")
+        block = re.search(r"support:\s*Object\.freeze\(\{(.*?)\}\)", cfg, re.S)
+        self.assertTrue(block)
+        for url in re.findall(r"'([^']*)'", block.group(1)):
+            if url:
+                self.assertRegex(url, r"^https://(www\.)?(ko-fi\.com|buycoffee\.to|liberapay\.com|buy\.stripe\.com)/")
+
+    def test_no_html_sinks_and_i18n_parity(self):
+        import re
+        js = self._read("support.js")
+        for sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("):
+            self.assertNotIn(sink, js)
+        langs = {}
+        for lang in ("ru", "pl", "en"):
+            m = re.search(r"\n    %s: \{(.*?) acc: \{" % lang, js, re.S)
+            self.assertTrue(m, lang)
+            langs[lang] = sorted(re.findall(r"(?:^|[{,])\s*(\w+): '", m.group(1)))
+        self.assertEqual(langs["ru"], langs["pl"])
+        self.assertEqual(langs["ru"], langs["en"])
+
+    def test_pages_and_privacy(self):
+        self.assertIn("support.html", self._read("sitemap.xml"))
+        self.assertIn('id="support-card"', self._read("index.html"))
+        legal = self._read("legal.html")
+        self.assertIn("support.html", legal)
+        self.assertIn("напоминание о поддержке", legal)
+        page = self._read("support.html")
+        self.assertIn("require-trusted-types-for 'script'", page)
+        self.assertNotIn("style=", page)
+        self.assertIn("Не инвестиционная рекомендация", page)
 
 
 if __name__ == "__main__":

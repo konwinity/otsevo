@@ -7,5 +7,8 @@ window.OTSEVO_CONFIG = Object.freeze({
   // «Ошибка» / «Шум» buttons: turn on only after the feedback table from supabase/schema.sql exists
   feedback: true,
   // Cloudflare Turnstile SITE key (public). Empty = no captcha. The SECRET key goes only into Supabase → Attack Protection.
-  captchaSiteKey: '0x4AAAAAAHD1C5uwFeuxhFRq'
+  captchaSiteKey: '0x4AAAAAAHD1C5uwFeuxhFRq',
+  // Voluntary support links (https only; ko-fi.com, buycoffee.to, liberapay.com, buy.stripe.com).
+  // Empty = the «Поддержать» link, card and buttons stay hidden. Nothing is ever paywalled.
+  support: Object.freeze({ kofi: '', buycoffee: '' })
 });
