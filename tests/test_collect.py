@@ -476,8 +476,6 @@ class HostileSources(unittest.TestCase):
         self.assertIn("persist-credentials: false", wf)
         self.assertEqual(re.findall(r"uses: [\w./-]+@v\d", wf), [])  # actions pinned to commit SHAs
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class Calendar(unittest.TestCase):
@@ -554,3 +552,39 @@ class TelegramFallback(unittest.TestCase):
             collect.PREV["feed.json"] = prev
         self.assertEqual([i["impact"] for i in out], ["deriv_new", "delisting"])
         self.assertEqual(out[0]["url"], "https://t.me/Chan/1")
+
+
+class CoinbasePairs(unittest.TestCase):
+    """Pair that comes online after being offline is a listing; events of one pair never share an id."""
+
+    def run_with(self, prev, now):
+        old = collect.PREV.get("coinbase_products.json")
+        collect.PREV["coinbase_products.json"] = prev
+        try:
+            with mock.patch.object(collect, "fetch_json", return_value=now):
+                return collect.src_coinbase_pairs()[0]
+        finally:
+            collect.PREV["coinbase_products.json"] = old
+
+    def test_transitions(self):
+        out = self.run_with({"AAA-USD": {"status": "offline", "disabled": False},
+                             "BBB-USD": {"status": "online", "disabled": False},
+                             "CCC-USD": {"status": "online", "disabled": False}},
+                            [{"id": "AAA-USD", "status": "online", "trading_disabled": False},
+                             {"id": "BBB-USD", "status": "delisted", "trading_disabled": False},
+                             {"id": "CCC-USD", "status": "online", "trading_disabled": True}])
+        self.assertEqual(sorted(i["kind"] for i in out), ["delisting", "exchange", "listing"])
+        self.assertEqual(len({i["id"] for i in out}), 3)
+
+    def test_same_pair_events_differ(self):
+        a = collect.item("coinbase_pairs", collect.NOW, "crypto", "listing", {}, "X-USD", "https://e.x/X", key="|listing|d")
+        b = collect.item("coinbase_pairs", collect.NOW, "crypto", "delisting", {}, "X-USD", "https://e.x/X", key="|delisting|d")
+        self.assertNotEqual(a["id"], b["id"])
+
+    def test_press_releases_not_collapsed(self):
+        self.assertNotIn("sec_press", collect.SEC_FILINGS)
+        self.assertNotIn("sec_susp", collect.SEC_FILINGS)
+
+
+if __name__ == "__main__":
+    unittest.main()

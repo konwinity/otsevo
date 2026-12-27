@@ -15,6 +15,7 @@ import json
 import math
 import os
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -143,6 +144,14 @@ def fetch_telegram(key: str) -> list[dict]:
     return parse_telegram(c.fetch_text(f"https://t.me/s/{TELEGRAM[key]}"), key)
 
 
+class _RefuseRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(newurl, code, "redirect refused (Authorization header)", headers, fp)
+
+
+_NO_REDIRECT = urllib.request.build_opener(_RefuseRedirect)
+
+
 def fetch_reddit() -> list[dict]:
     """Reddit gives data only via OAuth. Runs when REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET are set (GitHub secrets)."""
     cid, secret = os.environ.get("REDDIT_CLIENT_ID", "").strip(), os.environ.get("REDDIT_CLIENT_SECRET", "").strip()
@@ -153,13 +162,13 @@ def fetch_reddit() -> list[dict]:
                                  data=urllib.parse.urlencode({"grant_type": "client_credentials"}).encode(),
                                  headers={"User-Agent": ua, "Authorization": "Basic " +
                                           base64.b64encode(f"{cid}:{secret}".encode()).decode()})
-    with urllib.request.urlopen(req, timeout=c.TIMEOUT) as r:  # noqa: S310 - fixed https URL
+    with _NO_REDIRECT.open(req, timeout=c.TIMEOUT) as r:  # fixed https URL; never follow a redirect with the key
         token = json.loads(r.read(100_000))["access_token"]
     out = []
     for sub in SUBREDDITS:
         req = urllib.request.Request(f"https://oauth.reddit.com/r/{sub}/top?t=day&limit=40",
                                      headers={"User-Agent": ua, "Authorization": "Bearer " + token})
-        with urllib.request.urlopen(req, timeout=c.TIMEOUT) as r:  # noqa: S310 - fixed https URL
+        with _NO_REDIRECT.open(req, timeout=c.TIMEOUT) as r:  # fixed https URL; token never forwarded
             d = json.loads(r.read(5_000_000))
         for ch in d["data"]["children"]:
             p = ch["data"]
@@ -249,12 +258,12 @@ def cluster(arts: list[dict], official: list[dict]) -> list[dict]:
 # ------------------------------------------------------------------ entry point
 def run(out_dir: str, results: dict, official: list[dict], now: datetime) -> list[dict]:
     """results: {source_id: ("ok", articles, None) | ("error", None, message)} from collect.run's pool."""
-    prev = c.load_prev(out_dir, "buzz_raw.json")
+    prev = c.load_prev(out_dir, "buzz_raw.json", required=False)  # optional: never blocks the official feed
     prev = prev if isinstance(prev, dict) else {}
-    prev_status = {s.get("id"): s for s in prev.get("status", []) if isinstance(s, dict)}
+    prev_status = {s.get("id"): s for s in prev.get("status") or [] if isinstance(s, dict)}
     lo, hi = c.iso(now - timedelta(hours=KEEP_H)), c.iso(now + timedelta(hours=2))
     arts, status = {}, []
-    for a in prev.get("articles", []):
+    for a in prev.get("articles") or []:
         if (isinstance(a, dict) and isinstance(a.get("ts"), str) and lo <= a["ts"] <= hi and a.get("id")
                 and str(a.get("url", "")).startswith("https://") and a.get("pub") and a.get("title")):
             arts[a["id"]] = a

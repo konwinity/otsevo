@@ -24,15 +24,15 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Отсево — RSS" href="feed.xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=20261227d">
-<script src="theme.js?v=20261227d"></script>
-<script src="stats.js?v=20261227d" defer></script>
-<script src="impact.js?v=20261227d" defer></script>
-<script src="impact-more.js?v=20261227d" defer></script>
-<script src="app.js?v=20261227d" defer></script>
-<script src="config.js?v=20261227d" defer></script>
-<script src="account.js?v=20261227d" defer></script>
-<script src="tour.js?v=20261227d" defer></script>
+<link rel="stylesheet" href="style.css?v=20261227e">
+<script src="theme.js?v=20261227e"></script>
+<script src="stats.js?v=20261227e" defer></script>
+<script src="impact.js?v=20261227e" defer></script>
+<script src="impact-more.js?v=20261227e" defer></script>
+<script src="app.js?v=20261227e" defer></script>
+<script src="config.js?v=20261227e" defer></script>
+<script src="account.js?v=20261227e" defer></script>
+<script src="tour.js?v=20261227e" defer></script>
 </head>
 <body>
 <a class="skip" href="#content" data-i18n="skip">К содержимому</a>
@@ -90,6 +90,7 @@
         <input type="text" id="watch-input" placeholder="BTC, NVDA…" data-i18n-label="add_label" aria-label="Добавить тикер" maxlength="12" spellcheck="false">
         <button type="submit" class="btn" data-i18n="add">Добавить</button>
       </form>
+      <button type="button" class="chip watch-only" id="watch-only" aria-pressed="false" hidden>Показать только мой список</button>
       <span class="watch-suggest row" id="watch-suggest" hidden></span>
     </div>
   </section>
@@ -147,7 +148,7 @@
     <p class="note" data-i18n="watch_note"></p>
   </section>
 
-  <section class="panel" id="panel-asset" aria-live="polite" hidden>
+  <section class="panel" id="panel-asset" hidden>
     <div id="asset"></div>
   </section>
 

@@ -76,6 +76,8 @@ create policy feedback_insert_own on public.feedback for insert to authenticated
 -- at most 50 marks per user per day: the free database must not be flooded
 create or replace function public.feedback_limit() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
+  -- serialize one user's parallel inserts, otherwise each sees the old count
+  perform pg_advisory_xact_lock(hashtextextended(new.user_id::text, 0));
   if (select count(*) from public.feedback f where f.user_id = new.user_id and f.created_at > now() - interval '1 day') >= 50 then
     raise exception 'feedback limit reached';
   end if;

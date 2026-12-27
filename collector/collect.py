@@ -20,6 +20,7 @@ import concurrent.futures as cf
 import email.utils
 import hashlib
 import html
+import http.client
 import json
 import math
 import os
@@ -58,7 +59,7 @@ def fetch(url: str, ua: str = GENERIC_UA, tries: int = 3) -> bytes:
             # 401/403: refused, do not hammer. 404: retried once (the Fed feed flaps). Others: retried.
             if e.code in (401, 403) or (e.code == 404 and attempt >= 1) or attempt == tries - 1:
                 raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException):
             if attempt == tries - 1:
                 raise
         time.sleep(2 * (attempt + 1))
@@ -99,7 +100,7 @@ def _fetch(url: str, ua: str) -> bytes:
         enc = (r.headers.get("Content-Encoding") or "").lower()
         chunks, size = [], 0
         while True:
-            chunk = r.read(65536)
+            chunk = r.read1(65536)  # returns after each receive, so a slow-drip server hits the deadline
             if not chunk:
                 break
             chunks.append(chunk)
@@ -368,7 +369,7 @@ def with_tg_fallback(api, source: str, channel: str):
     def run():
         try:
             return api()
-        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError, KeyError) as e:
+        except Exception as e:  # noqa: BLE001 - any API failure (HTTP, parse, schema) tries the channel
             try:
                 return tg_exchange(source, channel)
             except Exception:  # noqa: BLE001 - report the original API error, not the fallback's
@@ -459,16 +460,22 @@ def src_coinbase_pairs():
             p = prev.get(pid)
             url = f"https://exchange.coinbase.com/trade/{pid}"
             base = pid.split("-")[0]
-            if p is None and s["status"] == "online":
+            day = iso(NOW)[:10]
+            if s["status"] == "online" and (p is None or p.get("status") not in ("online", "delisted")):
                 out.append(item("coinbase_pairs", NOW, "crypto", "listing", tr("cb_new_pair", pair=pid), pid, url,
-                                [base], tr("cb_note")))
+                                [base], tr("cb_note"), key=f"|listing|{day}"))
             elif p and s["status"] == "delisted" and p.get("status") != "delisted":
                 out.append(item("coinbase_pairs", NOW, "crypto", "delisting", tr("cb_delisted", pair=pid), pid, url,
-                                [base], tr("cb_note")))
+                                [base], tr("cb_note"), key=f"|delisting|{day}"))
             elif p and s["disabled"] and not p.get("disabled"):
                 out.append(item("coinbase_pairs", NOW, "crypto", "exchange", tr("cb_disabled", pair=pid), pid, url,
-                                [base], tr("cb_note"), impact="cb_disabled"))
+                                [base], tr("cb_note"), impact="cb_disabled", key=f"|disabled|{day}"))
     return out, snap
+
+
+HACK_HOSTS = re.compile(r"(^|\.)(x\.com|twitter\.com|medium\.com|mirror\.xyz|github\.com|rekt\.news|defillama\.com|"
+                        r"etherscan\.io|bscscan\.com|arbiscan\.io|polygonscan\.com|solscan\.io|substack\.com|"
+                        r"peckshield\.com|certik\.com|slowmist\.com|cyvers\.ai|t\.me)$", re.I)
 
 
 def src_hacks():
@@ -481,7 +488,9 @@ def src_hacks():
         amt = h.get("amount") or 0
         chain = ", ".join(h.get("chain") or [])
         url = h.get("source") or ""
-        if not url.startswith("https://"):
+        # third-party link from a crowd-edited record: only well-known report hosts, else the DefiLlama page
+        host = urllib.parse.urlsplit(url).hostname or ""
+        if not url.startswith("https://") or not HACK_HOSTS.search(host):
             url = "https://defillama.com/hacks"
         label = tr("hack_amt", amount=money_all(amt)) if amt else tr("hack")
         out.append(item("defillama", dt, "crypto", "hack", label, h["name"] + (f" ({chain})" if chain else ""),
@@ -711,7 +720,7 @@ def parse_halts(root: ET.Element):
             dt = parse_date(it.findtext("pubDate"))
         if not dt or not sym:
             continue
-        reason = pick(HALT_REASONS, code, f"код {code}")
+        reason = pick(HALT_REASONS, code) if code in HALT_REASONS else tr("halt_code", code=code)
         when = (f("ResumptionDate") + " " + f("ResumptionTradeTime")).strip()
         extra = (tr("halt_extra_res", code=code, market=f("Market"), when=when) if f("ResumptionTradeTime")
                  else tr("halt_extra", code=code, market=f("Market")))
@@ -1256,12 +1265,13 @@ def score_item(i: dict, majors: set[str]) -> tuple[int, str | None]:
     return 40, None
 
 
+SEC_FILINGS = ("sec_edgar", "sec_market")  # EDGAR documents: one filing = one folder (sec_press / sec_susp are not)
 RATE_LABEL = {"fomc statement": "fed_rate", "monetary policy decision": "ecb_rate"}
 
 
 def apply_scores(items: list[dict], majors: set[str]) -> None:
     for i in items:
-        sec = i["source"].startswith("sec_")
+        sec = i["source"] in SEC_FILINGS
         if sec and any(a in i.get("url", "") for a in CEO_ACC):
             i["label"], i["impact"] = tr("f_8-K_ceo"), "8k:ceo"
         elif sec and (not i.get("impact") or i["impact"] == "8k:ceo"):
@@ -1314,14 +1324,14 @@ def valid_prev_items(items) -> list[dict]:
     return out
 
 
-def prev_fail(name: str, e: Exception) -> None:
+def prev_fail(name: str, e: Exception, required: bool = True) -> None:
     msg = f"previous {name} not loaded from PREV_URL: {type(e).__name__}"
-    if os.environ.get("GITHUB_ACTIONS") == "true":  # publishing now would lose carried history for good
+    if required and os.environ.get("GITHUB_ACTIONS") == "true":  # publishing now would lose carried history for good
         raise SystemExit("ERROR " + msg + " (site not updated this run)")
     print("  WARN " + msg)
 
 
-def load_prev(out_dir: str, name: str):
+def load_prev(out_dir: str, name: str, required: bool = True):
     path = os.path.join(out_dir, name)
     if os.path.exists(path):
         try:
@@ -1336,9 +1346,9 @@ def load_prev(out_dir: str, name: str):
             return fetch_json(f"{base}/data/{name}?t={int(time.time())}")
         except urllib.error.HTTPError as e:
             if e.code != 404:
-                prev_fail(name, e)
+                prev_fail(name, e, required)
         except Exception as e:  # noqa: BLE001
-            prev_fail(name, e)
+            prev_fail(name, e, required)
     return None
 
 
@@ -1529,7 +1539,7 @@ def run(out_dir: str) -> int:
     lo, hi = iso(NOW - timedelta(days=KEEP_DAYS)), iso(NOW + timedelta(hours=2))
     seen_id, seen_url, seen_same, feed, per_source = set(), set(), set(), [], {}
     for i in sorted(items, key=lambda x: x["ts"], reverse=True):
-        key_url = i["url"].rsplit("/", 1)[0] if i["source"].startswith("sec_") and i["url"] else None
+        key_url = i["url"].rsplit("/", 1)[0] if i["source"] in SEC_FILINGS and i["url"] else None
         same = (i["source"], i["title"], i["ts"])
         if i["id"] in seen_id or same in seen_same or (key_url and key_url in seen_url) or not (lo <= i["ts"] <= hi):
             continue

@@ -35,7 +35,7 @@
       del: 'Delete account', del_confirm: 'Delete the account and saved settings permanently? Click again to confirm.',
       deleted: 'Account deleted', close: 'Close' }
   };
-  function lang() { var l = read('otsevo.lang'); return TXT[l] ? l : 'ru'; }
+  function lang() { var l = read('otsevo.lang') || document.documentElement.lang; return TXT[l] ? l : 'ru'; }  // same as the page
   function t(k) { return TXT[lang()][k]; }
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
@@ -88,6 +88,7 @@
   // ------------------------------------------------------------------ sync
   // otsevo.synced = settings as last agreed with the account, used to tell local changes from remote ones.
   var SYNCED = 'otsevo.synced';
+  var OWNER = 'otsevo.owner';  // account id the local settings belong to
   function localSettings() {
     var o = {};
     SYNC_KEYS.forEach(function (k) { var v = read(k); if (v !== null) o[k] = String(v).slice(0, 2000); });
@@ -122,7 +123,7 @@
   }
   function pull() {
     return token().then(function (s) {
-      if (!s) return false;
+      if (!s) return [];
       return api('/rest/v1/profiles?select=settings,plan&id=eq.' + encodeURIComponent(s.user.id), {}, s.access_token).then(function (rows) {
         if (!rows || !rows.length) throw new Error('noprofile');
         var remote = cleanRemote(rows[0].settings), local = localSettings(), base = {};
@@ -148,7 +149,7 @@
     });
   }
   function forgetLocal() {  // shared computer: the next person must not inherit this account's list
-    write(SESSION, null); write(SYNCED, null); write('otsevo.watch', null); write('otsevo.tr', null); write('otsevo.seen', null);
+    write(SESSION, null); write(SYNCED, null); write(OWNER, null); write('otsevo.watch', null); write('otsevo.tr', null); write('otsevo.seen', null);
   }
   var syncTimer = null;
   function startSync() {
@@ -268,6 +269,9 @@
     api('/auth/v1/verify', { method: 'POST', body: { type: 'email', email: state.email, token: code } })
       .then(function (s) {
         if (!saveSession(s)) throw new Error('auth');
+        var owner = read(OWNER), me = session().user.id;
+        if (owner && owner !== me) { write(SYNCED, null); write('otsevo.watch', null); write('otsevo.tr', null); write('otsevo.seen', null); }
+        write(OWNER, me);
         try { sessionStorage.setItem('otsevo.welcome', '1'); } catch (e) { /* storage blocked */ }
         // signed in: sync problems below are not "wrong code"
         return pull().then(function (changed) {
@@ -326,6 +330,7 @@
     if (!session()) root.classList.add('gated');  // session dropped (expired / signed out in another tab)
     if (session()) {
       pull().then(function (changed) {
+        if (!session()) { root.classList.add('gated'); render(); return; }  // refresh token rejected meanwhile
         // only the "read" mark changed: tell the feed instead of reloading the page
         if (changed.some(function (k) { return k !== 'otsevo.seen'; })) location.reload();
         else { if (changed.length) document.dispatchEvent(new Event('otsevo:seen')); render(); }

@@ -16,9 +16,9 @@
       dir_all: 'Любое направление', dir_hint: 'Правило по типу события, не прогноз и не совет', dirf_up: '↑ Рост', dirf_down: '↓ Падение', dirf_move: '↕ Резкий ход', dir_label: 'Типичная реакция цены на такие события', tab_main: 'Важное', main_note: 'Самое значимое за 14 дней (важность 90+). Важность и стрелка — правило по типу события, не прогноз и не совет.', main_empty: 'За 14 дней особо крупных событий не было. Остальное — во вкладке «Всё подряд».', imp: 'Важность ', dir_down: '↓ обычно вниз', dir_up: '↑ обычно вверх', dir_move: '↕ возможен резкий ход', tr_toggle: 'Перевод заголовков', tr_label: 'Перевод: ', tr_unsupported: 'Перевод делает сам браузер на вашем устройстве, без отправки текста на сервер. Он работает в Chrome 138+ на компьютере; в этом браузере пока недоступен.', tr_wait: 'перевожу…', tab_feed: 'Всё подряд', tab_market: 'Объёмы и цены', tab_calendar: 'Заседания ЦБ', tab_sources: 'Источники', tab_buzz: 'СМИ пишут', buzz_note: 'Это не официальные данные. Здесь новости СМИ и публичных Telegram-каналов, которые одновременно, в пределах 36 часов, написали минимум {min} независимых издания. Одна новость в одном месте сюда не попадает. Если появилась официальная запись (биржа, регулятор, SEC), она указана под новостью. Совпадение заголовков ищет алгоритм, он может ошибаться: проверяйте по ссылкам.', buzz_empty: 'Пока нет новостей, о которых пишут хотя бы два независимых издания. Официальные события — во вкладке «Всё подряд».', buzz_n: 'Независимых источников: {n}', buzz_conf: 'Есть официальная запись: ', buzz_unconf: 'Официального подтверждения пока нет', buzz_src_h: 'Неофициальные источники раздела «СМИ пишут»', buzz_src_note: 'Эти источники не попадают в основную ленту. Их заголовки используются только в разделе «СМИ пишут».', buzz_tg: 'Telegram',
       search_ph: 'Поиск: тикер ($BTC — точно), компания, биржа, слова…', search_label: 'Поиск по ленте', kind_label: 'Тип события',
       reset: 'Сбросить', my_list: 'Мой список:', add: 'Добавить', add_label: 'Добавить тикер в список',
-      only_watch: 'Только мой список', show_insider: 'Показывать Форму 4 (сделки инсайдеров)', only_new: 'Только новое',
+      only_watch: 'Только мой список', watch_only: 'Показать только мой список', watch_only_on: 'Показан только мой список', main_empty_watch: 'По тикерам из вашего списка важных событий за 14 дней нет. Отключите «Показан только мой список», чтобы увидеть все.', show_insider: 'Показывать Форму 4 (сделки инсайдеров)', only_new: 'Только новое',
       watch_note: 'Список тикеров хранится в вашем аккаунте и одинаков на всех ваших устройствах. Отметка «новое» снимается кнопкой «Отметить прочитанным» или сама, если вы пробыли на сайте пару минут. Записи из списка подсвечиваются и показываются всегда, включая Форму 4. Блок «К чему может привести» — общий типовой сценарий для такого вида событий, а не прогноз и не инвестиционный совет.',
-      mark_read: 'Отметить прочитанным', marked: 'Отмечено как прочитанное', since_w: 'Из вашего списка: {w}.', added: 'Добавлено в список: {v}', welcome: 'Вы вошли. Лента открыта.', popular: 'Популярные:', gate_prev: 'Сейчас в ленте', gate_more: 'Ещё событий за 7 дней: {n}. Они откроются после входа.', shared_h: 'Вам прислали событие', shared_cta: 'Войдите, чтобы видеть всю ленту', shared_gone: 'Этого события уже нет в ленте: записи хранятся 14 дней.', rel_m: ' мин', rel_h: ' ч', stale_warn: ' Обновление задерживается.',
+      watch_full: 'В списке уже 50 тикеров: удалите лишние.', mark_read: 'Отметить прочитанным', marked: 'Отмечено как прочитанное', since_w: 'Из вашего списка: {w}.', added: 'Добавлено в список: {v}', welcome: 'Вы вошли. Лента открыта.', popular: 'Популярные:', gate_prev: 'Сейчас в ленте', gate_more: 'Ещё событий за 7 дней: {n}. Они откроются после входа.', shared_h: 'Вам прислали событие', shared_cta: 'Войдите, чтобы видеть всю ленту', shared_gone: 'Этого события уже нет в ленте: записи хранятся 14 дней.', rel_m: ' мин', rel_h: ' ч', stale_warn: ' Обновление задерживается.',
       asset_back: '← К ленте', asset_note: 'Все события по {t} за 14 дней — столько хранит лента. Не инвестиционная рекомендация.', asset_empty: 'За 14 дней событий по {t} нет.', asset_add: '+ В мой список', asset_in: '✓ В вашем списке', asset_spike: 'Всплеск объёма за час: ×{r} к медиане 7 дней', asset_open: 'Все события по тикеру', onb_h: 'Добавьте 2–3 тикера, которые вы держите или смотрите: их события будут подсвечены и всегда видны.', onb_skip: 'Пропустить', dg_h: 'За сутки:', dg_n: 'событий — {n}, важных — {m}', dg_w: 'по вашему списку — {w}', dg_cal: 'ближайшее заседание: {e}, {d}', ics: 'Добавить в свой календарь (.ics)', ics_note: 'Файл можно импортировать или подписаться на ссылку — тогда даты обновятся сами.', found_at: 'у нас с {t}', found_hint: 'Когда наш сборщик впервые увидел запись. Разница с временем публикации — наша задержка.', fb_err: 'Ошибка', fb_noise: 'Шум', fb_err_t: 'Сообщить: в записи ошибка', fb_noise_t: 'Сообщить: это шум, а не важное событие', fb_thanks: 'Спасибо, учтём', fb_fail: 'Не получилось отправить', top: '↑ Наверх',
       impact_more_h: 'На что смотреть:',
       impact_h: 'К чему может привести',
@@ -33,7 +33,7 @@
       down_src: 'Сейчас не ответили: {list}. Показаны их последние сохранённые записи.',
       now: 'только что', min: ' мин назад', hour: ' ч назад', day: ' дн назад',
       st_listing: 'листинги', st_delisting: 'делистинги', st_hack: 'взломы DeFi', st_halt: 'остановки торгов в США',
-      st_filing: 'важные отчёты SEC', st_reg: 'регуляторы и ЦБ', st_7d: ' за 7 дней',
+      st_filing: 'важные отчёты SEC', st_reg: 'сообщения регуляторов', st_7d: ' за 7 дней',
       m_all: 'Всё', m_crypto: 'Крипта', m_us: 'Акции США', m_reg: 'Регуляторы', m_macro: 'Центробанки',
       k_listing: 'Листинги', k_delisting: 'Делистинги', k_derivatives: 'Деривативы', k_exchange: 'Новости бирж',
       k_warning: 'Предупреждения бирж', k_hack: 'Взломы', k_halt: 'Остановки торгов', k_filing: 'Отчёты SEC',
@@ -65,9 +65,9 @@
       dir_all: 'Dowolny kierunek', dir_hint: 'Reguła według typu zdarzenia, nie prognoza ani porada', dirf_up: '↑ Wzrost', dirf_down: '↓ Spadek', dirf_move: '↕ Gwałtowny ruch', dir_label: 'Typowa reakcja ceny na takie zdarzenia', tab_main: 'Najważniejsze', main_note: 'Najważniejsze zdarzenia z 14 dni: ocena ważności 90 i więcej. Ocena i strzałka to reguła według typu zdarzenia (np. upadłość dużej spółki lub decyzja Fed o stopach), a nie prognoza ani porada inwestycyjna.', main_empty: 'W ciągu 14 dni nie było zdarzeń o ważności 90+.', imp: 'Ważność ', dir_down: '↓ zwykle w dół', dir_up: '↑ zwykle w górę', dir_move: '↕ możliwy gwałtowny ruch', tr_toggle: 'Tłumacz tytuły', tr_label: 'Tłumaczenie: ', tr_unsupported: 'Tłumaczy sama przeglądarka na Twoim urządzeniu, bez wysyłania tekstu na serwer. Działa w Chrome 138+ na komputerze; w tej przeglądarce jest niedostępne.', tr_wait: 'tłumaczę…', tab_feed: 'Wszystko', tab_market: 'Wolumeny i ceny', tab_calendar: 'Posiedzenia banków', tab_sources: 'Źródła', tab_buzz: 'Media piszą', buzz_note: 'To nie są dane oficjalne. Tu trafiają wiadomości mediów i publicznych kanałów Telegram, o których w ciągu 36 godzin napisało co najmniej {min} niezależnych wydawców. Pojedyncza wiadomość z jednego miejsca tu nie trafia. Jeśli pojawił się oficjalny wpis (giełda, nadzorca, SEC), jest podany pod wiadomością. Podobieństwo tytułów ocenia algorytm i może się mylić: sprawdzaj w linkach.', buzz_empty: 'Teraz nie ma wiadomości, o których piszą co najmniej dwa niezależne źródła.', buzz_n: 'Niezależnych źródeł: {n}', buzz_conf: 'Jest oficjalny wpis: ', buzz_unconf: 'Brak oficjalnego potwierdzenia', buzz_src_h: 'Nieoficjalne źródła sekcji „Media piszą”', buzz_src_note: 'Te źródła nie trafiają do głównego kanału. Ich tytuły są używane tylko w sekcji „Media piszą”.', buzz_tg: 'Telegram',
       search_ph: 'Szukaj: ticker ($BTC — dokładnie), spółka, giełda, słowa…', search_label: 'Szukaj w kanale', kind_label: 'Typ zdarzenia',
       reset: 'Wyczyść', my_list: 'Moja lista:', add: 'Dodaj', add_label: 'Dodaj ticker do listy',
-      only_watch: 'Tylko moja lista', show_insider: 'Pokaż Formularz 4 (transakcje insiderów)', only_new: 'Tylko nowe',
+      only_watch: 'Tylko moja lista', watch_only: 'Pokaż tylko moją listę', watch_only_on: 'Pokazana tylko moja lista', main_empty_watch: 'Dla tickerów z Twojej listy nie było ważnych zdarzeń w ciągu 14 dni. Wyłącz „Pokazana tylko moja lista”, aby zobaczyć wszystko.', show_insider: 'Pokaż Formularz 4 (transakcje insiderów)', only_new: 'Tylko nowe',
       watch_note: 'Lista tickerów jest zapisana na Twoim koncie i jest taka sama na wszystkich urządzeniach. Znacznik „nowe” znika po kliknięciu „Oznacz jako przeczytane” albo sam, gdy spędzisz na stronie kilka minut. Wpisy z listy są podświetlane i zawsze widoczne, również Formularz 4. Blok „Co to może oznaczać” to ogólny, typowy scenariusz dla tego rodzaju zdarzeń, a nie prognoza ani porada inwestycyjna.',
-      mark_read: 'Oznacz jako przeczytane', marked: 'Oznaczono jako przeczytane', since_w: 'Z Twojej listy: {w}.', added: 'Dodano do listy: {v}', welcome: 'Zalogowano. Kanał jest otwarty.', popular: 'Popularne:', gate_prev: 'Teraz w kanale', gate_more: 'Kolejne zdarzenia z 7 dni: {n}. Zobaczysz je po zalogowaniu.', shared_h: 'Ktoś udostępnił Ci zdarzenie', shared_cta: 'Zaloguj się, aby zobaczyć cały kanał', shared_gone: 'Tego zdarzenia nie ma już w kanale: wpisy przechowujemy 14 dni.', rel_m: ' min', rel_h: ' godz.', stale_warn: ' Aktualizacja się opóźnia.',
+      watch_full: 'Lista ma już 50 tickerów: usuń zbędne.', mark_read: 'Oznacz jako przeczytane', marked: 'Oznaczono jako przeczytane', since_w: 'Z Twojej listy: {w}.', added: 'Dodano do listy: {v}', welcome: 'Zalogowano. Kanał jest otwarty.', popular: 'Popularne:', gate_prev: 'Teraz w kanale', gate_more: 'Kolejne zdarzenia z 7 dni: {n}. Zobaczysz je po zalogowaniu.', shared_h: 'Ktoś udostępnił Ci zdarzenie', shared_cta: 'Zaloguj się, aby zobaczyć cały kanał', shared_gone: 'Tego zdarzenia nie ma już w kanale: wpisy przechowujemy 14 dni.', rel_m: ' min', rel_h: ' godz.', stale_warn: ' Aktualizacja się opóźnia.',
       asset_back: '← Do kanału', asset_note: 'Wszystkie zdarzenia dla {t} z 14 dni — tyle przechowuje kanał. To nie jest rekomendacja inwestycyjna.', asset_empty: 'Brak zdarzeń dla {t} w ciągu 14 dni.', asset_add: '+ Do mojej listy', asset_in: '✓ Na Twojej liście', asset_spike: 'Skok wolumenu w godzinie: ×{r} mediany 7 dni', asset_open: 'Wszystkie zdarzenia tickera', onb_h: 'Dodaj 2–3 tickery, które masz lub obserwujesz: ich zdarzenia będą podświetlone i zawsze widoczne.', onb_skip: 'Pomiń', dg_h: 'Ostatnie 24 godz.:', dg_n: 'zdarzeń — {n}, ważnych — {m}', dg_w: 'z Twojej listy — {w}', dg_cal: 'najbliższe posiedzenie: {e}, {d}', ics: 'Dodaj do swojego kalendarza (.ics)', ics_note: 'Plik można zaimportować albo zasubskrybować link — wtedy daty zaktualizują się same.', found_at: 'u nas od {t}', found_hint: 'Kiedy nasz kolektor po raz pierwszy zobaczył wpis. Różnica względem publikacji to nasze opóźnienie.', fb_err: 'Błąd', fb_noise: 'Szum', fb_err_t: 'Zgłoś: we wpisie jest błąd', fb_noise_t: 'Zgłoś: to szum, a nie ważne zdarzenie', fb_thanks: 'Dzięki, weźmiemy pod uwagę', fb_fail: 'Nie udało się wysłać', top: '↑ Do góry',
       impact_more_h: 'Na co zwrócić uwagę:',
       impact_h: 'Co to może oznaczać',
@@ -82,7 +82,7 @@
       down_src: 'Teraz nie odpowiedziały: {list}. Pokazano ostatnie zapisane wpisy.',
       now: 'przed chwilą', min: ' min temu', hour: ' godz. temu', day: ' dni temu',
       st_listing: 'notowania', st_delisting: 'wycofania', st_hack: 'włamania DeFi', st_halt: 'wstrzymania obrotu w USA',
-      st_filing: 'ważne raporty SEC', st_reg: 'nadzorcy i banki', st_7d: ' w 7 dni',
+      st_filing: 'ważne raporty SEC', st_reg: 'komunikaty nadzorców', st_7d: ' w 7 dni',
       m_all: 'Wszystko', m_crypto: 'Krypto', m_us: 'Akcje USA', m_reg: 'Nadzorcy', m_macro: 'Banki centralne',
       k_listing: 'Notowania', k_delisting: 'Wycofania', k_derivatives: 'Derywaty', k_exchange: 'Komunikaty giełd',
       k_warning: 'Ostrzeżenia giełd', k_hack: 'Włamania', k_halt: 'Wstrzymania obrotu', k_filing: 'Raporty SEC',
@@ -114,9 +114,9 @@
       dir_all: 'Any direction', dir_hint: 'A rule per event type, not a forecast or advice', dirf_up: '↑ Up', dirf_down: '↓ Down', dirf_move: '↕ Sharp move', dir_label: 'Typical price reaction to such events', tab_main: 'Top', main_note: 'The most important events of the last 14 days: importance 90 or higher. The score and arrow are a rule per event type (e.g. a large company bankruptcy or a Fed rate decision), not a forecast or investment advice.', main_empty: 'No events with importance 90+ in the last 14 days.', imp: 'Importance ', dir_down: '↓ usually down', dir_up: '↑ usually up', dir_move: '↕ sharp move possible', tr_toggle: 'Translate titles', tr_label: 'Translation: ', tr_unsupported: 'Translation is done by your browser on your device; no text is sent anywhere. It works in desktop Chrome 138+ and is not available in this browser.', tr_wait: 'translating…', tab_feed: 'Everything', tab_market: 'Volumes & prices', tab_calendar: 'Central bank meetings', tab_sources: 'Sources', tab_buzz: 'In the media', buzz_note: 'This is not official data. It lists stories from media and public Telegram channels that at least {min} independent publishers reported within 36 hours. A story from a single place never appears here. If an official entry exists (exchange, regulator, SEC), it is shown under the story. Headline matching is done by an algorithm and can be wrong: check the links.', buzz_empty: 'No story is currently reported by at least two independent sources.', buzz_n: 'Independent sources: {n}', buzz_conf: 'Official entry: ', buzz_unconf: 'No official confirmation yet', buzz_src_h: 'Unofficial sources of the “In the media” section', buzz_src_note: 'These sources never enter the main feed. Their headlines are used only in “In the media”.', buzz_tg: 'Telegram',
       search_ph: 'Search: ticker ($BTC — exact), company, exchange, words…', search_label: 'Search the feed', kind_label: 'Event type',
       reset: 'Reset', my_list: 'My list:', add: 'Add', add_label: 'Add a ticker to the list',
-      only_watch: 'Only my list', show_insider: 'Show Form 4 (insider trades)', only_new: 'Only new',
+      only_watch: 'Only my list', watch_only: 'Show only my list', watch_only_on: 'Showing only my list', main_empty_watch: 'No important events for your tickers in the last 14 days. Turn off “Showing only my list” to see everything.', show_insider: 'Show Form 4 (insider trades)', only_new: 'Only new',
       watch_note: 'Your ticker list is stored in your account and is the same on all your devices. The “new” marker clears when you press “Mark all as read”, or by itself after you have spent a couple of minutes on the site. Entries from the list are highlighted and always shown, Form 4 included. The “What it may lead to” block is a general, typical scenario for this kind of event, not a forecast or investment advice.',
-      mark_read: 'Mark all as read', marked: 'Marked as read', since_w: 'From your list: {w}.', added: 'Added to your list: {v}', welcome: 'You are signed in. The feed is open.', popular: 'Popular:', gate_prev: 'In the feed now', gate_more: 'More events from the last 7 days: {n}. Sign in to see them.', shared_h: 'Someone shared an event with you', shared_cta: 'Sign in to see the whole feed', shared_gone: 'This event is no longer in the feed: entries are kept for 14 days.', rel_m: ' min', rel_h: ' h', stale_warn: ' The update is running late.',
+      watch_full: 'Your list already has 50 tickers: remove some first.', mark_read: 'Mark all as read', marked: 'Marked as read', since_w: 'From your list: {w}.', added: 'Added to your list: {v}', welcome: 'You are signed in. The feed is open.', popular: 'Popular:', gate_prev: 'In the feed now', gate_more: 'More events from the last 7 days: {n}. Sign in to see them.', shared_h: 'Someone shared an event with you', shared_cta: 'Sign in to see the whole feed', shared_gone: 'This event is no longer in the feed: entries are kept for 14 days.', rel_m: ' min', rel_h: ' h', stale_warn: ' The update is running late.',
       asset_back: '← Back to feed', asset_note: 'All events for {t} in the last 14 days — that is how long the feed keeps entries. Not investment advice.', asset_empty: 'No events for {t} in the last 14 days.', asset_add: '+ Add to my list', asset_in: '✓ In your list', asset_spike: 'Hourly volume spike: ×{r} the 7-day median', asset_open: 'All events for this ticker', onb_h: 'Add 2–3 tickers you hold or watch: their events will be highlighted and always shown.', onb_skip: 'Skip', dg_h: 'Last 24 hours:', dg_n: '{n} events, {m} important', dg_w: '{w} from your list', dg_cal: 'next meeting: {e}, {d}', ics: 'Add to your calendar (.ics)', ics_note: 'Import the file or subscribe to the link — then the dates update by themselves.', found_at: 'found by us at {t}', found_hint: 'When our collector first saw the entry. The gap to the publication time is our delay.', fb_err: 'Error', fb_noise: 'Noise', fb_err_t: 'Report: this entry has an error', fb_noise_t: 'Report: this is noise, not an important event', fb_thanks: 'Thanks, noted', fb_fail: 'Could not send', top: '↑ Top',
       impact_more_h: 'What to watch:',
       impact_h: 'What it may lead to',
@@ -131,7 +131,7 @@
       down_src: 'Did not answer just now: {list}. Their last saved entries are shown.',
       now: 'just now', min: ' min ago', hour: ' h ago', day: ' d ago',
       st_listing: 'listings', st_delisting: 'delistings', st_hack: 'DeFi hacks', st_halt: 'US trading halts',
-      st_filing: 'key SEC filings', st_reg: 'regulator and central bank notices', st_7d: ' in 7 days',
+      st_filing: 'key SEC filings', st_reg: 'regulator notices', st_7d: ' in 7 days',
       m_all: 'All', m_crypto: 'Crypto', m_us: 'US stocks', m_reg: 'Regulators', m_macro: 'Central banks',
       k_listing: 'Listings', k_delisting: 'Delistings', k_derivatives: 'Derivatives', k_exchange: 'Exchange news',
       k_warning: 'Exchange warnings', k_hack: 'Hacks', k_halt: 'Trading halts', k_filing: 'SEC filings',
@@ -177,7 +177,7 @@
   var SHORT = {
     binance: 'Binance', bybit: 'Bybit', okx: 'OKX', kraken: 'Kraken', upbit: 'Upbit', coinbase_pairs: 'Coinbase',
     defillama: 'DefiLlama', sec_edgar: 'SEC EDGAR', sec_market: 'SEC EDGAR', nasdaq_halts: 'Nasdaq Trader',
-    sec_press: 'SEC', cftc: 'CFTC', fca: 'FCA', esma: 'ESMA', knf: 'KNF', fed: 'Fed', ecb: 'ECB',
+    sec_press: 'SEC', cftc: 'CFTC', fca: 'FCA', esma: 'ESMA', fed: 'Fed', ecb: 'ECB',
     kucoin: 'KuCoin', bitget: 'Bitget', nyse_halts: 'NYSE', cb_status: 'Coinbase Status', kraken_status: 'Kraken Status',
     stables: 'DefiLlama', fed_enf: 'Fed', eba: 'EBA', boe: 'Bank of England', boj: 'Bank of Japan', bea: 'BEA',
     deribit: 'Deribit', sec_susp: 'SEC', finma: 'FINMA', doj: 'US DOJ'
@@ -262,7 +262,7 @@
     if (apply) state.lastSeen = n;
   }
   var openedAt = Date.now();
-  function seenOnLeave() { if (document.hidden && state.feed && Date.now() - openedAt > 120000) markSeen(false); }
+  function seenOnLeave() { if (document.hidden && state.feed && read('otsevo.session') && Date.now() - openedAt > 120000) markSeen(false); }
 
   var fmt = {};
   function makeFormats() {
@@ -318,15 +318,17 @@
     var h = (location.hash || '').replace(/^#/, '').split('&');
     var tab = TABS.indexOf(h[0]) !== -1 || h[0] === 'asset' ? h[0] : (h[0] ? 'feed' : 'main');
     var p = {};
-    state.market_f = 'all'; state.kind = 'all'; state.q = '';
     h.slice(1).forEach(function (kv) {
       var i = kv.indexOf('=');
       if (i > 0) { try { p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch (e) { /* ignore */ } }
     });
-    if (MARKETS.indexOf(p.m) !== -1) state.market_f = p.m;
-    if (KINDS.indexOf(p.k) !== -1) state.kind = p.k;
-    if (typeof p.q === 'string') state.q = p.q.slice(0, 80).toLowerCase();
-    state.dir = DIRS.indexOf(p.d) !== -1 ? p.d : 'all';
+    // only a #feed url carries filters: jumping to #main, #calendar or a ticker must not wipe them
+    if (h[0] === 'feed') {
+      state.market_f = MARKETS.indexOf(p.m) !== -1 ? p.m : 'all';
+      state.kind = KINDS.indexOf(p.k) !== -1 ? p.k : 'all';
+      state.q = typeof p.q === 'string' ? p.q.slice(0, 80).toLowerCase() : '';
+    }
+    if (h[0] === 'feed' || h[0] === 'main') state.dir = DIRS.indexOf(p.d) !== -1 ? p.d : 'all';
     state.focus = /^[0-9a-f]{16}$/.test(p.e || '') ? p.e : null;
     var at = String(p.t || '').toUpperCase();
     state.asset = /^[A-Z0-9.]{1,12}$/.test(at) ? at : null;
@@ -361,13 +363,13 @@
         // nothing new since the last poll: keep the DOM (scroll, focus, open details) and only refresh the "ago" texts
         var sig = r.map(function (x) { return x && x.generated_at; }).join('|');
         if (!firstLoad && sig === lastSig) { $('error').hidden = true; tick(); return; }
-        lastSig = sig;
         state.feed = r[0];
         state.market = r[1] && typeof r[1] === 'object' ? r[1] : null;
         state.status = r[2] && Array.isArray(r[2].sources) ? r[2] : null;
         state.buzz = r[3] && Array.isArray(r[3].items) ? r[3] : null;
         $('error').hidden = true;
         renderAll();
+        lastSig = sig;  // only after a successful render, so a failed one is retried
         if (firstLoad) {
           firstLoad = false;
           if (state.focus) focusItem(state.focus);
@@ -437,6 +439,14 @@
     return matchQ(it);
   }
   function dirOk(it) { return state.dir === 'all' || it.dir === state.dir; }
+  function inMarket(it) { return state.market_f === 'all' || it.market === state.market_f; }
+  function inKind(it) { return state.kind === 'all' || it.kind === state.kind; }
+  // after any filter change: back to page 1, update url, chips, type list, both lists
+  function refilter(tab) {
+    state.shown = PAGE; state.focus = null;
+    writeHash(tab || currentTab());
+    renderChips(); renderKinds(); renderFeed(); renderMain();
+  }
 
   function renderDirs(boxId, base) {
     var box = $(boxId); clear(box);
@@ -448,9 +458,8 @@
       b.appendChild(document.createTextNode(o[1] + ' '));
       b.appendChild(el('span', 'n', String(n)));
       b.addEventListener('click', function () {
-        state.dir = o[0]; state.shown = PAGE; state.focus = null;
-        writeHash(currentTab());
-        renderFeed(); renderMain();
+        state.dir = o[0];
+        refilter();
         var again = $(boxId).querySelector('.dirchip.' + o[0]);
         if (again) again.focus();
       });
@@ -459,15 +468,14 @@
   }
   function renderAllDirs() {
     renderDirs('dirs-feed', state.feed.items.filter(function (it) {
-      return baseFilter(it) && (state.market_f === 'all' || it.market === state.market_f) && (state.kind === 'all' || it.kind === state.kind);
+      return baseFilter(it) && inMarket(it) && inKind(it);
     }));
     renderDirs('dirs-main', state.feed.items.filter(function (it) { return (it.score || 0) >= MAIN_SCORE; }));
   }
 
   function filtered() {
     return state.feed.items.filter(function (it) {
-      return baseFilter(it) && (it.id === state.focus || ((state.market_f === 'all' || it.market === state.market_f) &&
-        (state.kind === 'all' || it.kind === state.kind) && dirOk(it)));
+      return baseFilter(it) && (it.id === state.focus || (inMarket(it) && inKind(it) && dirOk(it)));
     });
   }
 
@@ -491,9 +499,9 @@
     box.appendChild(el('span', null, t('since', { n: fresh.length, m: top }) + (mine ? ' ' + t('since_w', { w: mine }) : '') + ' '));
     var b = el('button', 'btn', t('since_show')); b.type = 'button';
     b.addEventListener('click', function () {
-      state.onlyNew = true; $('only-new').checked = true; state.onlyWatch = false; $('only-watch').checked = false;
-      state.shown = PAGE; state.focus = null;
-      writeHash('feed'); showTab('feed'); renderChips(); renderKinds(); renderFeed();
+      state.onlyNew = true; $('only-new').checked = true; setOnlyWatch(false); renderWatchOnly();
+      state.market_f = 'all'; state.kind = 'all'; state.q = ''; state.dir = 'all'; $('q').value = '';
+      refilter('feed'); showTab('feed');
       $('tab-feed').focus();
     });
     box.appendChild(b);
@@ -520,11 +528,28 @@
   // ---------------------------------------------------------------- watch bar (above the lists)
   var POPULAR = ['BTC', 'ETH', 'SOL', 'XRP', 'NVDA', 'TSLA', 'AAPL'];
   function addWatch(v) {
-    if (state.watch.indexOf(v) === -1 && state.watch.length < 50) state.watch.push(v);
+    if (state.watch.indexOf(v) !== -1) return;
+    if (state.watch.length >= 50) { toast(t('watch_full')); return; }
+    state.watch.push(v);
     saveWatch(); renderWatch(); afterWatch();
     toast(t('added', { v: v }));
   }
-  function afterWatch() { if (state.feed) { renderChips(); renderKinds(); renderFeed(); renderMain(); renderSince(); } }
+  function setOnlyWatch(on) {
+    state.onlyWatch = !!on && state.watch.length > 0;
+    var c = $('only-watch'); if (c) c.checked = state.onlyWatch;
+    state.shown = PAGE; state.focus = null;
+  }
+  function afterWatch() {
+    if (!state.watch.length && state.onlyWatch) setOnlyWatch(false);
+    renderWatchOnly();
+    if (state.feed) { renderChips(); renderKinds(); renderFeed(); renderMain(); renderSince(); if (currentTab() === 'asset') renderAsset(); }
+  }
+  function renderWatchOnly() {  // the watchbar's own "only my list" switch (same state as the checkbox in Filters)
+    var b = $('watch-only'); if (!b) return;
+    b.hidden = !state.watch.length;
+    b.setAttribute('aria-pressed', state.onlyWatch ? 'true' : 'false');
+    b.textContent = t(state.onlyWatch ? 'watch_only_on' : 'watch_only');
+  }
 
   // ---------------------------------------------------------------- sign-in gate: preview + shared event
   function gated() { return document.documentElement.classList.contains('gated'); }
@@ -616,7 +641,7 @@
     var inList = state.watch.indexOf(tk) !== -1;
     var wb = el('button', 'btn' + (inList ? '' : ' primary'), inList ? t('asset_in') : t('asset_add')); wb.type = 'button';
     wb.disabled = inList;
-    wb.addEventListener('click', function () { addWatch(tk); renderAsset(); });
+    wb.addEventListener('click', function () { addWatch(tk); });
     head.appendChild(wb);
     box.appendChild(head);
     var m = state.market || {};
@@ -644,6 +669,13 @@
     });
   }
 
+  function upcoming() {  // central-bank meetings from today on (the snapshot can be a few hours old)
+    var today = new Date(); today.setUTCHours(0, 0, 0, 0);
+    return ((state.market && state.market.calendar) || []).filter(function (c) {
+      return c && /^\d{4}-\d{2}-\d{2}$/.test(c.date || '') && new Date(c.date + 'T00:00:00Z') >= today;
+    });
+  }
+
   // ---------------------------------------------------------------- "last 24 hours" line on the first tab
   function renderDigest() {
     var box = $('digest'); if (!box) return;
@@ -656,7 +688,7 @@
     var parts = [t('dg_n', { n: day.length, m: top })];
     if (state.watch.length) parts.push(t('dg_w', { w: mine }));
     box.appendChild(document.createTextNode(parts.join('; ')));
-    var cal = ((state.market && state.market.calendar) || [])[0];
+    var cal = upcoming()[0];
     if (cal) {
       var today = new Date(); today.setUTCHours(0, 0, 0, 0);
       var n = Math.round((new Date(cal.date + 'T00:00:00Z') - today) / 864e5);
@@ -692,7 +724,7 @@
     state.feed.items.forEach(function (it) {
       if (Date.parse(it.ts) < since) return;
       if (it.kind in c) c[it.kind]++;
-      if (it.market === 'reg' || it.market === 'macro') c.reg++;
+      if (it.market === 'reg') c.reg++;
     });
     var box = $('stats'); clear(box);
     [['listing', 'k=listing'], ['delisting', 'k=delisting'], ['hack', 'k=hack'], ['halt', 'k=halt'], ['filing', 'k=filing'], ['reg', 'm=reg']].forEach(function (d) {
@@ -707,12 +739,17 @@
   function renderChips() {
     var box = $('markets'); clear(box);
     MARKETS.forEach(function (m) {
-      var n = state.feed.items.filter(function (it) { return baseFilter(it) && (m === 'all' || it.market === m); }).length;
+      var n = state.feed.items.filter(function (it) { return baseFilter(it) && dirOk(it) && (m === 'all' || it.market === m); }).length;
       var b = el('button', 'chip', t('m_' + m));
       b.type = 'button';
       b.setAttribute('aria-pressed', state.market_f === m ? 'true' : 'false');
       b.appendChild(el('span', 'n', n));
-      b.addEventListener('click', function () { state.market_f = m; state.kind = 'all'; state.shown = PAGE; state.focus = null; writeHash('feed'); renderChips(); renderKinds(); renderFeed(); });
+      b.addEventListener('click', function () {
+        state.market_f = m; state.kind = 'all';
+        refilter('feed');
+        var again = $('markets').querySelectorAll('.chip')[MARKETS.indexOf(m)];
+        if (again) again.focus();
+      });
       box.appendChild(b);
     });
   }
@@ -721,7 +758,7 @@
     var s = $('kind'); clear(s);
     var counts = {};
     state.feed.items.forEach(function (it) {
-      if (baseFilter(it) && (state.market_f === 'all' || it.market === state.market_f)) counts[it.kind] = (counts[it.kind] || 0) + 1;
+      if (baseFilter(it) && dirOk(it) && inMarket(it)) counts[it.kind] = (counts[it.kind] || 0) + 1;
     });
     var all = el('option', null, t('all_kinds')); all.value = 'all'; s.appendChild(all);
     KINDS.forEach(function (k) {
@@ -732,10 +769,10 @@
   }
 
   // ---------------------------------------------------------------- translation (on-device, Chrome Translator API)
-  var SRC_LANG = { upbit: 'ko', knf: 'pl' };
+  var SRC_LANG = { upbit: 'ko' };
   var trCache = {}, trJobs = {}, trQueue = Promise.resolve();
   function trSupported() { return typeof self !== 'undefined' && 'Translator' in self; }
-  var trFailed = false;
+  var trFailed = {};  // per "src>target": one missing model must not disable the others
   function translator(src, target) {
     var key = src + '>' + target;
     if (!trJobs[key]) {
@@ -755,7 +792,7 @@
     box.appendChild(txt);
     li.insertBefore(box, titleNode.nextSibling);
     if (trCache[key]) return;
-    if (trFailed) { box.remove(); return; }
+    if (trFailed[src + '>' + lang]) { box.remove(); return; }
     var target = lang;
     trQueue = trQueue.then(function () {
       if (trCache[key]) return trCache[key];
@@ -768,8 +805,8 @@
       if (!trCache[key]) box.remove();
     }, function () {
       box.remove();
-      if (!trFailed) {
-        trFailed = true;
+      if (!trFailed[src + '>' + target]) {
+        trFailed[src + '>' + target] = true;
         $('tr-note-feed').textContent = $('tr-note-main').textContent = t('tr_unsupported');
       }
     });
@@ -779,8 +816,10 @@
   var MAIN_SCORE = 90;
   function renderMain() {
     var box = $('main-list'); clear(box);
-    var list = state.feed.items.filter(function (it) { return (it.score || 0) >= MAIN_SCORE && dirOk(it); });
-    if (!list.length) { box.appendChild(el('div', 'empty', t('main_empty'))); return; }
+    var list = state.feed.items.filter(function (it) {
+      return (it.score || 0) >= MAIN_SCORE && dirOk(it) && (!state.onlyWatch || isWatched(it));
+    });
+    if (!list.length) { box.appendChild(el('div', 'empty', t(state.onlyWatch ? 'main_empty_watch' : state.dir !== 'all' ? 'empty' : 'main_empty'))); return; }
     var day = '', ul = null;
     list.forEach(function (it) {
       var d = it.date_only ? fmt.dayUTC.format(new Date(it.ts)) : fmt.day.format(new Date(it.ts));
@@ -1005,6 +1044,7 @@
 
   function renderWatch() {
     var box = $('watchlist'); clear(box);
+    renderWatchOnly();
     state.watch.forEach(function (w) {
       var tg = el('span', 'tag', w);
       var x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', t('remove') + w);
@@ -1092,7 +1132,7 @@
 
   function renderCalendar() {
     var box = $('calendar'); clear(box);
-    var cal = (state.market && state.market.calendar) || [];
+    var cal = upcoming();
     if (!cal.length) { box.appendChild(el('div', 'empty', t('no_cal'))); return; }
     var ics = el('p', 'ics');
     var ia = el('a', 'btn', '📅 ' + t('ics')); ia.href = 'calendar.ics'; ia.setAttribute('download', 'otsevo-central-banks.ics');
@@ -1128,7 +1168,7 @@
   function showTab(name) {
     TABS.forEach(function (tb) {
       $('tab-' + tb).setAttribute('aria-selected', tb === name ? 'true' : 'false');
-      $('tab-' + tb).tabIndex = tb === name ? 0 : -1;
+      $('tab-' + tb).tabIndex = tb === (name === 'asset' ? 'main' : name) ? 0 : -1;
       $('panel-' + tb).hidden = tb !== name;
     });
     $('panel-asset').hidden = name !== 'asset';
@@ -1167,6 +1207,11 @@
       if (state.feed) { renderChips(); renderKinds(); renderFeed(); renderMain(); renderGate(); if (state.focus) focusItem(state.focus); }
     });
 
+    var skip = document.querySelector('.skip');
+    if (skip) skip.addEventListener('click', function (e) { e.preventDefault(); var c = $('content'); if (c) c.focus(); });
+    // browsers that restore form state can show boxes ticked that the state does not have
+    $('only-new').checked = state.onlyNew; $('show-insider').checked = state.showInsider; $('only-watch').checked = state.onlyWatch;
+
     $('lang').addEventListener('change', function (e) {
       lang = I18N[e.target.value] ? e.target.value : 'ru';
       store('otsevo.lang', lang);
@@ -1188,13 +1233,16 @@
     var timer = null;
     $('q').addEventListener('input', function (e) {
       clearTimeout(timer);
-      timer = setTimeout(function () { state.q = e.target.value.trim().toLowerCase(); state.shown = PAGE; state.focus = null; writeHash('feed'); renderChips(); renderKinds(); renderFeed(); }, 150);
+      timer = setTimeout(function () { state.q = e.target.value.trim().toLowerCase(); refilter('feed'); }, 150);
     });
-    $('kind').addEventListener('change', function (e) { state.kind = e.target.value; state.shown = PAGE; state.focus = null; writeHash('feed'); renderFeed(); });
+    $('kind').addEventListener('change', function (e) { state.kind = e.target.value; refilter('feed'); });
     function toggle(id, key) {
-      $(id).addEventListener('change', function (e) { state[key] = e.target.checked; state.shown = PAGE; state.focus = null; renderChips(); renderKinds(); renderFeed(); });
+      $(id).addEventListener('change', function (e) { state[key] = e.target.checked; refilter(); });
     }
-    toggle('only-watch', 'onlyWatch'); toggle('show-insider', 'showInsider'); toggle('only-new', 'onlyNew');
+    toggle('show-insider', 'showInsider'); toggle('only-new', 'onlyNew');
+    function flipWatch(on) { setOnlyWatch(on); writeHash(currentTab()); afterWatch(); }
+    $('only-watch').addEventListener('change', function (e) { flipWatch(e.target.checked); });
+    $('watch-only').addEventListener('click', function () { flipWatch(!state.onlyWatch); });
     state.tr = read('otsevo.tr') === '1' && trSupported();
     ['tr-feed', 'tr-main'].forEach(function (id) {
       $(id).checked = state.tr;
@@ -1212,9 +1260,11 @@
     });
     $('more').addEventListener('click', function () { state.shown += PAGE; renderFeed(); });
     $('reset').addEventListener('click', function () {
-      state.market_f = 'all'; state.kind = 'all'; state.q = ''; state.onlyWatch = false; state.onlyNew = false; state.shown = PAGE; state.focus = null; state.dir = 'all';
-      $('q').value = ''; $('only-watch').checked = false; $('only-new').checked = false;
-      writeHash('feed'); renderChips(); renderKinds(); renderFeed(); renderMain();
+      clearTimeout(timer);
+      state.market_f = 'all'; state.kind = 'all'; state.q = ''; state.onlyNew = false; state.showInsider = false; state.dir = 'all';
+      setOnlyWatch(false);
+      $('q').value = ''; $('only-new').checked = false; $('show-insider').checked = false;
+      renderWatchOnly(); refilter('feed');
     });
     $('watch-form').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1239,7 +1289,7 @@
       seenOnLeave();
       if (!document.hidden && state.feed) { tick(); if (Date.now() - Date.parse(state.feed.generated_at) > REFRESH_MS) load(); }
     });
-    window.addEventListener('pagehide', function () { if (state.feed && Date.now() - openedAt > 120000) markSeen(false); });
+    window.addEventListener('pagehide', function () { if (state.feed && read('otsevo.session') && Date.now() - openedAt > 120000) markSeen(false); });
     // account.js: a newer "read" mark came from another device
     document.addEventListener('otsevo:seen', function () {
       var s = loadSeen();
