@@ -387,10 +387,9 @@
     $('acc-close').addEventListener('click', function () { dlg.close(); });
     $('lang').addEventListener('change', function () { setTimeout(render, 0); });
     render();
-    if (!session()) root.classList.add('gated');  // session dropped (expired / signed out in another tab)
     if (session()) {
       pull().then(function (changed) {
-        if (!session()) { root.classList.add('gated'); render(); return; }  // refresh token rejected meanwhile
+        if (!session()) { render(); return; }  // refresh token rejected meanwhile
         // only the "read" mark changed: tell the feed instead of reloading the page
         if (changed.some(function (k) { return k !== 'otsevo.seen'; })) location.reload();
         else { if (changed.length) document.dispatchEvent(new Event('otsevo:seen')); render(); }

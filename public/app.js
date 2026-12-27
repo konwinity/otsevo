@@ -156,6 +156,9 @@
   var LOCALES = { ru: 'ru-RU', pl: 'pl-PL', en: 'en-GB' };
   var lang = (function () {
     var l = null;
+    // ?lang=en|pl|ru in a shared link wins and is remembered
+    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) { /* ignore */ }
+    if (I18N[l]) { try { localStorage.setItem('otsevo.lang', l); } catch (e) { /* ignore */ } return l; }
     try { l = localStorage.getItem('otsevo.lang'); } catch (e) { /* ignore */ }
     if (!I18N[l]) l = (navigator.language || 'ru').slice(0, 2);
     return I18N[l] ? l : 'ru';
@@ -262,7 +265,7 @@
     if (apply) state.lastSeen = n;
   }
   var openedAt = Date.now();
-  function seenOnLeave() { if (document.hidden && state.feed && read('otsevo.session') && Date.now() - openedAt > 120000) markSeen(false); }
+  function seenOnLeave() { if (document.hidden && state.feed && Date.now() - openedAt > 120000) markSeen(false); }
 
   var fmt = {};
   function makeFormats() {
@@ -982,7 +985,11 @@
         fb.addEventListener('click', function () {
           fb.disabled = true;
           window.OTSEVO_FEEDBACK(it.id, f[0]).then(function () { fb.textContent = '✓ ' + t(f[1]); toast(t('fb_thanks')); },
-            function () { fb.disabled = false; toast(t('fb_fail')); });
+            function (e) {
+              fb.disabled = false;
+              var lg = $('acc-open');  // signed out: feedback needs an account, open the sign-in form
+              if (e && e.message === 'nosession' && lg && !lg.hidden) lg.click(); else toast(t('fb_fail'));
+            });
         });
         meta.appendChild(fb);
       });
@@ -1289,7 +1296,7 @@
       seenOnLeave();
       if (!document.hidden && state.feed) { tick(); if (Date.now() - Date.parse(state.feed.generated_at) > REFRESH_MS) load(); }
     });
-    window.addEventListener('pagehide', function () { if (state.feed && read('otsevo.session') && Date.now() - openedAt > 120000) markSeen(false); });
+    window.addEventListener('pagehide', function () { if (state.feed && Date.now() - openedAt > 120000) markSeen(false); });
     // account.js: a newer "read" mark came from another device
     document.addEventListener('otsevo:seen', function () {
       var s = loadSeen();
