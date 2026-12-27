@@ -24,14 +24,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Отсево — RSS" href="feed.xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=20261226c">
-<script src="theme.js?v=20261226c"></script>
-<script src="stats.js?v=20261226c" defer></script>
-<script src="impact.js?v=20261226c" defer></script>
-<script src="app.js?v=20261226c" defer></script>
-<script src="config.js?v=20261226c" defer></script>
-<script src="account.js?v=20261226c" defer></script>
-<script src="tour.js?v=20261226c" defer></script>
+<link rel="stylesheet" href="style.css?v=20261227a">
+<script src="theme.js?v=20261227a"></script>
+<script src="stats.js?v=20261227a" defer></script>
+<script src="impact.js?v=20261227a" defer></script>
+<script src="app.js?v=20261227a" defer></script>
+<script src="config.js?v=20261227a" defer></script>
+<script src="account.js?v=20261227a" defer></script>
+<script src="tour.js?v=20261227a" defer></script>
 </head>
 <body>
 <a class="skip" href="#content" data-i18n="skip">К содержимому</a>
@@ -65,6 +65,7 @@
     <h1 data-i18n="h1">Отсеиваем шум — оставляем факты</h1>
     <p data-i18n="lead">Крипта и акции США: листинги, делистинги, взломы, остановки торгов, SEC и центробанки. У каждой записи — ссылка на оригинал.</p>
     <div class="intro" id="intro" hidden></div>
+    <div class="shared" id="shared" hidden></div>
     <div class="gate" id="gate">
       <h2 data-i18n="gate_h">Войдите, чтобы открыть ленту</h2>
       <ul>
@@ -73,12 +74,22 @@
       <p class="muted" data-i18n="gate_p"></p>
       <button type="button" class="btn primary gate-btn" data-login data-i18n="gate_btn">Войти или зарегистрироваться</button>
       <p class="gate-legal muted"><a href="about.html" data-i18n="nav_about">Как это работает</a> · <a href="legal.html" data-i18n="f_legal">Правила и конфиденциальность</a></p>
+      <div class="gate-preview" id="gate-preview" hidden aria-label="Preview"></div>
     </div>
     <div class="stats" id="stats" aria-live="polite"></div>
     <p class="updated" id="updated" data-i18n="loading">Загружаем данные…</p>
     <p class="updated" id="alert" hidden></p>
     <p class="updated stale" id="error" hidden><span data-i18n="load_error">Не удалось загрузить данные.</span> <button type="button" class="btn" id="retry" data-i18n="retry">Повторить</button></p>
     <p class="since" id="since" hidden aria-live="polite"></p>
+    <div class="watchbar watch" id="watchbar">
+      <span class="watchbar-h" data-i18n="my_list">Мой список:</span>
+      <span id="watchlist" class="row"></span>
+      <form id="watch-form" autocomplete="off">
+        <input type="text" id="watch-input" placeholder="BTC, NVDA…" data-i18n-label="add_label" aria-label="Добавить тикер" maxlength="12" spellcheck="false">
+        <button type="submit" class="btn" data-i18n="add">Добавить</button>
+      </form>
+      <span class="watch-suggest row" id="watch-suggest" hidden></span>
+    </div>
   </section>
 
   <div class="tabs" role="tablist" aria-label="Tabs">
@@ -117,16 +128,6 @@
         <div class="row">
           <select id="kind" data-i18n-label="kind_label" aria-label="Тип события"></select>
           <button type="button" class="btn" id="reset" data-i18n="reset">Сбросить</button>
-        </div>
-        <div class="row">
-          <div class="watch">
-            <span data-i18n="my_list">Мой список:</span>
-            <span id="watchlist" class="row"></span>
-            <form id="watch-form" autocomplete="off">
-              <input type="text" id="watch-input" placeholder="BTC, NVDA…" data-i18n-label="add_label" aria-label="Добавить тикер" maxlength="12" spellcheck="false">
-              <button type="submit" class="btn" data-i18n="add">Добавить</button>
-            </form>
-          </div>
         </div>
         <div class="row checks">
           <label class="check"><input type="checkbox" id="only-watch"> <span data-i18n="only_watch">Только мой список</span></label>
@@ -180,5 +181,6 @@
     <p lang="pl">Rynek kryptoaktywów jest wysoce ryzykowny. Serwis ma charakter wyłącznie informacyjny i nie stanowi rekomendacji inwestycyjnej.</p>
   </div>
 </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

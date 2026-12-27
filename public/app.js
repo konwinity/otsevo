@@ -17,7 +17,8 @@
       search_ph: 'Поиск: тикер, компания, биржа, слово…', search_label: 'Поиск по ленте', kind_label: 'Тип события',
       reset: 'Сбросить', my_list: 'Мой список:', add: 'Добавить', add_label: 'Добавить тикер в список',
       only_watch: 'Только мой список', show_insider: 'Показывать Форму 4 (сделки инсайдеров)', only_new: 'Только новое',
-      watch_note: 'Список тикеров и отметка «новое» хранятся только в вашем браузере. Записи из списка подсвечиваются и показываются всегда, включая Форму 4. Блок «К чему может привести» — общий типовой сценарий для такого вида событий, а не прогноз и не инвестиционный совет.',
+      watch_note: 'Список тикеров хранится в вашем аккаунте и одинаков на всех ваших устройствах. Отметка «новое» снимается кнопкой «Отметить прочитанным» или сама, если вы пробыли на сайте пару минут. Записи из списка подсвечиваются и показываются всегда, включая Форму 4. Блок «К чему может привести» — общий типовой сценарий для такого вида событий, а не прогноз и не инвестиционный совет.',
+      mark_read: 'Отметить прочитанным', marked: 'Отмечено как прочитанное', since_w: 'Из вашего списка: {w}.', added: 'Добавлено в список: {v}', welcome: 'Вы вошли. Лента открыта.', popular: 'Популярные:', gate_prev: 'Сейчас в ленте', gate_more: 'Ещё событий за 7 дней: {n}. Они откроются после входа.', shared_h: 'Вам прислали событие', shared_cta: 'Войдите, чтобы видеть всю ленту', shared_gone: 'Этого события уже нет в ленте: записи хранятся 14 дней.', rel_m: ' мин', rel_h: ' ч', stale_warn: ' Обновление задерживается.',
       impact_h: 'К чему может привести',
       more: 'Показать ещё', count: 'Событий: ', all_kinds: 'Все типы событий', remove: 'Убрать ',
       empty_watch: 'Добавьте тикер, например BTC или NVDA, и здесь останутся только ваши события.',
@@ -63,7 +64,8 @@
       search_ph: 'Szukaj: ticker, spółka, giełda, słowo…', search_label: 'Szukaj w kanale', kind_label: 'Typ zdarzenia',
       reset: 'Wyczyść', my_list: 'Moja lista:', add: 'Dodaj', add_label: 'Dodaj ticker do listy',
       only_watch: 'Tylko moja lista', show_insider: 'Pokaż Formularz 4 (transakcje insiderów)', only_new: 'Tylko nowe',
-      watch_note: 'Lista tickerów i znacznik „nowe” są przechowywane tylko w Twojej przeglądarce. Wpisy z listy są podświetlane i zawsze widoczne, również Formularz 4. Blok „Co to może oznaczać” to ogólny, typowy scenariusz dla tego rodzaju zdarzeń, a nie prognoza ani porada inwestycyjna.',
+      watch_note: 'Lista tickerów jest zapisana na Twoim koncie i jest taka sama na wszystkich urządzeniach. Znacznik „nowe” znika po kliknięciu „Oznacz jako przeczytane” albo sam, gdy spędzisz na stronie kilka minut. Wpisy z listy są podświetlane i zawsze widoczne, również Formularz 4. Blok „Co to może oznaczać” to ogólny, typowy scenariusz dla tego rodzaju zdarzeń, a nie prognoza ani porada inwestycyjna.',
+      mark_read: 'Oznacz jako przeczytane', marked: 'Oznaczono jako przeczytane', since_w: 'Z Twojej listy: {w}.', added: 'Dodano do listy: {v}', welcome: 'Zalogowano. Kanał jest otwarty.', popular: 'Popularne:', gate_prev: 'Teraz w kanale', gate_more: 'Kolejne zdarzenia z 7 dni: {n}. Zobaczysz je po zalogowaniu.', shared_h: 'Ktoś udostępnił Ci zdarzenie', shared_cta: 'Zaloguj się, aby zobaczyć cały kanał', shared_gone: 'Tego zdarzenia nie ma już w kanale: wpisy przechowujemy 14 dni.', rel_m: ' min', rel_h: ' godz.', stale_warn: ' Aktualizacja się opóźnia.',
       impact_h: 'Co to może oznaczać',
       more: 'Pokaż więcej', count: 'Zdarzeń: ', all_kinds: 'Wszystkie typy', remove: 'Usuń ',
       empty_watch: 'Lista jest pusta. Dodaj ticker, np. BTC lub NVDA.',
@@ -109,7 +111,8 @@
       search_ph: 'Search: ticker, company, exchange, word…', search_label: 'Search the feed', kind_label: 'Event type',
       reset: 'Reset', my_list: 'My list:', add: 'Add', add_label: 'Add a ticker to the list',
       only_watch: 'Only my list', show_insider: 'Show Form 4 (insider trades)', only_new: 'Only new',
-      watch_note: 'Your ticker list and the “new” marker are stored only in your browser. Entries from the list are highlighted and always shown, Form 4 included. The “What it may lead to” block is a general, typical scenario for this kind of event, not a forecast or investment advice.',
+      watch_note: 'Your ticker list is stored in your account and is the same on all your devices. The “new” marker clears when you press “Mark all as read”, or by itself after you have spent a couple of minutes on the site. Entries from the list are highlighted and always shown, Form 4 included. The “What it may lead to” block is a general, typical scenario for this kind of event, not a forecast or investment advice.',
+      mark_read: 'Mark all as read', marked: 'Marked as read', since_w: 'From your list: {w}.', added: 'Added to your list: {v}', welcome: 'You are signed in. The feed is open.', popular: 'Popular:', gate_prev: 'In the feed now', gate_more: 'More events from the last 7 days: {n}. Sign in to see them.', shared_h: 'Someone shared an event with you', shared_cta: 'Sign in to see the whole feed', shared_gone: 'This event is no longer in the feed: entries are kept for 14 days.', rel_m: ' min', rel_h: ' h', stale_warn: ' The update is running late.',
       impact_h: 'What it may lead to',
       more: 'Show more', count: 'Events: ', all_kinds: 'All event types', remove: 'Remove ',
       empty_watch: 'Your list is empty. Add a ticker, e.g. BTC or NVDA.',
@@ -176,6 +179,7 @@
   var PAGE = 80;
   var REFRESH_MS = 5 * 60 * 1000;
 
+  var ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
   var state = {
     feed: null, market: null, status: null, buzz: null,
     market_f: 'all', kind: 'all', q: '', onlyWatch: false, showInsider: false, onlyNew: false, shown: PAGE, tr: false, dir: 'all',
@@ -238,7 +242,21 @@
     } catch (e) { return []; }
   }
   function saveWatch() { store('otsevo.watch', JSON.stringify(state.watch)); }
-  function loadSeen() { var s = read('otsevo.seen'); return s && /^\d{4}-/.test(s) ? s : null; }
+  function loadSeen() { var s = read('otsevo.seen'); return s && ISO_RE.test(s) && Date.parse(s) < Date.now() + 864e5 ? s : null; }
+  function newestTs() {
+    var m = null;
+    ((state.feed && state.feed.items) || []).forEach(function (it) { if (ISO_RE.test(it.ts || '') && (!m || Date.parse(it.ts) > Date.parse(m))) m = it.ts; });
+    return m;
+  }
+  // "new" is cleared by the button, or after a real visit (a quick F5 must not wipe it)
+  function markSeen(apply) {
+    var n = newestTs(), cur = loadSeen();
+    if (!n) return;
+    if (!cur || Date.parse(cur) < Date.parse(n)) store('otsevo.seen', n);
+    if (apply) state.lastSeen = n;
+  }
+  var openedAt = Date.now();
+  function seenOnLeave() { if (document.hidden && state.feed && Date.now() - openedAt > 120000) markSeen(false); }
 
   var fmt = {};
   function makeFormats() {
@@ -325,20 +343,20 @@
   }
   var firstLoad = true;
   function load() {
-    // buzz.json is optional: the unofficial section must never break the official feed
-    var buzz = getJSON('buzz.json').catch(function () { return null; });
-    return Promise.all([getJSON('feed.json'), getJSON('market.json'), getJSON('status.json'), buzz])
+    // only feed.json is required: a missing market/status/buzz file keeps its last copy instead of breaking the page
+    function opt(name, prev) { return getJSON(name).catch(function () { return prev || null; }); }
+    return Promise.all([getJSON('feed.json'), opt('market.json', state.market), opt('status.json', state.status), opt('buzz.json', state.buzz)])
       .then(function (r) {
-        state.feed = r[0]; state.market = r[1]; state.status = r[2];
+        if (!r[0] || !Array.isArray(r[0].items)) throw new Error('feed');
+        state.feed = r[0];
+        state.market = r[1] && typeof r[1] === 'object' ? r[1] : null;
+        state.status = r[2] && Array.isArray(r[2].sources) ? r[2] : null;
         state.buzz = r[3] && Array.isArray(r[3].items) ? r[3] : null;
         $('error').hidden = true;
         renderAll();
         if (firstLoad) {
           firstLoad = false;
           if (state.focus) focusItem(state.focus);
-          // remember the newest entry: next visit marks everything after it as "new"
-          var newest = state.feed.items.length ? state.feed.items[0].ts : null;
-          if (newest) store('otsevo.seen', newest);
         }
       })
       .catch(function () { $('error').hidden = false; });
@@ -405,7 +423,7 @@
   function renderAll() {
     if (!state.feed) return;
     renderUpdated(); renderStats(); renderChips(); renderKinds(); renderFeed(); renderMain();
-    renderMarket(); renderCalendar(); renderSources(); renderWatch(); renderBuzz(); renderSince();
+    renderMarket(); renderCalendar(); renderSources(); renderWatch(); renderBuzz(); renderSince(); renderGate();
   }
 
   // "since your last visit": count only what the default feed shows (no Form 4)
@@ -415,15 +433,103 @@
     var fresh = state.feed.items.filter(function (it) { return isNew(it) && (it.kind !== 'insider' || isWatched(it)); });
     if (!fresh.length) { box.hidden = true; return; }
     var top = fresh.filter(function (it) { return (it.score || 0) >= MAIN_SCORE; }).length;
+    var mine = fresh.filter(isWatched).length;
     box.hidden = false;
-    box.appendChild(el('span', null, t('since', { n: fresh.length, m: top }) + ' '));
+    box.appendChild(el('span', null, t('since', { n: fresh.length, m: top }) + (mine ? ' ' + t('since_w', { w: mine }) : '') + ' '));
     var b = el('button', 'btn', t('since_show')); b.type = 'button';
     b.addEventListener('click', function () {
-      state.onlyNew = true; $('only-new').checked = true; state.shown = PAGE; state.focus = null;
+      state.onlyNew = true; $('only-new').checked = true; state.onlyWatch = false; $('only-watch').checked = false;
+      state.shown = PAGE; state.focus = null;
       writeHash('feed'); showTab('feed'); renderChips(); renderKinds(); renderFeed();
       $('tab-feed').focus();
     });
     box.appendChild(b);
+    var r = el('button', 'btn', t('mark_read')); r.type = 'button';
+    r.addEventListener('click', function () {
+      markSeen(true);
+      if (state.onlyNew) { state.onlyNew = false; $('only-new').checked = false; }
+      renderAll(); toast(t('marked'));
+    });
+    box.appendChild(r);
+  }
+
+  // ---------------------------------------------------------------- toast (one polite status line)
+  var toastTimer = null;
+  function toast(text) {
+    var n = $('toast');
+    if (!n) return;
+    n.textContent = text;
+    n.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { n.classList.remove('show'); }, 2400);
+  }
+
+  // ---------------------------------------------------------------- watch bar (above the lists)
+  var POPULAR = ['BTC', 'ETH', 'SOL', 'XRP', 'NVDA', 'TSLA', 'AAPL'];
+  function addWatch(v) {
+    if (state.watch.indexOf(v) === -1 && state.watch.length < 50) state.watch.push(v);
+    saveWatch(); renderWatch(); afterWatch();
+    toast(t('added', { v: v }));
+  }
+  function afterWatch() { if (state.feed) { renderChips(); renderKinds(); renderFeed(); renderMain(); renderSince(); } }
+
+  // ---------------------------------------------------------------- sign-in gate: preview + shared event
+  function gated() { return document.documentElement.classList.contains('gated'); }
+  function miniCard(it) {
+    var li = el('li', 'card mini');
+    var tm = el('time', null, it.date_only ? '—' : fmt.time.format(new Date(it.ts)));
+    tm.dateTime = it.ts; tm.title = fmt.full.format(new Date(it.ts));
+    li.appendChild(tm);
+    var lab = el('div', 'label');
+    lab.appendChild(el('span', 'k' + (HOT[it.kind] ? ' hot' : '')));
+    lab.appendChild(document.createTextNode(L(it.label)));
+    li.appendChild(lab);
+    li.appendChild(el('div', 'title', it.title));
+    li.appendChild(el('div', 'meta', t('src') + (SHORT[it.source] || it.source)));
+    return li;
+  }
+  function renderGate() {
+    var pv = $('gate-preview'), sh = $('shared');
+    if (!pv || !sh) return;
+    clear(pv); clear(sh);
+    if (!gated()) { pv.hidden = true; sh.hidden = true; return; }
+    var items = state.feed.items;
+    // a shared link opens that one official event without an account
+    if (state.focus) {
+      var it = items.filter(function (x) { return x.id === state.focus; })[0];
+      sh.hidden = false;
+      sh.appendChild(el('h2', null, t('shared_h')));
+      if (it) { var ul0 = el('ul', 'feed'); ul0.appendChild(card(it, 's-')); sh.appendChild(ul0); }
+      else sh.appendChild(el('p', 'muted', t('shared_gone')));
+      var cta = el('button', 'btn primary gate-btn', t('shared_cta')); cta.type = 'button';
+      cta.addEventListener('click', function () { var g = document.querySelector('.gate [data-login]'); if (g) g.click(); });
+      sh.appendChild(cta);
+    } else sh.hidden = true;
+    var top = items.filter(function (x) { return (x.score || 0) >= MAIN_SCORE && x.kind !== 'insider'; });
+    if (top.length < 3) top = top.concat(items.filter(function (x) { return (x.score || 0) >= 70 && (x.score || 0) < MAIN_SCORE && x.kind !== 'insider'; }));
+    top = top.slice(0, 3);
+    if (!top.length) { pv.hidden = true; return; }
+    var since = Date.now() - 7 * 864e5;
+    var week = items.filter(function (x) { return Date.parse(x.ts) >= since && x.kind !== 'insider'; }).length;
+    pv.hidden = false;
+    pv.appendChild(el('h3', 'day', t('gate_prev')));
+    var ul = el('ul', 'feed');
+    top.forEach(function (x) { ul.appendChild(miniCard(x)); });
+    pv.appendChild(ul);
+    if (week > top.length) pv.appendChild(el('p', 'gate-more', t('gate_more', { n: week - top.length })));
+  }
+
+  // ---------------------------------------------------------------- live "N min ago"
+  function relText(iso) {
+    var m = Math.floor((Date.now() - Date.parse(iso)) / 60000);
+    if (m < 1) return t('now');
+    if (m < 60) return m + t('rel_m');
+    return Math.floor(m / 60) + t('rel_h');
+  }
+  function tick() {
+    var n = document.querySelectorAll('.rel[data-ts]');
+    for (var i = 0; i < n.length; i++) n[i].textContent = relText(n[i].getAttribute('data-ts'));
+    if (state.feed) renderUpdated();
   }
 
   function renderIntro() {
@@ -446,11 +552,14 @@
 
   function renderUpdated() {
     var g = state.feed.generated_at;
-    var stale = Date.now() - Date.parse(g) > 90 * 60000;
-    var ok = state.status.sources.filter(function (s) { return s.ok; }).length;
+    var age = Date.now() - Date.parse(g);
+    var stale = age > 90 * 60000, late = !stale && age > 40 * 60000;
+    var srcs = state.status ? state.status.sources : [];
+    var ok = srcs.filter(function (s) { return s.ok; }).length;
     var u = $('updated');
-    u.className = 'updated' + (stale ? ' stale' : '');
-    u.textContent = t('updated', { ago: ago(g), at: fmt.full.format(new Date(g)), ok: ok, n: state.status.sources.length }) + (stale ? t('stale_all') : '');
+    u.className = 'updated' + (stale ? ' stale' : late ? ' late' : '');
+    u.textContent = t('updated', { ago: ago(g), at: fmt.full.format(new Date(g)), ok: ok, n: srcs.length }) + (stale ? t('stale_all') : late ? t('stale_warn') : '');
+    if (!state.status) { $('alert').hidden = true; return; }
     var staleSrc = state.status.sources.filter(function (s) { return s.stale; }).map(function (s) { return SHORT[s.id] || L(s.name); });
     var down = state.status.sources.filter(function (s) { return !s.ok && !s.stale; }).map(function (s) { return SHORT[s.id] || L(s.name); });
     var b = $('alert');
@@ -624,11 +733,17 @@
   }
 
   function card(it, inMain) {
-    var li = el('li', 'card' + (isWatched(it) ? ' hl' : '') + (it.id === state.focus && !inMain ? ' focus' : ''));
-    li.id = (inMain ? 'm-' : 'e-') + it.id;
+    var prefix = typeof inMain === 'string' ? inMain : inMain ? 'm-' : 'e-';
+    var li = el('li', 'card' + (isWatched(it) ? ' hl' : '') + (isNew(it) ? ' is-new' : '') + (it.id === state.focus && prefix === 'e-' ? ' focus' : ''));
+    li.id = prefix + it.id;
     var t1 = el('time', null, it.date_only ? '—' : fmt.time.format(new Date(it.ts)));
     t1.dateTime = it.ts;
     t1.title = it.date_only ? fmt.date.format(new Date(it.ts)) : fmt.full.format(new Date(it.ts));
+    if (!it.date_only && Date.now() - Date.parse(it.ts) < 864e5) {  // under 24 h: also "12 min" / "3 h", refreshed every minute
+      var rel = el('span', 'rel', relText(it.ts));
+      rel.setAttribute('data-ts', it.ts);
+      t1.appendChild(rel);
+    }
     li.appendChild(t1);
     var lab = el('div', 'label');
     lab.appendChild(el('span', 'k' + (HOT[it.kind] ? ' hot' : '')));
@@ -674,7 +789,7 @@
       e.preventDefault();
       var url = location.href.split('#')[0] + '#feed&e=' + it.id;
       var text = L(it.label) + ': ' + it.title + ' — ' + t('share_text');
-      function copied() { perm.textContent = '✓ ' + t('copied'); }
+      function copied() { toast('✓ ' + t('copied')); }
       if (navigator.share && matchMedia('(pointer: coarse)').matches) {
         navigator.share({ title: L(it.label), text: text, url: url }).catch(function () { /* cancelled */ });
       } else if (navigator.clipboard) navigator.clipboard.writeText(url).then(copied, function () { /* ignore */ });
@@ -735,9 +850,19 @@
       var x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', t('remove') + w);
       x.addEventListener('click', function () {
         state.watch = state.watch.filter(function (v) { return v !== w; });
-        saveWatch(); renderWatch(); if (state.feed) { renderChips(); renderKinds(); renderFeed(); }
+        saveWatch(); renderWatch(); afterWatch();
       });
       tg.appendChild(x); box.appendChild(tg);
+    });
+    // empty list: one tap on a popular ticker makes the feed personal right away
+    var sug = $('watch-suggest'); clear(sug);
+    if (state.watch.length) { sug.hidden = true; return; }
+    sug.hidden = false;
+    sug.appendChild(el('span', 'muted', t('popular')));
+    POPULAR.forEach(function (v) {
+      var b = el('button', 'chip', '+ ' + v); b.type = 'button';
+      b.addEventListener('click', function () { addWatch(v); var f = $('watch-input'); if (f) f.focus(); });
+      sug.appendChild(b);
     });
   }
 
@@ -772,7 +897,7 @@
   }
 
   function renderMarket() {
-    var m = state.market;
+    var m = state.market || {};
     var sp = $('spikes'); clear(sp);
     if (m.spikes && m.spikes.length) {
       sp.appendChild(table([t('th_coin'), t('th_ratio'), t('th_z'), t('th_hist'), t('th_price'), t('th_24'), t('th_hour')],
@@ -791,12 +916,12 @@
           return [String(i + 1), name, money(c.price), pct(c.chg24), money(c.vol24), money(c.mcap)];
         }), [2, 3, 4, 5]));
     } else cg.appendChild(el('div', 'empty', t('no_cg')));
-    $('market-updated').textContent = t('snapshot', { at: fmt.full.format(new Date(m.generated_at)), ago: ago(m.generated_at) });
+    $('market-updated').textContent = m.generated_at ? t('snapshot', { at: fmt.full.format(new Date(m.generated_at)), ago: ago(m.generated_at) }) : '';
   }
 
   function renderCalendar() {
     var box = $('calendar'); clear(box);
-    var cal = state.market.calendar || [];
+    var cal = (state.market && state.market.calendar) || [];
     if (!cal.length) { box.appendChild(el('div', 'empty', t('no_cal'))); return; }
     var today = new Date(); today.setUTCHours(0, 0, 0, 0);
     box.appendChild(table([t('th_date'), t('th_event'), t('th_in')], cal.map(function (c) {
@@ -808,6 +933,7 @@
 
   function renderSources() {
     var box = $('sources'); clear(box);
+    if (!state.status) return;
     box.appendChild(table([t('th_src'), t('th_status'), t('th_count'), t('th_last'), t('th_note')],
       state.status.sources.map(function (s) {
         var st = el('span', 'badge ' + (s.ok ? 'ok' : 'bad'), s.ok ? t('ok') : t('down'));
@@ -858,7 +984,7 @@
     });
     window.addEventListener('hashchange', function () {
       var tb = readHash(); showTab(tb); $('q').value = state.q; state.shown = PAGE;
-      if (state.feed) { renderChips(); renderKinds(); renderFeed(); renderMain(); if (state.focus) focusItem(state.focus); }
+      if (state.feed) { renderChips(); renderKinds(); renderFeed(); renderMain(); renderGate(); if (state.focus) focusItem(state.focus); }
     });
 
     $('lang').addEventListener('change', function (e) {
@@ -874,7 +1000,10 @@
     $('retry').addEventListener('click', function () { load(); });
     var bar = document.querySelector('.tabs');
     bar.addEventListener('scroll', tabEdge, { passive: true });
-    window.addEventListener('resize', tabEdge);
+    // sticky day headers sit right under the sticky tabs
+    function tabsH() { if (bar.offsetHeight) document.documentElement.style.setProperty('--tabs-h', bar.offsetHeight + 'px'); }
+    tabsH();
+    window.addEventListener('resize', function () { tabEdge(); tabsH(); });
 
     var timer = null;
     $('q').addEventListener('input', function (e) {
@@ -913,17 +1042,27 @@
       var v = inp.value.trim().toUpperCase().replace(/^\$/, '');
       if (!/^[A-Z0-9.]{1,12}$/.test(v)) { inp.setCustomValidity(t('bad_ticker')); inp.reportValidity(); return; }
       inp.setCustomValidity('');
-      if (state.watch.indexOf(v) === -1 && state.watch.length < 50) state.watch.push(v);
       inp.value = '';
-      saveWatch(); renderWatch(); if (state.feed) { renderChips(); renderKinds(); renderFeed(); }
+      addWatch(v);
     });
     $('watch-input').addEventListener('input', function () { this.setCustomValidity(''); });
 
     renderWatch();
     load();
     setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
+    setInterval(function () { if (!document.hidden) tick(); }, 60000);
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && state.feed && Date.now() - Date.parse(state.feed.generated_at) > REFRESH_MS) load();
+      seenOnLeave();
+      if (!document.hidden && state.feed) { tick(); if (Date.now() - Date.parse(state.feed.generated_at) > REFRESH_MS) load(); }
     });
+    window.addEventListener('pagehide', function () { if (state.feed && Date.now() - openedAt > 120000) markSeen(false); });
+    // account.js: a newer "read" mark came from another device
+    document.addEventListener('otsevo:seen', function () {
+      var s = loadSeen();
+      if (s && (!state.lastSeen || Date.parse(s) > Date.parse(state.lastSeen))) { state.lastSeen = s; renderAll(); }
+    });
+    try {
+      if (sessionStorage.getItem('otsevo.welcome') === '1') { sessionStorage.removeItem('otsevo.welcome'); setTimeout(function () { toast(t('welcome')); }, 400); }
+    } catch (e) { /* storage blocked */ }
   });
 })();

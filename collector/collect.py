@@ -1325,7 +1325,8 @@ def load_prev(out_dir: str, name: str):
     base = os.environ.get("PREV_URL", "").rstrip("/")
     if base.startswith("https://"):
         try:
-            return fetch_json(f"{base}/data/{name}")
+            # cache-buster: the Pages CDN may otherwise hand back a copy one build old and lose history
+            return fetch_json(f"{base}/data/{name}?t={int(time.time())}")
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 prev_fail(name, e)
