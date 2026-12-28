@@ -10,5 +10,5 @@ window.OTSEVO_CONFIG = Object.freeze({
   captchaSiteKey: '0x4AAAAAAHD1C5uwFeuxhFRq',
   // Voluntary support links (https only; ko-fi.com, buycoffee.to, liberapay.com, buy.stripe.com).
   // Empty = the «Поддержать» link, card and buttons stay hidden. Nothing is ever paywalled.
-  support: Object.freeze({ kofi: '', buycoffee: '' })
+  support: Object.freeze({ kofi: 'https://ko-fi.com/otsevo', buycoffee: '' })
 });
