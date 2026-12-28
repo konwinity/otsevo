@@ -65,7 +65,6 @@
   }
   function snooze(nDays) { write('otsevo.support', String(Date.now() + nDays * DAY)); }
   function snoozed() { var u = Number(read('otsevo.support')); return u && u > Date.now(); }
-  function watchCount() { try { var w = JSON.parse(read('otsevo.watch') || '[]'); return Array.isArray(w) ? w.length : 0; } catch (e) { return 0; } }
 
   function renderFooter(ls) {
     var a = $('support-link');
@@ -78,7 +77,7 @@
     if (!box) return;
     while (box.firstChild) box.removeChild(box.firstChild);
     var show = ls.length && read('otsevo.supporter') !== '1' && !snoozed() &&
-      (nDays >= 4 || (nDays >= 2 && watchCount() >= 2));
+      nDays >= 2;
     box.hidden = !show;
     if (!show) return;
     var x = el('button', 'support-x', '×'); x.type = 'button'; x.setAttribute('aria-label', t('close'));
