@@ -154,13 +154,17 @@
     }
   };
   var LOCALES = { ru: 'ru-RU', pl: 'pl-PL', en: 'en-GB' };
+  // the page's own language (/ = ru, /pl/, /en/): crawlers and visitors see the language the URL promises
+  var PAGE_LANG = document.documentElement.getAttribute('data-page-lang');
+  var LANG_PATH = { ru: '/', pl: '/pl/', en: '/en/' };
   var lang = (function () {
     var l = null;
     // ?lang=en|pl|ru in a shared link wins and is remembered
     try { l = new URLSearchParams(location.search).get('lang'); } catch (e) { /* ignore */ }
-    if (I18N[l]) { try { localStorage.setItem('otsevo.lang', l); } catch (e) { /* ignore */ } return l; }
-    try { l = localStorage.getItem('otsevo.lang'); } catch (e) { /* ignore */ }
-    if (!I18N[l]) l = (navigator.language || 'ru').slice(0, 2);
+    if (I18N[l]) { store('otsevo.lang', l); return l; }
+    if (I18N[PAGE_LANG]) return PAGE_LANG;
+    // pages without data-page-lang: the stored choice (never a redirect, never navigator.language)
+    l = read('otsevo.lang');
     return I18N[l] ? l : 'ru';
   })();
   function t(key, vars) {
@@ -183,7 +187,7 @@
     sec_press: 'SEC', cftc: 'CFTC', fca: 'FCA', esma: 'ESMA', fed: 'Fed', ecb: 'ECB',
     kucoin: 'KuCoin', bitget: 'Bitget', nyse_halts: 'NYSE', cb_status: 'Coinbase Status', kraken_status: 'Kraken Status',
     stables: 'DefiLlama', fed_enf: 'Fed', eba: 'EBA', boe: 'Bank of England', boj: 'Bank of Japan', bea: 'BEA',
-    deribit: 'Deribit', sec_susp: 'SEC', finma: 'FINMA', doj: 'US DOJ'
+    deribit: 'Deribit', sec_susp: 'SEC', finma: 'FINMA', doj: 'US DOJ', knf: 'KNF'
   };
   var PAGE = 80;
   var REFRESH_MS = 5 * 60 * 1000;
@@ -353,7 +357,7 @@
 
   // ---------------------------------------------------------------- data
   function getJSON(name) {
-    return fetch('data/' + name + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-cache', credentials: 'same-origin' })
+    return fetch('/data/' + name + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-cache', credentials: 'same-origin' })
       .then(function (r) { if (!r.ok) throw new Error(name + ': HTTP ' + r.status); return r.json(); });
   }
   var firstLoad = true, lastSig = '';
@@ -632,6 +636,35 @@
     box.appendChild(row);
   }
 
+  // ---------------------------------------------------------------- "there is a Polish / English page" (root page only, never a redirect)
+  var LANG_HINT = { pl: ['Polski? Przejdź do wersji polskiej →', 'Zamknij'], en: ['English version →', 'Close'] };
+  function renderLangHint() {
+    var box = $('lang-hint');
+    if (!box || PAGE_LANG !== 'ru') return;
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) { /* ignore */ }
+    var saved = read('otsevo.lang');
+    if (q || saved === 'ru' || read('otsevo.langhint') === '1') return;
+    var to;
+    if (saved === 'pl' || saved === 'en') to = saved;  // a returning visitor (or the PWA start page) who chose PL/EN: offer it, no redirect
+    else {
+      var nl = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().slice(0, 2);
+      if (!nl || nl === 'ru' || nl === 'uk' || nl === 'be') return;
+      to = nl === 'pl' ? 'pl' : 'en';
+    }
+    clear(box);
+    box.lang = to;
+    var a = el('a', null, LANG_HINT[to][0]);
+    a.href = LANG_PATH[to]; a.hreflang = to;
+    a.addEventListener('click', function () { store('otsevo.lang', to); });
+    box.appendChild(a);
+    var x = el('button', 'btn lang-hint-x', '×'); x.type = 'button';
+    x.setAttribute('aria-label', LANG_HINT[to][1]); x.title = LANG_HINT[to][1];
+    x.addEventListener('click', function () { store('otsevo.langhint', '1'); box.hidden = true; });
+    box.appendChild(x);
+    box.hidden = false;
+  }
+
   // ---------------------------------------------------------------- one ticker: everything the feed has about it
   function renderAsset() {
     var box = $('asset'); clear(box);
@@ -772,7 +805,7 @@
   }
 
   // ---------------------------------------------------------------- translation (on-device, Chrome Translator API)
-  var SRC_LANG = { upbit: 'ko' };
+  var SRC_LANG = { upbit: 'ko', knf: 'pl' };
   var trCache = {}, trJobs = {}, trQueue = Promise.resolve();
   function trSupported() { return typeof self !== 'undefined' && 'Translator' in self; }
   var trFailed = {};  // per "src>target": one missing model must not disable the others
@@ -1142,7 +1175,7 @@
     var cal = upcoming();
     if (!cal.length) { box.appendChild(el('div', 'empty', t('no_cal'))); return; }
     var ics = el('p', 'ics');
-    var ia = el('a', 'btn', '📅 ' + t('ics')); ia.href = 'calendar.ics'; ia.setAttribute('download', 'otsevo-central-banks.ics');
+    var ia = el('a', 'btn', '📅 ' + t('ics')); ia.href = '/calendar.ics'; ia.setAttribute('download', 'otsevo-central-banks.ics');
     ics.appendChild(ia);
     ics.appendChild(el('span', 'muted', ' ' + t('ics_note')));
     box.appendChild(ics);
@@ -1220,11 +1253,20 @@
     $('only-new').checked = state.onlyNew; $('show-insider').checked = state.showInsider; $('only-watch').checked = state.onlyWatch;
 
     $('lang').addEventListener('change', function (e) {
-      lang = I18N[e.target.value] ? e.target.value : 'ru';
-      store('otsevo.lang', lang);
+      var next = I18N[e.target.value] ? e.target.value : 'ru';
+      store('otsevo.lang', next);
+      // each language has its own URL (/, /pl/, /en/): go there so the address matches the language
+      var to = LANG_PATH[next];
+      if (location.pathname !== to || /[?&]lang=/.test(location.search)) {
+        e.target.value = lang;  // a page restored by Back (bfcache) keeps showing its own language in the select
+        location.assign(to + location.hash);
+        return;
+      }
+      lang = next;
       makeFormats(); applyStatic(); renderIntro(); renderAll();
     });
     renderIntro();
+    renderLangHint();
     var wide = window.matchMedia('(min-width: 769px)');
     function syncFilters() { $('more-filters').open = wide.matches; }
     syncFilters();

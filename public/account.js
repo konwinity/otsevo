@@ -13,21 +13,21 @@
   // Note: tokens live in localStorage. Publish on a custom domain (not a shared *.github.io origin) once accounts are on.
 
   var TXT = {
-    ru: { sent_to: 'Код отправлен на ', change: 'Изменить почту', resend: 'Отправить код ещё раз', resend_in: 'Отправить ещё раз через {s} с', sending: 'Отправляем…', checking: 'Проверяем…', spam: 'Проверьте и папку «Спам».', login: 'Войти', account: 'Аккаунт', title: 'Вход и синхронизация', intro: 'Вход нужен, чтобы пользоваться лентой. Пароля нет: мы пришлём код на почту. «Мой список» и настройки будут одинаковыми на всех ваших устройствах.',
+    ru: { sent_to: 'Код отправлен на ', change: 'Изменить почту', resend: 'Отправить код ещё раз', resend_in: 'Отправить ещё раз через {s} с', sending: 'Отправляем…', checking: 'Проверяем…', spam: 'Проверьте и папку «Спам».', login: 'Войти', account: 'Аккаунт', title: 'Вход и синхронизация', intro: 'Лента открыта без входа. Аккаунт только синхронизирует «Мой список» и настройки между вашими устройствами и включает кнопки «Ошибка» и «Шум» у записей. Пароля нет: мы пришлём код на почту.',
       email: 'Почта', send: 'Получить код', code: 'Код из письма', verify: 'Войти', consent: 'Я согласен(а) с правилами и политикой конфиденциальности',
       sent: 'Код отправлен. Проверьте почту (и папку «Спам»).', bad_email: 'Введите корректную почту', bad_code: 'Неверный или просроченный код',
       need_consent: 'Нужно согласие с правилами', need_captcha: 'Подождите, пока завершится проверка «я не робот»', captcha_fail: 'Не загрузилась проверка «я не робот». Отключите блокировщик для challenges.cloudflare.com или попробуйте позже.', fail: 'Не получилось. Попробуйте позже.', rate: 'Слишком много попыток. Подождите немного.',
       signed: 'Вы вошли как ', plan: 'Тариф: ', free: 'бесплатный', synced: 'Настройки синхронизированы', logout: 'Выйти',
       del: 'Удалить аккаунт', del_confirm: 'Удалить аккаунт и сохранённые настройки без возможности восстановления? Нажмите ещё раз для подтверждения.',
       deleted: 'Аккаунт удалён', close: 'Закрыть' },
-    pl: { sent_to: 'Kod wysłany na ', change: 'Zmień e-mail', resend: 'Wyślij kod ponownie', resend_in: 'Wyślij ponownie za {s} s', sending: 'Wysyłamy…', checking: 'Sprawdzamy…', spam: 'Sprawdź też folder „Spam”.', login: 'Zaloguj', account: 'Konto', title: 'Logowanie i synchronizacja', intro: 'Logowanie jest potrzebne, by korzystać z kanału. Bez hasła: wyślemy kod e-mailem. „Moja lista” i ustawienia będą takie same na wszystkich urządzeniach.',
+    pl: { sent_to: 'Kod wysłany na ', change: 'Zmień e-mail', resend: 'Wyślij kod ponownie', resend_in: 'Wyślij ponownie za {s} s', sending: 'Wysyłamy…', checking: 'Sprawdzamy…', spam: 'Sprawdź też folder „Spam”.', login: 'Zaloguj', account: 'Konto', title: 'Logowanie i synchronizacja', intro: 'Kanał jest otwarty bez logowania. Konto tylko synchronizuje „Moją listę” i ustawienia między Twoimi urządzeniami oraz włącza przyciski „Błąd” i „Szum” przy wpisach. Bez hasła: wyślemy kod e-mailem.',
       email: 'E-mail', send: 'Wyślij kod', code: 'Kod z e-maila', verify: 'Zaloguj', consent: 'Akceptuję regulamin i politykę prywatności',
       sent: 'Kod wysłany. Sprawdź pocztę (i folder „Spam”).', bad_email: 'Podaj poprawny e-mail', bad_code: 'Błędny lub wygasły kod',
       need_consent: 'Wymagana zgoda na regulamin', need_captcha: 'Poczekaj, aż zakończy się weryfikacja „nie jestem robotem”', captcha_fail: 'Nie wczytała się weryfikacja „nie jestem robotem”. Wyłącz bloker dla challenges.cloudflare.com lub spróbuj później.', fail: 'Nie udało się. Spróbuj później.', rate: 'Zbyt wiele prób. Odczekaj chwilę.',
       signed: 'Zalogowano jako ', plan: 'Plan: ', free: 'darmowy', synced: 'Ustawienia zsynchronizowane', logout: 'Wyloguj',
       del: 'Usuń konto', del_confirm: 'Usunąć konto i zapisane ustawienia bez możliwości przywrócenia? Kliknij ponownie, aby potwierdzić.',
       deleted: 'Konto usunięte', close: 'Zamknij' },
-    en: { sent_to: 'Code sent to ', change: 'Change e-mail', resend: 'Send the code again', resend_in: 'Resend in {s} s', sending: 'Sending…', checking: 'Checking…', spam: 'Check your spam folder too.', login: 'Sign in', account: 'Account', title: 'Sign in and sync', intro: 'Sign in to use the feed. No password: we e-mail you a code. “My list” and settings stay the same on all your devices.',
+    en: { sent_to: 'Code sent to ', change: 'Change e-mail', resend: 'Send the code again', resend_in: 'Resend in {s} s', sending: 'Sending…', checking: 'Checking…', spam: 'Check your spam folder too.', login: 'Sign in', account: 'Account', title: 'Sign in and sync', intro: 'The feed is open without signing in. An account only syncs “My list” and settings between your devices and enables the “Error” and “Noise” buttons on entries. No password: we e-mail you a code.',
       email: 'E-mail', send: 'Get code', code: 'Code from the e-mail', verify: 'Sign in', consent: 'I agree to the terms and privacy policy',
       sent: 'Code sent. Check your inbox (and spam).', bad_email: 'Enter a valid e-mail', bad_code: 'Wrong or expired code',
       need_consent: 'Please accept the terms', need_captcha: 'Please wait for the “I am not a robot” check to finish', captcha_fail: 'The “I am not a robot” check did not load. Allow challenges.cloudflare.com in your blocker or try later.', fail: 'Something went wrong. Try again later.', rate: 'Too many attempts. Please wait.',
@@ -35,7 +35,7 @@
       del: 'Delete account', del_confirm: 'Delete the account and saved settings permanently? Click again to confirm.',
       deleted: 'Account deleted', close: 'Close' }
   };
-  function lang() { var l = read('otsevo.lang') || document.documentElement.lang; return TXT[l] ? l : 'ru'; }  // same as the page
+  function lang() { var l = document.getElementById('lang') ? document.documentElement.lang : (read('otsevo.lang') || document.documentElement.lang); return TXT[l] ? l : 'ru'; }  // same as the page (app.js sets <html lang>)
   function t(k) { return TXT[lang()][k]; }
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
@@ -262,7 +262,7 @@
       f1.appendChild(field('acc-email', t('email'), 'email', { autocomplete: 'email', maxlength: '254', required: '' }));
       var c = el('label', 'acc-consent'); var cb = el('input'); cb.type = 'checkbox'; cb.id = 'acc-consent';
       c.appendChild(cb); c.appendChild(document.createTextNode(' ' + t('consent') + ' '));
-      var a = el('a', null, '↗'); a.href = 'legal.html'; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a);
+      var a = el('a', null, '↗'); a.href = '/legal.html'; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a);
       f1.appendChild(c);
       if (CAPTCHA_KEY) f1.appendChild(el('div', 'acc-captcha', null)).id = 'acc-captcha';
       f1.appendChild(submit(t('send')));

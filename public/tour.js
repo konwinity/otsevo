@@ -43,7 +43,7 @@
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
   function lang() {
-    var l = read('otsevo.lang') || document.documentElement.lang || (navigator.language || '').slice(0, 2);
+    var l = document.getElementById('lang') ? document.documentElement.lang : (read('otsevo.lang') || document.documentElement.lang || (navigator.language || '').slice(0, 2));
     return TXT[l] ? l : 'ru';
   }
   function $(id) { return document.getElementById(id); }

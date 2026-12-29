@@ -487,3 +487,9 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
 .accent-chip[data-swatch="amber"]::before { background: #B45309; }
 .accent-chip[data-swatch="violet"]::before { background: #7C3AED; }
 .accent-chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-text); }
+
+/* ---- 2026-12-29: suggestion of the PL/EN page on the root page (never a redirect; starts hidden) ---- */
+.lang-hint:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 720px; margin: 14px 0 0; padding: 8px 8px 8px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent-strong); border-radius: 0 12px 12px 0; font-size: 14.5px; }
+.lang-hint a { margin-right: auto; font-weight: 600; }
+.lang-hint-x { min-width: 40px; font-size: 18px; line-height: 1; }

@@ -1,39 +1,48 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-page-lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://otsevo.goatcounter.com; font-src 'self'; connect-src 'self' https://wggzxsxjokjauubuhrhi.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types otsevo-captcha; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Отсево — события крипторынка и акций США из первоисточников</title>
-<meta name="description" content="Листинги, делистинги, взломы, остановки торгов, SEC и центробанки из официальных источников. Бесплатно, на русском, со ссылкой на оригинал у каждой записи.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4EEEF">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18181B">
-<link rel="manifest" href="manifest.webmanifest">
+<!--seo:start-->
+<title>Листинги, делистинги, взломы крипты, SEC — Отсево</title>
+<meta name="description" content="Листинги и делистинги, взломы бирж и DeFi, остановки торгов, SEC, центробанки — из официальных источников, со ссылкой на оригинал. Бесплатно.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Отсево">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Отсево — отсеиваем шум, оставляем факты">
-<meta property="og:description" content="Крипта и акции США в одной бесплатной ленте: листинги, делистинги, взломы, SEC, центробанки. Ссылка на оригинал у каждой записи. Не инвестиционная рекомендация.">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="Листинги, делистинги, взломы крипты, SEC — Отсево">
+<meta property="og:description" content="Листинги и делистинги, взломы бирж и DeFi, остановки торгов, SEC, центробанки — из официальных источников, со ссылкой на оригинал. Бесплатно.">
 <meta property="og:url" content="https://otsevo.com/">
 <meta property="og:image" content="https://otsevo.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://otsevo.com/">
+<link rel="alternate" hreflang="ru" href="https://otsevo.com/">
+<link rel="alternate" hreflang="pl" href="https://otsevo.com/pl/">
+<link rel="alternate" hreflang="en" href="https://otsevo.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://otsevo.com/en/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Отсево","alternateName":["Otsevo","otsevo.com"],"url":"https://otsevo.com/"}</script>
+<!--seo:end-->
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4EEEF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18181B">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Отсево — RSS" href="feed.xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=20261228c">
-<script src="theme.js?v=20261228c"></script>
-<script src="stats.js?v=20261228c" defer></script>
-<script src="impact.js?v=20261228c" defer></script>
-<script src="impact-more.js?v=20261228c" defer></script>
-<script src="app.js?v=20261228c" defer></script>
-<script src="config.js?v=20261228c" defer></script>
-<script src="account.js?v=20261228c" defer></script>
-<script src="tour.js?v=20261228c" defer></script>
-<script src="support.js?v=20261228c" defer></script>
+<link rel="stylesheet" href="style.css?v=20261229a">
+<script src="theme.js?v=20261229a"></script>
+<script src="stats.js?v=20261229a" defer></script>
+<script src="impact.js?v=20261229a" defer></script>
+<script src="impact-more.js?v=20261229a" defer></script>
+<script src="app.js?v=20261229a" defer></script>
+<script src="config.js?v=20261229a" defer></script>
+<script src="account.js?v=20261229a" defer></script>
+<script src="tour.js?v=20261229a" defer></script>
+<script src="support.js?v=20261229a" defer></script>
 </head>
 <body>
 <a class="skip" href="#content" data-i18n="skip">К содержимому</a>
@@ -63,21 +72,12 @@
 </dialog>
 
 <main id="content" class="wrap" tabindex="-1">
+  <div class="lang-hint" id="lang-hint" hidden></div>
   <section class="hero">
     <h1 data-i18n="h1">Отсеиваем шум — оставляем факты</h1>
     <p data-i18n="lead">Крипта и акции США: листинги, делистинги, взломы, остановки торгов, SEC и центробанки. У каждой записи — ссылка на оригинал.</p>
     <div class="intro" id="intro" hidden></div>
     <div class="shared" id="shared" hidden></div>
-    <div class="gate" id="gate">
-      <h2 data-i18n="gate_h">Войдите, чтобы открыть ленту</h2>
-      <ul>
-        <li data-i18n="gate_1"></li><li data-i18n="gate_2"></li><li data-i18n="gate_3"></li>
-      </ul>
-      <p class="muted" data-i18n="gate_p"></p>
-      <button type="button" class="btn primary gate-btn" data-login data-i18n="gate_btn">Войти или зарегистрироваться</button>
-      <p class="gate-legal muted"><a href="about.html" data-i18n="nav_about">Как это работает</a> · <a href="legal.html" data-i18n="f_legal">Правила и конфиденциальность</a></p>
-      <div class="gate-preview" id="gate-preview" hidden aria-label="Preview"></div>
-    </div>
     <div class="stats" id="stats" aria-live="polite"></div>
     <p class="updated" id="updated" data-i18n="loading">Загружаем данные…</p>
     <p class="updated" id="alert" hidden></p>
@@ -113,7 +113,7 @@
       <span class="muted tr-note" id="tr-note-main" aria-live="polite"></span>
     </div>
     <div class="row" id="dirs-main" role="group" data-i18n-label="dir_label" aria-label="Типичная реакция цены на такие события"></div>
-    <div id="main-list"><ul class="feed" aria-hidden="true"><li class="card sk"><span class="sk-line w30"></span><span class="sk-line w90"></span><span class="sk-line w60"></span></li><li class="card sk"><span class="sk-line w30"></span><span class="sk-line w90"></span><span class="sk-line w60"></span></li><li class="card sk"><span class="sk-line w30"></span><span class="sk-line w90"></span><span class="sk-line w60"></span></li></ul></div>
+    <div id="main-list"><!--pre-main:start--><ul class="feed" aria-hidden="true"><li class="card sk"><span class="sk-line w30"></span><span class="sk-line w90"></span><span class="sk-line w60"></span></li><li class="card sk"><span class="sk-line w30"></span><span class="sk-line w90"></span><span class="sk-line w60"></span></li><li class="card sk"><span class="sk-line w30"></span><span class="sk-line w90"></span><span class="sk-line w60"></span></li></ul><!--pre-main:end--></div>
   </section>
 
   <section class="panel" id="panel-buzz" role="tabpanel" aria-labelledby="tab-buzz" hidden>
@@ -144,7 +144,7 @@
       <span class="muted" id="count" aria-live="polite"></span>
     </div>
     <p class="muted tr-note" id="tr-note-feed" aria-live="polite"></p>
-    <div id="feed"></div>
+    <div id="feed"><!--pre-feed:start--><!--pre-feed:end--></div>
     <button type="button" class="btn more" id="more" hidden data-i18n="more">Показать ещё</button>
     <p class="note" data-i18n="watch_note"></p>
   </section>
@@ -187,6 +187,9 @@
       <a href="legal.html#contact" data-i18n="f_contact">Контакт</a>
       <a href="feed.xml" data-i18n="f_rss">RSS</a>
       <a href="support.html" id="support-link" hidden>Поддержать</a>
+      <a href="/" hreflang="ru" lang="ru">Русский</a>
+      <a href="/pl/" hreflang="pl" lang="pl">Polski</a>
+      <a href="/en/" hreflang="en" lang="en">English</a>
     </nav>
     <p data-i18n="disclaimer">Отсево — бесплатный информационный сервис. Не инвестиционная рекомендация.</p>
     <p lang="pl">Rynek kryptoaktywów jest wysoce ryzykowny. Serwis ma charakter wyłącznie informacyjny i nie stanowi rekomendacji inwestycyjnej.</p>

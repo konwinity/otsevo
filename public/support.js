@@ -19,7 +19,7 @@
   };
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
-  function lang() { var l = read('otsevo.lang') || document.documentElement.lang; return TXT[l] ? l : 'ru'; }
+  function lang() { var l = document.getElementById('lang') ? document.documentElement.lang : (read('otsevo.lang') || document.documentElement.lang); return TXT[l] ? l : 'ru'; }  // feed page: the language app.js chose
   function t(k) { return TXT[lang()][k]; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function $(id) { return document.getElementById(id); }
@@ -87,7 +87,7 @@
     box.appendChild(el('p', null, t('card_p')));
     var row = el('div', 'support-row');
     ls.forEach(function (l) { row.appendChild(payLink(l, 'btn support-btn')); });
-    var more = el('a', 'support-more', t('more')); more.href = 'support.html';
+    var more = el('a', 'support-more', t('more')); more.href = '/support.html';
     row.appendChild(more);
     var later = el('button', 'btn support-later', t('later')); later.type = 'button';
     later.addEventListener('click', function () { snooze(90); box.hidden = true; });
