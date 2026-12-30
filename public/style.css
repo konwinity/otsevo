@@ -20,7 +20,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
 a { color: inherit; text-underline-offset: 2px; }
 a:hover { text-decoration: underline; text-decoration-color: var(--accent-strong); text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 .muted { color: var(--muted); }
 .skip { position: absolute; left: -9999px; }
@@ -493,3 +493,24 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
   background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent-strong); border-radius: 0 12px 12px 0; font-size: 14.5px; }
 .lang-hint a { margin-right: auto; font-weight: 600; }
 .lang-hint-x { min-width: 40px; font-size: 18px; line-height: 1; }
+
+/* ---- 2026-12-30: quieter surfaces, borrowed from the OpenUI react-ui visual language (CSS only) ---- */
+/* two border levels: passive containers get a softer line, controls keep --line */
+:root { --line-soft: rgba(26,26,29,.08); }
+[data-theme="dark"] { --line-soft: rgba(242,235,236,.10); }
+.card, .stat, .tbl-wrap, .watchbar, .digest, .since:not([hidden]), .support-card:not([hidden]), #panel-feed > .filters { border-color: var(--line-soft); }
+.stat { border-top-color: transparent; }
+th, td { border-bottom-color: var(--line-soft); }
+.card.hl { border-color: var(--accent-strong); }
+/* direction tag: tinted fill instead of an outline, so up/down read as colour while scanning */
+.card .score span.dir.up { background-color: color-mix(in srgb, var(--green-text) 12%, var(--surface)); border-color: transparent; }
+.card .score span.dir.down { background-color: color-mix(in srgb, var(--red-text) 12%, var(--surface)); border-color: transparent; }
+/* "What it may lead to": a thin callout rule instead of a filled pink panel on every card */
+.card .impact { background: transparent; border-left-width: 2px; border-radius: 0; padding: 2px 14px; }
+.card .impact b, .card details.impact > summary { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.card details.impact { padding-top: 6px; padding-bottom: 6px; }
+/* zebra rows in the data tables (sources, volumes, prices, calendar) */
+tbody tr:nth-child(even) > td { background: color-mix(in srgb, var(--text) 3%, transparent); }
+/* one panel radius */
+.tbl-wrap, .watchbar, .digest, .since:not([hidden]), .support-card:not([hidden]), .empty, .toast { border-radius: 14px; }
+.intro, .lang-hint:not([hidden]) { border-radius: 0 14px 14px 0; }
