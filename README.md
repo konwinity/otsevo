@@ -1,5 +1,29 @@
 # Отсево — бесплатная лента событий рынка (официальные источники)
 
+## English
+
+Otsevo is a free feed of market events taken only from official sources: exchange listing,
+delisting and maintenance notices (Binance, Bybit, OKX, Kraken, Upbit, Coinbase), DeFi hacks
+(DefiLlama), SEC EDGAR filings (key 8-Ks of all US companies), Nasdaq trading halts,
+regulators (SEC, CFTC, FCA, ESMA, EBA, FINMA) and central banks (Fed, ECB).
+Every entry links to the original. The collector is Python 3.10+ standard library only
+and runs every ~15 minutes in GitHub Actions. Site: https://otsevo.com/en/
+
+Public feed (no key, no sign-up):
+
+    curl -s https://otsevo.com/data/feed.json   # {generated_at, keep_days, items[]}
+    curl -s https://otsevo.com/data/status.json # per-source health and last success
+    # RSS: https://otsevo.com/feed.xml   Calendar (FOMC/ECB): https://otsevo.com/calendar.ics
+
+Each item has `id`, `ts` (UTC), `source`, `market`, `kind`, `title`, a link to the original,
+and template labels in EN/PL/RU. No LLM text: labels are fixed templates per event type.
+
+Run locally: `python run_local.py` (site at http://127.0.0.1:8080/).
+Tests: `python -m unittest discover -s tests` (offline).
+Questions and bugs: GitHub Issues. Not investment advice. License: MIT.
+
+## По-русски
+
 Сайт + RSS. Листинги/делистинги/предупреждения бирж, взломы DeFi, отчёты SEC
 (40 крупных компаний полностью + критичные 8-K всех компаний США), остановки торгов в США,
 регуляторы (SEC, CFTC, FCA, ESMA, EBA, FINMA), ФРС и ЕЦБ (новости + календарь заседаний), всплески объёма
