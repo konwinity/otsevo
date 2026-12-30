@@ -514,3 +514,7 @@ tbody tr:nth-child(even) > td { background: color-mix(in srgb, var(--text) 3%, t
 /* one panel radius */
 .tbl-wrap, .watchbar, .digest, .since:not([hidden]), .support-card:not([hidden]), .empty, .toast { border-radius: 14px; }
 .intro, .lang-hint:not([hidden]) { border-radius: 0 14px 14px 0; }
+/* keyboard focus: the torn-edge clip-path must not hide the outline (ID selectors above beat .chip:focus-visible) */
+#dirs-feed .chip:focus-visible, #dirs-main .chip:focus-visible, a.stat:focus-visible { clip-path: none; }
+/* dark + violet supporter accent: #7C3AED is 2.75:1 on the dark surface, use the light violet for the ring */
+[data-theme="dark"][data-accent="violet"] :focus-visible { outline-color: var(--accent); }
