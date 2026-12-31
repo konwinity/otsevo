@@ -32,7 +32,7 @@ Questions and bugs: GitHub Issues. Not investment advice. License: MIT.
 
 ## Запустить у себя
 - Сайт: двойной клик по `start.bat` → http://127.0.0.1:8080/ (данные обновляются каждые 15 минут).
-- Тесты: `python -m unittest discover -s tests` (49 тестов, без интернета).
+- Тесты: `python -m unittest discover -s tests` (85 тестов, без интернета).
 
 ## Опубликовать бесплатно (GitHub Pages)
 1. Создать публичный репозиторий на GitHub и загрузить в него **содержимое папки `site`**.
