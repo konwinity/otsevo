@@ -30,4 +30,10 @@
   <url><loc>https://otsevo.com/about.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://otsevo.com/legal.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://otsevo.com/support.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://otsevo.com/about-pl.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://otsevo.com/about-en.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://otsevo.com/legal-pl.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://otsevo.com/legal-en.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://otsevo.com/support-pl.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://otsevo.com/support-en.html</loc><changefreq>monthly</changefreq></url>
 </urlset>

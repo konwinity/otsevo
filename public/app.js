@@ -50,7 +50,7 @@
       src_h: 'Откуда данные и всё ли работает',
       src_note: 'Если источник не ответил, в ленте остаются его последние сохранённые записи, а здесь видна ошибка. Фактов от себя мы не дописываем: подпись и блок «К чему может привести» — шаблоны по типу события, ниже всегда оригинальный заголовок и ссылка.',
       th_src: 'Источник', th_status: 'Статус', th_count: 'Получено записей', th_last: 'Последний успешный ответ', th_note: 'Примечание',
-      ok: 'на связи', down: 'не отвечает', kept: 'Показаны последние сохранённые данные. ',
+      ok: 'на связи', down: 'не отвечает', kept: 'Источник временно не отвечает, показаны последние сохранённые данные.',
       f_about: 'Как это работает', f_sources: 'Список источников', f_legal: 'Правила и конфиденциальность', f_contact: 'Контакт', f_rss: 'RSS',
       disclaimer: 'Отсево — бесплатный информационный сервис. Не инвестиционная рекомендация и не предложение купить или продать актив. Решения вы принимаете сами и на свой риск. Проверяйте важное по ссылке на первоисточник.'
     },
@@ -99,7 +99,7 @@
       src_h: 'Skąd dane i czy wszystko działa',
       src_note: 'Jeśli źródło nie odpowiada, w kanale zostają jego ostatnie zapisane wpisy, a tutaj widać błąd. Nie dopisujemy faktów od siebie: podpis i blok „Co to może oznaczać” to szablony według typu zdarzenia, pod nimi zawsze oryginalny tytuł i link.',
       th_src: 'Źródło', th_status: 'Status', th_count: 'Pobrano wpisów', th_last: 'Ostatnia udana odpowiedź', th_note: 'Uwagi',
-      ok: 'działa', down: 'nie odpowiada', kept: 'Pokazano ostatnie zapisane dane. ',
+      ok: 'działa', down: 'nie odpowiada', kept: 'Źródło chwilowo nie odpowiada, pokazano ostatnie zapisane dane.',
       f_about: 'Jak to działa', f_sources: 'Lista źródeł', f_legal: 'Zasady i prywatność', f_contact: 'Kontakt', f_rss: 'RSS',
       disclaimer: 'Otsevo to bezpłatny serwis informacyjny. Treści nie stanowią rekomendacji inwestycyjnej ani oferty kupna lub sprzedaży. Decyzje podejmujesz samodzielnie i na własne ryzyko. Ważne informacje sprawdzaj w źródle.'
     },
@@ -148,7 +148,7 @@
       src_h: 'Where the data comes from and whether it works',
       src_note: 'If a source does not answer, its last saved entries stay in the feed and the error is shown here. We add no facts of our own: the label and the “What it may lead to” block are templates per event type, followed by the original title and link.',
       th_src: 'Source', th_status: 'Status', th_count: 'Entries received', th_last: 'Last successful answer', th_note: 'Note',
-      ok: 'online', down: 'not answering', kept: 'Showing last saved data. ',
+      ok: 'online', down: 'not answering', kept: 'The source is temporarily not answering, showing the last saved data.',
       f_about: 'How it works', f_sources: 'Source list', f_legal: 'Terms and privacy', f_contact: 'Contact', f_rss: 'RSS',
       disclaimer: 'Otsevo is a free information service. Not investment advice and not an offer to buy or sell any asset. You make your own decisions at your own risk. Check important facts at the original source.'
     }
@@ -206,6 +206,12 @@
     if (cls) e.className = cls;
     if (text !== undefined && text !== null) e.textContent = String(text);
     return e;
+  }
+  // collector error text is technical: show only a short code ("HTTP 403", "timeout") next to a plain sentence
+  function errCode(e) {
+    var m = /HTTP Error (\d{3})/.exec(String(e));
+    if (m) return ' (HTTP ' + m[1] + ')';
+    return /time(d)? ?out/i.test(String(e)) ? ' (timeout)' : '';
   }
   function link(href, text) {
     if (typeof href === 'string' && href.indexOf('https://') === 0) {
@@ -305,6 +311,9 @@
   }
 
   // ---------------------------------------------------------------- static text
+  function docHref(h) {
+    return h.replace(/^(\/?)(about|legal|support)(?:-(?:en|pl))?\.html/, function (m, s, n) { return s + n + (lang === 'ru' ? '' : '-' + lang) + '.html'; });
+  }
   function applyStatic() {
     document.documentElement.lang = lang;
     var nodes = document.querySelectorAll('[data-i18n]');
@@ -313,6 +322,12 @@
     for (var j = 0; j < ph.length; j++) ph[j].setAttribute('placeholder', t(ph[j].getAttribute('data-i18n-ph')));
     var al = document.querySelectorAll('[data-i18n-label]');
     for (var k = 0; k < al.length; k++) al[k].setAttribute('aria-label', t(al[k].getAttribute('data-i18n-label')));
+    // info pages exist per language: about.html / about-en.html / about-pl.html (same for legal, support)
+    var docs = document.querySelectorAll('a[href]');
+    for (var d = 0; d < docs.length; d++) {
+      var h = docs[d].getAttribute('href'), nh = docHref(h);
+      if (nh !== h) docs[d].setAttribute('href', nh);
+    }
     $('lang').value = lang;
     document.dispatchEvent(new Event('otsevo:lang'));
   }
@@ -569,7 +584,7 @@
     lab.appendChild(el('span', 'k' + (HOT[it.kind] ? ' hot' : '')));
     lab.appendChild(document.createTextNode(L(it.label)));
     li.appendChild(lab);
-    li.appendChild(el('div', 'title', it.title));
+    li.appendChild(el('div', 'title', koTitle(it) || it.title));
     li.appendChild(el('div', 'meta', t('src') + (SHORT[it.source] || it.source)));
     return li;
   }
@@ -747,11 +762,9 @@
     u.textContent = t('updated', { ago: ago(g), at: fmt.full.format(new Date(g)), ok: ok, n: srcs.length }) + (stale ? t('stale_all') : late ? t('stale_warn') : '');
     if (!state.status) { $('alert').hidden = true; return; }
     var staleSrc = state.status.sources.filter(function (s) { return s.stale; }).map(function (s) { return SHORT[s.id] || L(s.name); });
-    var down = state.status.sources.filter(function (s) { return !s.ok && !s.stale; }).map(function (s) { return SHORT[s.id] || L(s.name); });
     var b = $('alert');
     if (staleSrc.length) { b.hidden = false; b.className = 'updated stale'; b.textContent = t('stale_src', { list: staleSrc.join(', ') }); }
-    else if (down.length) { b.hidden = false; b.className = 'updated'; b.textContent = t('down_src', { list: down.join(', ') }); }
-    else b.hidden = true;
+    else b.hidden = true;  // a short outage shows only on the Sources tab, not on the first screen
   }
 
   function renderStats() {
@@ -816,6 +829,11 @@
         .catch(function (e) { delete trJobs[key]; throw e; });
     }
     return trJobs[key];
+  }
+  // Korean-only titles (Upbit) are unreadable for most visitors: lead with the tickers, keep the original below
+  function koTitle(it) {
+    if (!/[\uac00-\ud7af]/.test(it.title || '') || !it.tickers || !it.tickers.length) return '';
+    return (SHORT[it.source] || it.source) + ': ' + it.tickers.slice(0, 8).join(', ');
   }
   function addTranslation(li, titleNode, it) {
     var src = SRC_LANG[it.source] || 'en';
@@ -915,7 +933,7 @@
       b.sources.map(function (s) {
         var st = el('span', 'badge ' + (s.ok ? 'ok' : 'bad'), s.ok ? t('ok') : t('down'));
         return [link(s.url, s.name), st, String(s.count || 0), s.last_ok ? fmt.full.format(new Date(s.last_ok)) : '—',
-          el('span', 'muted', s.error || '')];
+          el('span', 'muted', s.error ? t('kept') + errCode(s.error) : '')];
       }), [2]));
   }
 
@@ -957,9 +975,10 @@
       // label + score share one line, above the title
       lab.appendChild(sc);
     }
-    var title = el('div', 'title');
-    title.appendChild(link(it.url, it.title));
+    var title = el('div', 'title'), kt = koTitle(it);
+    title.appendChild(link(it.url, kt || it.title));
     li.appendChild(title);
+    if (kt) { var orig = el('div', 'orig muted', it.title); orig.lang = 'ko'; li.appendChild(orig); }
     addTranslation(li, title, it);
     var ex = L(it.extra) || it.desc;
     if (ex && ex !== it.title) li.appendChild(el('div', 'extra', ex));
@@ -1193,7 +1212,7 @@
     box.appendChild(table([t('th_src'), t('th_status'), t('th_count'), t('th_last'), t('th_note')],
       state.status.sources.map(function (s) {
         var st = el('span', 'badge ' + (s.ok ? 'ok' : 'bad'), s.ok ? t('ok') : t('down'));
-        var note = el('span', 'muted', s.error ? t('kept') + s.error : (s.warning || ''));
+        var note = el('span', 'muted', s.error ? t('kept') + errCode(s.error) : (s.warning || ''));
         return [link(s.url, L(s.name)), st, String(s.count), s.last_ok ? fmt.full.format(new Date(s.last_ok)) : '—', note];
       }), [2]));
     var cells = box.querySelectorAll('td:last-child');

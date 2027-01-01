@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://otsevo.goatcounter.com; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How it works — Otsevo</title>
+<meta name="description" content="Where Otsevo gets its data, how often it updates and what each event in the feed means.">
+<link rel="canonical" href="https://otsevo.com/about-en.html">
+<link rel="alternate" hreflang="ru" href="https://otsevo.com/about.html">
+<link rel="alternate" hreflang="pl" href="https://otsevo.com/about-pl.html">
+<link rel="alternate" hreflang="en" href="https://otsevo.com/about-en.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=20261231a">
+<script src="theme.js?v=20261231a"></script>
+<script src="stats.js?v=20261231a" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="en/" aria-label="Otsevo, home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="#4E4E50"><circle cx="10" cy="10" r="1.8"/><circle cx="15" cy="10" r="1.8"/><circle cx="20" cy="10" r="1.8"/><circle cx="10" cy="15" r="1.8"/><circle cx="20" cy="15" r="1.8"/><circle cx="10" cy="20" r="1.8"/><circle cx="15" cy="20" r="1.8"/><circle cx="20" cy="20" r="1.8"/></g><circle cx="15" cy="15" r="2.6" fill="#C3073F"/></svg>
+      <b>otsevo</b><small>free</small>
+    </a>
+    <nav class="main" aria-label="Main menu">
+      <a href="en/">Feed</a>
+      <a href="about-en.html" aria-current="page">How it works</a>
+      <a href="legal-en.html">Terms</a>
+      <button class="btn" id="theme" type="button">Dark theme</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <h1>How it works</h1>
+  <p>Otsevo collects market events from official sources only: the websites and public APIs of exchanges, regulators, central banks and the SEC. The main feed does not use Telegram channels, chats or news rewrites. Media and public Telegram channels appear only in the separate <a href="#buzz">“In the media”</a> tab, and they are clearly marked there.</p>
+  <p>The collector checks the sources every 15–30 minutes. Each event gets a label from a fixed template, for example “Delisting / trading stops” or “8-K: auditor change”. Below the label you see the original headline and a link to the primary source. No AI writes or rewrites the texts, so it cannot make up a fact.</p>
+  <p>Each event has a “What it may lead to” box. It is a pre-written general note for this type of event: for example, what usually happens after a delisting, a trading halt with code T1 or an 8-K saying “financial statements can no longer be relied upon”. It does not consider the details of the specific case. It is not a forecast and not investment advice.</p>
+  <p>The “Top” tab shows events with an importance score of 90 out of 100 or higher: for example, a bankruptcy or CEO exit at a large company, a Fed rate decision, a hack of $100M or more, the delisting of a major coin, or a large stablecoin losing its $1 peg. The score and the arrow (“usually down / up / sharp move possible”) come from rules for the event type, not from analysing the specific news. A CEO exit is detected by exact phrases in the 8-K text through the official SEC search.</p>
+  <p>Headline translation (the checkbox in the feed) is done by your browser on your device, a built-in feature of desktop Chrome 138+. The text is not sent anywhere. The translation is machine-made; the original always prevails.</p>
+
+  <h2>What the events mean</h2>
+  <ul>
+    <li><b>Listing / delisting.</b> An exchange announced it is adding or removing a coin, pair or contract. The start date is in the original announcement.</li>
+    <li><b>Hack / exploit.</b> A DefiLlama record of an attack on a protocol with the estimated loss in dollars at the time of the incident.</li>
+    <li><b>Exchange warning.</b> Upbit flagged a coin as risky. This often comes before a delisting.</li>
+    <li><b>SEC filings.</b> All filings of 40 large US companies, including crypto-related ones (COIN, MSTR, HOOD). For all other US companies, only critical 8-Ks: bankruptcy, cybersecurity incident, delisting, auditor change, “financial statements can no longer be relied upon”, change of control, impairment, layoffs. Each 8-K item is explained. 10-Q and 10-K are the quarterly and annual reports. Form 4 is an insider trade; it is hidden by default because there are very many of them.</li>
+    <li><b>Trading halt.</b> The official Nasdaq Trader list with the reason code: news pending, volatility, regulatory decision and so on. Times are converted from New York time, including daylight saving time.</li>
+    <li><b>Regulators and central banks.</b> Press releases from the SEC, CFTC, FCA, ESMA, EBA, FINMA, the Fed and the ECB. Sanctions and suspected violations are marked separately.</li>
+    <li><b>Central bank meetings.</b> Upcoming Fed and ECB meetings from the official calendars.</li>
+    <li><b>Volume spike.</b> Trading volume in the last hour on Coinbase Exchange compared with the 7-day median, plus 6 hours of history. This is not a buy signal: volume also rises in a crash.</li>
+  </ul>
+  <p>Entries where the source gives only a date (hacks, 8-Ks of all companies) show a dash instead of the time.</p>
+
+  <h2>How to get the events</h2>
+  <ul>
+    <li><b>Website.</b> Filters, search, a “My list” of tickers, a “new” mark since your last visit. Every entry has a link (#) you can share; filters are kept in the address too.</li>
+    <li><b>RSS.</b> The <a href="feed.xml">feed.xml</a> feed for any RSS reader (without Form 4).</li>
+  </ul>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li>Binance — “New Cryptocurrency Listing” and “Delisting” announcements (binance.com)</li>
+    <li>Bybit — official announcements API (api.bybit.com); if the API does not answer, the official Bybit Announcements Telegram channel</li>
+    <li>OKX — official announcements API (okx.com); if the API does not answer, the official OKX Announcements Telegram channel</li>
+    <li>Kraken — official blog (blog.kraken.com)</li>
+    <li>Upbit (South Korea) — official trading announcements (upbit.com); titles are in Korean, so the card shows the tickers first</li>
+    <li>KuCoin, Bitget — official announcements APIs: listings, delistings, deposits and withdrawals</li>
+    <li>Coinbase, Kraken — official status pages: outages, deposit and withdrawal delays, maintenance</li>
+    <li>Coinbase Exchange — official list of trading pairs: new and removed pairs are found by comparing lists</li>
+    <li>DefiLlama — open database of hacks (defillama.com/hacks) and stablecoin prices. It is an independent aggregator, not an official source: it collects hack data itself, so check the loss amount and details via the link. A stablecoin event appears when a large dollar stablecoin (over $100M in circulation) moves 2% or more away from $1</li>
+    <li>SEC EDGAR — company filing data (data.sec.gov) and EDGAR full-text search (efts.sec.gov)</li>
+    <li>Nasdaq Trader and NYSE — trading halts (nasdaqtrader.com, nyse.com)</li>
+    <li>SEC, CFTC (US), FCA (UK), ESMA and EBA (EU) — official press release RSS; Fed enforcement actions against banks</li>
+    <li>US Federal Reserve, European Central Bank — official RSS and meeting calendars</li>
+    <li>Bank of England and Bank of Japan — rate and monetary policy decisions (official RSS)</li>
+    <li>BEA (US) — releases on GDP, personal income and outlays (PCE), trade (official RSS)</li>
+    <li>Deribit — official announcements API (crypto derivatives)</li>
+    <li>SEC — trading suspensions; US Department of Justice — criminal cases about crypto and securities; FINMA (Switzerland) — regulator news</li>
+    <li>Coinbase Exchange — public candles API; CoinGecko — prices and market cap (Data provided by CoinGecko)</li>
+  </ul>
+  <p>The state of each source is shown on the “Sources” tab of the feed. If a source does not answer, its last saved entries stay in the feed.</p>
+
+  <h2 id="buzz">The “In the media” tab</h2>
+  <p>This is the only section with unofficial sources, and it is kept apart from the main feed. The collector reads headlines from crypto and financial media (The Block, Cointelegraph, Decrypt, Bitcoin Magazine, CNBC, MarketWatch, WSJ, Financial Times, Investing.com) and public Telegram channels (Cointelegraph, The Block, Wu Blockchain, Watcher.Guru, Unfolded). A story appears only if at least two <b>different</b> outlets wrote about it within 36 hours. An outlet’s Telegram channel and its website count as one source. If the main feed has an official entry on the topic (exchange, regulator, SEC), it is shown under the story. Headline similarity is decided by an algorithm, and it can be wrong. We store only the headline, link and time; we do not copy article texts.</p>
+
+  <h2>What you will not find here</h2>
+  <ul>
+    <li>“Buy / sell” advice, price targets or forecasts for specific assets. The arrows show the typical market reaction to this type of event, not a forecast.</li>
+    <li>Rumours, insider tips or retellings from chats in the main feed. Unofficial news is only in the separate “In the media” tab, and only when several independent outlets report it at the same time (see above).</li>
+    <li>Ads, cookie trackers, passwords or paid access to events (there is only the anonymous GoatCounter visit counter, see the <a href="legal-en.html">terms</a>). The feed is open without signing in; a free account with an email code syncs “My list” and settings across devices. You can <a href="support-en.html">support the project voluntarily</a> — it unlocks nothing in the data.</li>
+  </ul>
+
+  <h2>Who runs it</h2>
+  <p>Otsevo is built by one developer in Poland. There are no ads and no paid features, and exchanges and issuers pay nothing. The code is open: <a href="https://github.com/konwinity/otsevo">github.com/konwinity/otsevo</a>.</p>
+
+  <h2>Limitations</h2>
+  <p>Sources publish with a delay, and the collector adds up to 30 more minutes, so the feed is not suited for second-by-second trading. Template labels can misclassify an event: for example, a futures announcement may end up under “Listings”. The original behind the link always prevails.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Service links"><a href="en/">Feed</a><a href="support-en.html">Support</a><a href="legal-en.html">Terms and privacy</a><a href="legal-en.html#contact">Contact</a><a href="about.html" lang="ru">Русский</a><a href="about-pl.html" lang="pl">Polski</a></nav>
+    <p>Not investment advice.</p>
+  </div>
+</footer>
+</body>
+</html>

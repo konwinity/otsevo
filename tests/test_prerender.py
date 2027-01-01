@@ -118,6 +118,8 @@ class Build(unittest.TestCase):
             self.assertNotIn("Отсеиваем шум", page)
             self.assertIn('<option value="%s" selected>' % lang, page)
             self.assertIn('lang="pl">Rynek kryptoaktywów', page)  # second disclaimer stays
+            self.assertIn('href="/about-%s.html"' % lang, page)  # info pages in the same language
+            self.assertNotIn('href="/legal.html"', page)
 
     def test_copies_have_no_cyrillic(self):
         import html as h
@@ -230,8 +232,15 @@ class Committed(unittest.TestCase):
         js = _read(os.path.join(PUB, "app.js"))
         self.assertIn("fetch('/data/'", js)
         self.assertIn("'/calendar.ics'", js)
-        self.assertIn("a.href = '/legal.html'", _read(os.path.join(PUB, "account.js")))
-        self.assertIn("more.href = '/support.html'", _read(os.path.join(PUB, "support.js")))
+        self.assertIn("a.href = '/legal' + (lang() === 'ru' ? '' : '-' + lang()) + '.html'", _read(os.path.join(PUB, "account.js")))
+        self.assertIn("more.href = '/support' + (lang() === 'ru' ? '' : '-' + lang()) + '.html'", _read(os.path.join(PUB, "support.js")))
+
+    def test_info_pages_exist_per_language(self):
+        for doc in ("about", "legal", "support"):
+            for lang in ("pl", "en"):
+                page = _read(os.path.join(PUB, "%s-%s.html" % (doc, lang)))
+                self.assertIn('<html lang="%s">' % lang, page)
+                self.assertIn('hreflang="ru" href="https://otsevo.com/%s.html"' % doc, page)
 
 
 if __name__ == "__main__":

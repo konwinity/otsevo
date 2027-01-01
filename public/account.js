@@ -262,7 +262,7 @@
       f1.appendChild(field('acc-email', t('email'), 'email', { autocomplete: 'email', maxlength: '254', required: '' }));
       var c = el('label', 'acc-consent'); var cb = el('input'); cb.type = 'checkbox'; cb.id = 'acc-consent';
       c.appendChild(cb); c.appendChild(document.createTextNode(' ' + t('consent') + ' '));
-      var a = el('a', null, '↗'); a.href = '/legal.html'; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a);
+      var a = el('a', null, '↗'); a.href = '/legal' + (lang() === 'ru' ? '' : '-' + lang()) + '.html'; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a);
       f1.appendChild(c);
       if (CAPTCHA_KEY) f1.appendChild(el('div', 'acc-captcha', null)).id = 'acc-captcha';
       f1.appendChild(submit(t('send')));
@@ -294,7 +294,7 @@
       resendTick();
       if (!resendTimer && resendAt > Date.now()) resendTimer = setInterval(resendTick, 1000);
     }
-    if (!s) mountCaptcha();
+    if (!s && dlg && dlg.open) mountCaptcha();  // only while the sign-in dialog is open (see legal.html)
     var b = $('acc-open');
     b.textContent = s ? t('account') : t('login');
     $('acc-close').textContent = t('close');
@@ -379,7 +379,7 @@
     if (!BASE || !KEY || typeof fetch !== 'function') return ungate();  // accounts not configured: never lock the site
     var open = $('acc-open'); dlg = $('acc-dialog'); msg = $('acc-msg'); body = $('acc-body');
     if (!open || !dlg || typeof dlg.showModal !== 'function') return ungate();
-    function openLogin() { render(); say(''); dlg.showModal(); var i = $('acc-email'); if (i) i.focus(); }
+    function openLogin() { render(); say(''); dlg.showModal(); if (!session()) mountCaptcha(); var i = $('acc-email'); if (i) i.focus(); }
     var gb = document.querySelectorAll('[data-login]');
     for (var g = 0; g < gb.length; g++) gb[g].addEventListener('click', openLogin);
     open.hidden = false;

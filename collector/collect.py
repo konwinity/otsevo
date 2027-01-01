@@ -1049,7 +1049,10 @@ def robust_spike(volumes: list[float]) -> dict | None:
 
 def src_spikes():
     rows = []
+    deadline = time.monotonic() + 90  # a hanging Coinbase must not push the whole run past the CI timeout
     for sym in COINBASE_PAIRS:
+        if time.monotonic() > deadline:
+            break
         try:
             c = fetch_json(f"https://api.exchange.coinbase.com/products/{sym}-USD/candles?granularity=3600")
         except Exception:  # noqa: BLE001

@@ -264,6 +264,7 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
 .card .label .score { margin: 0; }
 .card .title { font-weight: 600; font-size: 17px; line-height: 1.4; letter-spacing: -.005em; margin-top: 6px !important; }
 .card .title a:hover { text-decoration-thickness: 2px; }
+.card .orig { font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
 .card time, td.num, .stat b { font-variant-numeric: tabular-nums; }
 .day { margin: 26px 0 8px; }
 .day:first-child { margin-top: 6px; }

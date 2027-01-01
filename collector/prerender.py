@@ -403,6 +403,8 @@ def page_for(template: str, lang: str, main, feed) -> str:
         if page.count(a) != 1:
             raise ValueError("template changed: " + a)
         page = page.replace(a, b)
+    for doc in ("about", "legal", "support"):  # each info page has its own pl/en version
+        page = page.replace(f'href="{doc}.html', f'href="{doc}-{lang}.html')
     return root_relative(translate(page, lang))
 
 
