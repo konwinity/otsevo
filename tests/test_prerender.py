@@ -106,12 +106,19 @@ class Build(unittest.TestCase):
             self.assertEqual(page.count("<title>"), 1)
             self.assertIn('<div class="lang-hint" id="lang-hint" hidden></div>', page)
 
+    def test_landing_translated_in_copies(self):
+        prerender.build(self.tmp)
+        for lang in ("pl", "en"):
+            copy = self.pages()[lang]
+            for k in ("land_why_h", "land_f4", "land_contact_h", "gate_btn"):
+                self.assertIn(prerender.esc(prerender.I18N[lang][k]), copy, (lang, k))
+
     def test_copies_have_no_relative_refs_and_are_translated(self):
         prerender.build(self.tmp)
         for lang in ("pl", "en"):
             page = self.pages()[lang]
             for v in re.findall(r'\b(?:href|src)="([^"]*)"', page):
-                self.assertTrue(v.startswith(("/", "#", "https:", "./")), (lang, v))
+                self.assertTrue(v.startswith(("/", "#", "https:", "./", "mailto:")), (lang, v))
             self.assertIn('href="/style.css?v=', page)
             self.assertIn('title="Otsevo RSS (RU)"', page)
             self.assertIn(prerender.I18N[lang]["h1"], page)
@@ -234,6 +241,19 @@ class Committed(unittest.TestCase):
         self.assertIn("'/calendar.ics'", js)
         self.assertIn("a.href = '/legal' + (lang() === 'ru' ? '' : '-' + lang()) + '.html'", _read(os.path.join(PUB, "account.js")))
         self.assertIn("more.href = '/support' + (lang() === 'ru' ? '' : '-' + lang()) + '.html'", _read(os.path.join(PUB, "support.js")))
+
+    def test_guest_landing(self):
+        """Guests (no saved session) see the landing; theme.js gates only the feed page."""
+        theme = _read(os.path.join(PUB, "theme.js"))
+        self.assertIn("hasAttribute('data-page-lang')", theme)
+        self.assertIn("localStorage.getItem('otsevo.session')", theme)
+        css = _read(os.path.join(PUB, "style.css"))
+        self.assertIn(".gated .landing { display: block;", css)
+        self.assertIn(".gated .tabs, .gated .panel", css)
+        page = _read(os.path.join(PUB, "index.html"))
+        self.assertIn('<section class="landing" id="landing"', page)
+        self.assertEqual(page.count("data-login"), 2)
+        self.assertIn('href="mailto:daniilstary@gmail.com"', page)
 
     def test_info_pages_exist_per_language(self):
         for doc in ("about", "legal", "support"):

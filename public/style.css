@@ -276,7 +276,8 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
 /* interaction feedback */
 .chip:hover { border-color: var(--muted); }
 .chip:active, .btn:active { transform: translateY(1px); }
-#theme { min-width: 40px; font-size: 17px; line-height: 1; }
+#theme { min-width: 40px; font-size: 17px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+#theme svg { display: block; flex: none; }
 /* tabs stay reachable while scrolling, with a hint that more tabs exist */
 .tabs { position: sticky; top: 0; z-index: 15; background: var(--bg); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
 .tabs.at-end { -webkit-mask-image: none; mask-image: none; }
@@ -519,3 +520,20 @@ tbody tr:nth-child(even) > td { background: color-mix(in srgb, var(--text) 3%, t
 #dirs-feed .chip:focus-visible, #dirs-main .chip:focus-visible, a.stat:focus-visible { clip-path: none; }
 /* dark + violet supporter accent: #7C3AED is 2.75:1 on the dark surface, use the light violet for the ring */
 [data-theme="dark"][data-accent="violet"] :focus-visible { outline-color: var(--accent); }
+
+/* ---- 2027-01-01: landing for guests (html.gated, see theme.js); the feed opens after sign-in ---- */
+.landing { display: none; }
+.gated .landing { display: block; max-width: 900px; margin: 4px 0 48px; }
+.landing h2 { margin: 30px 0 10px; font-size: 20px; }
+.land-lead { max-width: 680px; margin: 0; font-size: 16px; }
+.land-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.land-grid li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.land-grid b { display: block; margin-bottom: 4px; }
+.land-grid span { font-size: 14.5px; }
+.land-steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.land-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 18px 0 4px; }
+.land-cta p { margin: 0; font-size: 14px; }
+.land-contact { margin-top: 34px; padding-top: 6px; border-top: 1px solid var(--line); }
+.land-contact p { margin: 0 0 8px; }
+.land-contact a { overflow-wrap: anywhere; }
+.gated #support-card, .gated #lang-hint { display: none !important; }

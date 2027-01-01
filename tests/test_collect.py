@@ -628,5 +628,65 @@ class Support(unittest.TestCase):
         self.assertIn("Не инвестиционная рекомендация", page)
 
 
+
+class WorldSources(unittest.TestCase):
+    """RSS 1.0 (RDF) parsing and the keep-filters of the non-US/EU regulators and central banks."""
+    RDF = (b'<?xml version="1.0"?><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
+           b'xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+           b'<channel rdf:about="https://example.org/"><title>Press</title></channel>'
+           b'<item rdf:about="https://www.bankofcanada.ca/2026/12/fad/"><title>Bank of Canada raises the policy rate to 2%</title>'
+           b'<link>https://www.bankofcanada.ca/2026/12/fad/</link><dc:date>2026-12-09T09:45:00-05:00</dc:date></item>'
+           b'<item rdf:about="https://www.bankofcanada.ca/2026/12/x/"><title>Governor\'s Challenge finalists</title>'
+           b'<link>https://www.bankofcanada.ca/2026/12/x/</link><dc:date>2026-12-01T10:00:00-05:00</dc:date></item>'
+           b'</rdf:RDF>')
+
+    def rss(self, *titles):
+        items = "".join(f"<item><title>{t}</title><link>https://example.org/{n}</link>"
+                        f"<pubDate>Tue, 29 Dec 2026 10:00:00 GMT</pubDate></item>" for n, t in enumerate(titles))
+        return collect.parse_xml(f"<rss><channel>{items}</channel></rss>".encode())
+
+    def run_src(self, sid, root):
+        fn = {n: f for n, _, f in collect.FEED_SOURCES}[sid]
+        with mock.patch.object(collect, "fetch_xml", return_value=root):
+            return [i["title"] for i in fn()]
+
+    def test_rdf_items(self):
+        got = list(collect.rss_items(collect.parse_xml(self.RDF)))
+        self.assertEqual(len(got), 2)
+        self.assertEqual(got[0][1], "https://www.bankofcanada.ca/2026/12/fad/")
+        self.assertEqual(got[0][2], datetime(2026, 12, 9, 14, 45, tzinfo=timezone.utc))
+        with mock.patch.object(collect, "fetch_xml", return_value=collect.parse_xml(self.RDF)):
+            out = {n: f for n, _, f in collect.FEED_SOURCES}["boc"]()
+        self.assertEqual([i["title"] for i in out], ["Bank of Canada raises the policy rate to 2%"])
+        self.assertEqual(collect.score_item(out[0], set()), (80, "move"))
+
+    def test_keep_filters(self):
+        self.assertEqual(self.run_src("hkma", self.rss(
+            "Monetary Authority takes disciplinary action against RD Wallet Technologies Limited",
+            "Statistics of Stored Value Facilities (SVF) Schemes Issued by SVF Licensees",
+            "Exchange Fund Bills Tender Results", "Launch of CMU Digital Asset Platform", "HKMA Bulletin")),
+            ["Monetary Authority takes disciplinary action against RD Wallet Technologies Limited",
+             "Launch of CMU Digital Asset Platform"])
+        self.assertEqual(self.run_src("sfc_hk", self.rss("SFC bans Xu Tao for 21 months", "New speech by Elisa Ng: Keynote")),
+                         ["SFC bans Xu Tao for 21 months"])
+        self.assertEqual(self.run_src("fsb", self.rss("FSB consults on stablecoin metrics",
+                                                      "Introductory remarks by the Chair at the FSB event")),
+                         ["FSB consults on stablecoin metrics"])
+        self.assertEqual(self.run_src("rbnz", self.rss("OCR held at 2.75%", "RBNZ leaders visit Dunedin")), ["OCR held at 2.75%"])
+
+    def test_snb_title_date_dropped(self):
+        titles = self.run_src("snb", self.rss("2026-12-10 - Monetary policy assessment of 10 December 2026",
+                                              "2026-12-14 - 2026 Carl Menger Award"))
+        self.assertEqual(titles, ["Monetary policy assessment of 10 December 2026"])
+
+    def test_names_everywhere(self):
+        with open(os.path.join(ROOT, "public", "app.js"), encoding="utf-8") as fh:
+            app = fh.read()
+        for sid in ("sfc_hk", "hkma", "fsa_jp", "boc", "snb", "rbnz", "fsb", "bis"):
+            with self.subTest(sid=sid):
+                self.assertIn(sid, texts.SOURCE_NAMES)
+                self.assertEqual(len(collect.tr(sid)), 3)
+                self.assertIn(sid + ": '", app)
+
 if __name__ == "__main__":
     unittest.main()

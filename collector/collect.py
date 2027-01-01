@@ -501,12 +501,16 @@ def src_hacks():
 
 # =========================================================================== RSS sources
 def rss_items(root: ET.Element):
-    """Yield (title, link, date, description) for RSS 2.0 and Atom."""
-    atom = "{http://www.w3.org/2005/Atom}"
+    """Yield (title, link, date, description) for RSS 2.0, RSS 1.0 (RDF) and Atom."""
+    atom, dc = "{http://www.w3.org/2005/Atom}", "{http://purl.org/dc/elements/1.1/}"
     for it in root.iter("item"):
         yield (it.findtext("title") or "", it.findtext("link") or it.findtext("guid") or "",
-               parse_date(it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date")),
+               parse_date(it.findtext("pubDate") or it.findtext(dc + "date")),
                it.findtext("description") or "")
+    r1 = "{http://purl.org/rss/1.0/}"  # RSS 1.0: some central banks (Bank of Canada, BIS) still publish RDF feeds
+    for it in root.iter(r1 + "item"):
+        yield (it.findtext(r1 + "title") or "", it.findtext(r1 + "link") or "",
+               parse_date(it.findtext(dc + "date")), it.findtext(r1 + "description") or "")
     for e in root.iter(atom + "entry"):
         link = ""
         for ln in e.findall(atom + "link"):
@@ -570,6 +574,25 @@ def src_sec_susp():
 DOJ_MARKET = (r"crypto|virtual currenc|digital asset|bitcoin|stablecoin|securities fraud|insider trading|"
               r"market manipulation|pump.and.dump|ponzi|investment fraud|money transmitting|exchange founder")
 FINMA_KEEP = r"crypto|stablecoin|token|enforcement|proceedings|licen[cs]e|bank|insurance|ubs|warning"
+# regulators and central banks outside the US/EU: keep only market-relevant press releases
+CRYPTO_RX = r"crypto|virtual asset|digital asset|stablecoin|tokeni[sz]|bitcoin|\bcbdc\b"
+HKMA_KEEP = r"^(?!statistics|.*tender results)(?=.*(" + CRYPTO_RX + r"|disciplinary|licen[cs]|base rate|e-hkd))"
+FSA_JP_KEEP = CRYPTO_RX + r"|administrative action|business improvement order|insider trading|market manipulation|registration"
+FSB_KEEP = r"^(?!.*(remarks|speech|meets in|regional consultative|methodological note))"
+BIS_KEEP = r"^(?!.*(appointment|statement from|welcomes))"
+SFC_KEEP = r"^(?!new speech|sfc shares latest data)"
+BOC_KEEP = r"policy rate|monetary policy report|financial system review"
+SNB_KEEP = r"monetary policy assessment|policy rate|sight deposits|financial stability report"
+RBNZ_KEEP = r"\bocr\b|official cash rate|monetary policy|financial stability report|enforcement|charge against|registers"
+SNB_DATE = re.compile(r"^\d{4}-\d\d-\d\d\s*-\s*")
+
+
+def src_snb():
+    """Swiss National Bank: every title starts with its own date ("2026-12-10 - Monetary policy ..."): drop it."""
+    out = filtered_rss("snb", "https://www.snb.ch/public/en/rss/pressrel", "macro", "macro", "snb", SNB_KEEP, 20)()
+    for i in out:
+        i["title"] = SNB_DATE.sub("", i["title"])
+    return out
 
 
 # =========================================================================== more exchanges
@@ -1132,6 +1155,23 @@ FEED_SOURCES = [
      filtered_rss("finma", "https://www.finma.ch/en/rss/news/", "reg", "regulator", "finma", FINMA_KEEP)),
     ("doj", "https://www.justice.gov/news",
      filtered_rss("doj", "https://www.justice.gov/news/rss?type=press_release&m=1", "reg", "enforcement", "doj", DOJ_MARKET)),
+    # Asia-Pacific, Canada and international standard setters
+    ("sfc_hk", "https://www.sfc.hk/en/News-and-announcements",
+     filtered_rss("sfc_hk", "https://www.sfc.hk/en/RSS-Feeds/Press-releases", "reg", "regulator", "sfc_hk", SFC_KEEP)),
+    ("hkma", "https://www.hkma.gov.hk/eng/news-and-media/press-releases/",
+     filtered_rss("hkma", "https://www.hkma.gov.hk/eng/other-information/rss/rss_press-release.xml", "reg", "regulator", "hkma",
+                  HKMA_KEEP, 60)),
+    ("fsa_jp", "https://www.fsa.go.jp/en/",
+     filtered_rss("fsa_jp", "https://www.fsa.go.jp/fsaEnNewsList_rss2.xml", "reg", "regulator", "fsa_jp", FSA_JP_KEEP)),
+    ("boc", "https://www.bankofcanada.ca/press/press-releases/",
+     filtered_rss("boc", "https://www.bankofcanada.ca/content_type/press-releases/feed/", "macro", "macro", "boc", BOC_KEEP)),
+    ("snb", "https://www.snb.ch/en/publications/communication/press-releases", src_snb),
+    ("rbnz", "https://www.rbnz.govt.nz/news-and-events/news",
+     filtered_rss("rbnz", "https://www.rbnz.govt.nz/feeds/news", "macro", "macro", "rbnz", RBNZ_KEEP)),
+    ("fsb", "https://www.fsb.org/press/",
+     filtered_rss("fsb", "https://www.fsb.org/feed/", "reg", "regulator", "fsb", FSB_KEEP)),
+    ("bis", "https://www.bis.org/media-releases/",
+     filtered_rss("bis", "https://www.bis.org/doclist/all_pressrels.rss", "reg", "regulator", "bis", BIS_KEEP)),
 ]
 MARKET_SOURCES = [
     ("coinbase", "https://exchange.coinbase.com/", src_spikes),
@@ -1255,6 +1295,9 @@ def score_item(i: dict, majors: set[str]) -> tuple[int, str | None]:
         return 90, "move"
     if (src == "boe" and "bank rate" in t) or (src == "boj" and "statement on monetary policy" in t):
         return 90, "move"
+    if ((src == "boc" and "policy rate" in t) or (src == "snb" and "monetary policy assessment" in t)
+            or (src == "rbnz" and re.search(r"\bocr\b|official cash rate", t))):
+        return 80, "move"
     if src == "bea" and re.search(r"gdp|gross domestic|personal income and outlays", t):
         return 85, "move"
 
