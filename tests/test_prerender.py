@@ -110,7 +110,7 @@ class Build(unittest.TestCase):
         prerender.build(self.tmp)
         for lang in ("pl", "en"):
             copy = self.pages()[lang]
-            for k in ("land_why_h", "land_f4", "land_contact_h", "gate_btn"):
+            for k in ("land_faq_h", "land_a3", "land_f4", "land_contact_h", "gate_btn"):
                 self.assertIn(prerender.esc(prerender.I18N[lang][k]), copy, (lang, k))
 
     def test_copies_have_no_relative_refs_and_are_translated(self):
@@ -254,6 +254,12 @@ class Committed(unittest.TestCase):
         self.assertIn('<section class="landing" id="landing"', page)
         self.assertEqual(page.count("data-login"), 2)
         self.assertIn('href="mailto:daniilstary@gmail.com"', page)
+        # live teaser: 3 open + 2 blurred events, counters and the phone sticky button are filled by app.js
+        for part in ('id="gate-preview" hidden', 'id="land-pulse" hidden', 'id="land-stats" hidden', 'id="land-sticky"'):
+            self.assertIn(part, page)
+        app = _read(os.path.join(PUB, "app.js"))
+        self.assertIn("miniCard(x, i < 3)", app)
+        self.assertIn("function renderLand()", app)
 
     def test_info_pages_exist_per_language(self):
         for doc in ("about", "legal", "support"):

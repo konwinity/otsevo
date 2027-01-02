@@ -10,7 +10,7 @@
       h1: 'Отсеиваем шум — оставляем факты',
       lead: 'Крипта и акции США: листинги, делистинги, взломы, остановки торгов, SEC и центробанки. У каждой записи — ссылка на оригинал.',
       intro_1: 'Основная лента — только официальные источники', intro_2: 'Бесплатно и без рекламы',
-      gate_h: 'Войдите, чтобы открыть ленту', gate_p: 'Это бесплатно. Пароль не нужен: мы пришлём код на почту, вход займёт меньше минуты.', land_why_h: 'Зачем это нужно', land_why: 'Новости о крипте и акциях тонут в слухах, рекламе и пересказах. Отсево собирает в одну ленту только первоисточники — объявления бирж, регуляторов и центробанков — и у каждой записи даёт ссылку на оригинал.', land_what_h: 'Что вы увидите после входа', land_f1_h: 'Листинги и делистинги', land_f1: 'Binance, Coinbase, Upbit, Bybit, OKX, Kraken и другие биржи — сразу после официального анонса.', land_f2_h: 'Взломы и стейблкоины', land_f2: 'Взломы бирж и DeFi-протоколов, отвязка стейблкоинов от доллара.', land_f3_h: 'Акции США', land_f3: 'Остановки торгов на Nasdaq и NYSE, решения SEC и важные отчёты компаний (8-K).', land_f4_h: 'Регуляторы и центробанки мира', land_f4: 'SEC, ФРС, ЕЦБ, FCA, ESMA, регуляторы Гонконга, Японии, Швейцарии, Канады и другие.', land_f5_h: 'Главное и «Мой список»', land_f5: 'Крупнейшие события за 14 дней на одной вкладке и ваши тикеры на всех устройствах.', land_f6_h: 'Контекст без прогнозов', land_f6: 'К каждому типу события — короткая подсказка, к чему оно обычно приводит. Без советов купить или продать.', land_how_h: 'Как это работает', land_s1: 'Сборщик каждые 15 минут проверяет официальные сайты и API.', land_s2: 'Подписи строятся по шаблонам: без нейросетей и пересказов, у каждой записи — ссылка на оригинал.', land_s3: 'Вы входите по коду из письма — без пароля — и видите всю ленту. Бесплатно.', land_contact_h: 'Контакт', land_contact: 'Вопросы, ошибки и предложения:', gate_btn: 'Войти или зарегистрироваться', gate_1: 'Листинги, делистинги, взломы и остановки торгов — из официальных источников', gate_2: 'Важное за 14 дней на одной странице', gate_3: '«Мой список» тикеров на всех ваших устройствах', intro_3: 'Важное за 14 дней — на первой вкладке', intro_nr: 'Не инвестиционная рекомендация.', intro_tour: 'Как читать карточки', intro_close: 'Скрыть', filters: 'Фильтры',
+      gate_h: 'Войдите, чтобы открыть ленту', gate_btn: 'Открыть ленту бесплатно', gate_p: 'Код на почту, без пароля. Без рассылок. Аккаунт можно удалить в любой момент.', gate_more: '+{n} событий за 7 дней — откроются после входа', land_live: 'Обновлено {ago}', land_src: 'работают {ok} из {n} источников', land_orig: 'Оригинал ↗', land_stat_24: 'событий за сутки', land_stat_7: 'событий за 7 дней', land_stat_src: 'источников проверяем', land_what_h: 'Что в ленте', land_f1_h: 'Листинги и делистинги', land_f1: 'Binance, Coinbase, Upbit, OKX, Kraken и другие биржи.', land_f2_h: 'Взломы и депеги', land_f2: 'Взломы DeFi и отвязка стейблкоинов — по данным DefiLlama.', land_f3_h: 'Акции США', land_f3: 'Остановки торгов Nasdaq и NYSE, отчёты SEC 8-K.', land_f4_h: 'Регуляторы и ЦБ', land_f4: 'США, ЕС, Британия, Швейцария, Япония, Гонконг, Канада и другие.', land_f5_h: 'Ваши тикеры', land_f5: 'Свой список тикеров на всех устройствах.', land_f6_h: 'Контекст без прогнозов', land_f6: 'К чему обычно приводят такие события. Без советов.', land_faq_h: 'Вопросы', land_q1: 'Это бесплатно?', land_a1: 'Да. Поддержка добровольная и ничего дополнительно не открывает.', land_q2: 'Зачем входить?', land_a2: 'Вход открывает ленту, фильтры и синхронизацию списка. RSS и календарь доступны без входа.', land_q3: 'Откуда данные?', land_a3: 'С сайтов и API бирж, SEC, Nasdaq, NYSE, регуляторов и центробанков; взломы и депеги — от DefiLlama. У каждой записи есть ссылка на источник.', land_q4: 'Это инвестиционный совет?', land_a4: 'Нет. Это не инвестиционная рекомендация: решения принимаете вы.', land_open: 'Без входа доступны:', land_rss: 'RSS-лента', land_ics: 'календарь заседаний ЦБ (.ics)', land_contact_h: 'Контакт', land_contact: 'Вопросы, ошибки и предложения:', gate_1: 'Листинги, делистинги, взломы и остановки торгов — из официальных источников', gate_2: 'Важное за 14 дней на одной странице', gate_3: '«Мой список» тикеров на всех ваших устройствах', intro_3: 'Важное за 14 дней — на первой вкладке', intro_nr: 'Не инвестиционная рекомендация.', intro_tour: 'Как читать карточки', intro_close: 'Скрыть', filters: 'Фильтры',
       since: 'С прошлого визита: новых событий — {n}, из них важных — {m}.', since_show: 'Показать новые', retry: 'Повторить', share: 'Поделиться', share_text: 'через Отсево, не инвестиционная рекомендация', reset_f: 'Сбросить фильтры',
       loading: 'Загружаем данные…', load_error: 'Не удалось загрузить данные. Проверьте соединение. Страница сама попробует ещё раз через 5 минут.',
       dir_all: 'Любое направление', dir_hint: 'Правило по типу события, не прогноз и не совет', dirf_up: '↑ Рост', dirf_down: '↓ Падение', dirf_move: '↕ Резкий ход', dir_label: 'Типичная реакция цены на такие события', tab_main: 'Важное', main_note: 'Самое значимое за 14 дней (важность 90+). Важность и стрелка — правило по типу события, не прогноз и не совет.', main_empty: 'За 14 дней особо крупных событий не было. Остальное — во вкладке «Всё подряд».', imp: 'Важность ', dir_down: '↓ обычно вниз', dir_up: '↑ обычно вверх', dir_move: '↕ возможен резкий ход', tr_toggle: 'Перевод заголовков', tr_label: 'Перевод: ', tr_unsupported: 'Перевод делает сам браузер на вашем устройстве, без отправки текста на сервер. Он работает в Chrome 138+ на компьютере; в этом браузере пока недоступен.', tr_wait: 'перевожу…', tab_feed: 'Всё подряд', tab_market: 'Объёмы и цены', tab_calendar: 'Заседания ЦБ', tab_sources: 'Источники', tab_buzz: 'СМИ пишут', buzz_note: 'Это не официальные данные. Здесь новости СМИ и публичных Telegram-каналов, которые одновременно, в пределах 36 часов, написали минимум {min} независимых издания. Одна новость в одном месте сюда не попадает. Если появилась официальная запись (биржа, регулятор, SEC), она указана под новостью. Совпадение заголовков ищет алгоритм, он может ошибаться: проверяйте по ссылкам.', buzz_empty: 'Пока нет новостей, о которых пишут хотя бы два независимых издания. Официальные события — во вкладке «Всё подряд».', buzz_n: 'Независимых источников: {n}', buzz_conf: 'Есть официальная запись: ', buzz_unconf: 'Официального подтверждения пока нет', buzz_src_h: 'Неофициальные источники раздела «СМИ пишут»', buzz_src_note: 'Эти источники не попадают в основную ленту. Их заголовки используются только в разделе «СМИ пишут».', buzz_tg: 'Telegram',
@@ -18,7 +18,7 @@
       reset: 'Сбросить', my_list: 'Мой список:', add: 'Добавить', add_label: 'Добавить тикер в список',
       only_watch: 'Только мой список', watch_only: 'Показать только мой список', watch_only_on: 'Показан только мой список', main_empty_watch: 'По тикерам из вашего списка важных событий за 14 дней нет. Отключите «Показан только мой список», чтобы увидеть все.', show_insider: 'Показывать Форму 4 (сделки инсайдеров)', only_new: 'Только новое',
       watch_note: 'Список тикеров хранится в вашем аккаунте и одинаков на всех ваших устройствах. Отметка «новое» снимается кнопкой «Отметить прочитанным» или сама, если вы пробыли на сайте пару минут. Записи из списка подсвечиваются и показываются всегда, включая Форму 4. Блок «К чему может привести» — общий типовой сценарий для такого вида событий, а не прогноз и не инвестиционный совет.',
-      watch_full: 'В списке уже 50 тикеров: удалите лишние.', mark_read: 'Отметить прочитанным', marked: 'Отмечено как прочитанное', since_w: 'Из вашего списка: {w}.', added: 'Добавлено в список: {v}', welcome: 'Вы вошли. Лента открыта.', popular: 'Популярные:', gate_prev: 'Сейчас в ленте', gate_more: 'Ещё событий за 7 дней: {n}. Они откроются после входа.', shared_h: 'Вам прислали событие', shared_cta: 'Войдите, чтобы видеть всю ленту', shared_gone: 'Этого события уже нет в ленте: записи хранятся 14 дней.', rel_m: ' мин', rel_h: ' ч', stale_warn: ' Обновление задерживается.',
+      watch_full: 'В списке уже 50 тикеров: удалите лишние.', mark_read: 'Отметить прочитанным', marked: 'Отмечено как прочитанное', since_w: 'Из вашего списка: {w}.', added: 'Добавлено в список: {v}', welcome: 'Вы вошли. Лента открыта.', popular: 'Популярные:', gate_prev: 'Сейчас в ленте', shared_h: 'Вам прислали событие', shared_cta: 'Войдите, чтобы видеть всю ленту', shared_gone: 'Этого события уже нет в ленте: записи хранятся 14 дней.', rel_m: ' мин', rel_h: ' ч', stale_warn: ' Обновление задерживается.',
       asset_back: '← К ленте', asset_note: 'Все события по {t} за 14 дней — столько хранит лента. Не инвестиционная рекомендация.', asset_empty: 'За 14 дней событий по {t} нет.', asset_add: '+ В мой список', asset_in: '✓ В вашем списке', asset_spike: 'Всплеск объёма за час: ×{r} к медиане 7 дней', asset_open: 'Все события по тикеру', onb_h: 'Добавьте 2–3 тикера, которые вы держите или смотрите: их события будут подсвечены и всегда видны.', onb_skip: 'Пропустить', dg_h: 'За сутки:', dg_n: 'событий — {n}, важных — {m}', dg_w: 'по вашему списку — {w}', dg_cal: 'ближайшее заседание: {e}, {d}', ics: 'Добавить в свой календарь (.ics)', ics_note: 'Файл можно импортировать или подписаться на ссылку — тогда даты обновятся сами.', found_at: 'у нас с {t}', found_hint: 'Когда наш сборщик впервые увидел запись. Разница с временем публикации — наша задержка.', fb_err: 'Ошибка', fb_noise: 'Шум', fb_err_t: 'Сообщить: в записи ошибка', fb_noise_t: 'Сообщить: это шум, а не важное событие', fb_thanks: 'Спасибо, учтём', fb_fail: 'Не получилось отправить', top: '↑ Наверх',
       impact_more_h: 'На что смотреть:',
       impact_h: 'К чему может привести',
@@ -59,7 +59,7 @@
       h1: 'Odsiewamy szum — zostawiamy fakty',
       lead: 'Krypto i akcje USA: notowania, wycofania, włamania, wstrzymania obrotu, SEC i banki centralne. Każdy wpis prowadzi do oryginału.',
       intro_1: 'Główny kanał — tylko oficjalne źródła', intro_2: 'Za darmo i bez reklam',
-      gate_h: 'Zaloguj się, aby otworzyć kanał', gate_p: 'To nic nie kosztuje. Bez hasła: wyślemy kod e-mailem, logowanie zajmie mniej niż minutę.', land_why_h: 'Po co ta strona', land_why: 'Wiadomości o krypto i akcjach toną w plotkach, reklamach i streszczeniach. Otsevo zbiera w jednym kanale tylko źródła pierwotne — ogłoszenia giełd, nadzorców i banków centralnych — i przy każdym wpisie daje link do oryginału.', land_what_h: 'Co zobaczysz po zalogowaniu', land_f1_h: 'Notowania i wycofania', land_f1: 'Binance, Coinbase, Upbit, Bybit, OKX, Kraken i inne giełdy — zaraz po oficjalnym ogłoszeniu.', land_f2_h: 'Włamania i stablecoiny', land_f2: 'Włamania na giełdy i protokoły DeFi, utrata powiązania stablecoinów z dolarem.', land_f3_h: 'Akcje USA', land_f3: 'Wstrzymania obrotu na Nasdaq i NYSE, decyzje SEC i ważne raporty spółek (8-K).', land_f4_h: 'Nadzorcy i banki centralne świata', land_f4: 'SEC, Fed, EBC, FCA, ESMA, nadzorcy Hongkongu, Japonii, Szwajcarii, Kanady i inni.', land_f5_h: 'Najważniejsze i „Moja lista”', land_f5: 'Największe zdarzenia z 14 dni w jednej zakładce i Twoje tickery na wszystkich urządzeniach.', land_f6_h: 'Kontekst bez prognoz', land_f6: 'Przy każdym typie zdarzenia — krótka podpowiedź, do czego zwykle prowadzi. Bez rad, co kupić lub sprzedać.', land_how_h: 'Jak to działa', land_s1: 'Kolektor co 15 minut sprawdza oficjalne strony i API.', land_s2: 'Opisy powstają z szablonów: bez sieci neuronowych i streszczeń, każdy wpis ma link do oryginału.', land_s3: 'Logujesz się kodem z e-maila — bez hasła — i widzisz cały kanał. Za darmo.', land_contact_h: 'Kontakt', land_contact: 'Pytania, błędy i propozycje:', gate_btn: 'Zaloguj się lub załóż konto', gate_1: 'Notowania, wycofania, włamania i wstrzymania obrotu — z oficjalnych źródeł', gate_2: 'Najważniejsze z 14 dni na jednej stronie', gate_3: '„Moja lista” tickerów na wszystkich urządzeniach', intro_3: 'Najważniejsze z 14 dni — w pierwszej zakładce', intro_nr: 'To nie jest rekomendacja inwestycyjna.', intro_tour: 'Jak czytać karty', intro_close: 'Ukryj', filters: 'Filtry',
+      gate_h: 'Zaloguj się, aby otworzyć kanał', gate_btn: 'Otwórz kanał za darmo', gate_p: 'Kod e-mailem, bez hasła. Bez newslettera. Konto usuniesz w każdej chwili.', gate_more: '+{n} zdarzeń z 7 dni — zobaczysz je po zalogowaniu', land_live: 'Zaktualizowano {ago}', land_src: 'działa {ok} z {n} źródeł', land_orig: 'Oryginał ↗', land_stat_24: 'zdarzeń w 24 h', land_stat_7: 'zdarzeń w 7 dni', land_stat_src: 'sprawdzanych źródeł', land_what_h: 'Co jest w kanale', land_f1_h: 'Notowania i wycofania', land_f1: 'Binance, Coinbase, Upbit, OKX, Kraken i inne giełdy.', land_f2_h: 'Włamania i depegi', land_f2: 'Włamania DeFi i depegi stablecoinów — według DefiLlama.', land_f3_h: 'Akcje USA', land_f3: 'Wstrzymania obrotu na Nasdaq i NYSE, raporty SEC 8-K.', land_f4_h: 'Nadzorcy i banki centralne', land_f4: 'USA, UE, Wielka Brytania, Szwajcaria, Japonia, Hongkong, Kanada i inni.', land_f5_h: 'Twoje tickery', land_f5: 'Własna lista tickerów na wszystkich urządzeniach.', land_f6_h: 'Kontekst bez prognoz', land_f6: 'Do czego zwykle prowadzą takie zdarzenia. Bez porad.', land_faq_h: 'Pytania', land_q1: 'Czy to darmowe?', land_a1: 'Tak. Wsparcie jest dobrowolne i niczego dodatkowo nie odblokowuje.', land_q2: 'Po co logowanie?', land_a2: 'Logowanie otwiera kanał, filtry i synchronizację listy. RSS i kalendarz działają bez konta.', land_q3: 'Skąd dane?', land_a3: 'Ze stron i API giełd, SEC, Nasdaq, NYSE, nadzorców i banków centralnych; włamania i depegi — z DefiLlama. Każdy wpis ma link do źródła.', land_q4: 'Czy to porada inwestycyjna?', land_a4: 'Nie. To nie jest rekomendacja inwestycyjna: decyzje podejmujesz sam.', land_open: 'Bez logowania dostępne:', land_rss: 'kanał RSS', land_ics: 'kalendarz posiedzeń banków centralnych (.ics)', land_contact_h: 'Kontakt', land_contact: 'Pytania, błędy i propozycje:', gate_1: 'Notowania, wycofania, włamania i wstrzymania obrotu — z oficjalnych źródeł', gate_2: 'Najważniejsze z 14 dni na jednej stronie', gate_3: '„Moja lista” tickerów na wszystkich urządzeniach', intro_3: 'Najważniejsze z 14 dni — w pierwszej zakładce', intro_nr: 'To nie jest rekomendacja inwestycyjna.', intro_tour: 'Jak czytać karty', intro_close: 'Ukryj', filters: 'Filtry',
       since: 'Od ostatniej wizyty: nowych zdarzeń — {n}, w tym ważnych — {m}.', since_show: 'Pokaż nowe', retry: 'Ponów', share: 'Udostępnij', share_text: 'przez Otsevo, to nie rekomendacja inwestycyjna', reset_f: 'Wyczyść filtry',
       loading: 'Ładowanie danych…', load_error: 'Nie udało się załadować danych. Sprawdź połączenie. Strona spróbuje ponownie za 5 minut.',
       dir_all: 'Dowolny kierunek', dir_hint: 'Reguła według typu zdarzenia, nie prognoza ani porada', dirf_up: '↑ Wzrost', dirf_down: '↓ Spadek', dirf_move: '↕ Gwałtowny ruch', dir_label: 'Typowa reakcja ceny na takie zdarzenia', tab_main: 'Najważniejsze', main_note: 'Najważniejsze zdarzenia z 14 dni: ocena ważności 90 i więcej. Ocena i strzałka to reguła według typu zdarzenia (np. upadłość dużej spółki lub decyzja Fed o stopach), a nie prognoza ani porada inwestycyjna.', main_empty: 'W ciągu 14 dni nie było zdarzeń o ważności 90+.', imp: 'Ważność ', dir_down: '↓ zwykle w dół', dir_up: '↑ zwykle w górę', dir_move: '↕ możliwy gwałtowny ruch', tr_toggle: 'Tłumacz tytuły', tr_label: 'Tłumaczenie: ', tr_unsupported: 'Tłumaczy sama przeglądarka na Twoim urządzeniu, bez wysyłania tekstu na serwer. Działa w Chrome 138+ na komputerze; w tej przeglądarce jest niedostępne.', tr_wait: 'tłumaczę…', tab_feed: 'Wszystko', tab_market: 'Wolumeny i ceny', tab_calendar: 'Posiedzenia banków', tab_sources: 'Źródła', tab_buzz: 'Media piszą', buzz_note: 'To nie są dane oficjalne. Tu trafiają wiadomości mediów i publicznych kanałów Telegram, o których w ciągu 36 godzin napisało co najmniej {min} niezależnych wydawców. Pojedyncza wiadomość z jednego miejsca tu nie trafia. Jeśli pojawił się oficjalny wpis (giełda, nadzorca, SEC), jest podany pod wiadomością. Podobieństwo tytułów ocenia algorytm i może się mylić: sprawdzaj w linkach.', buzz_empty: 'Teraz nie ma wiadomości, o których piszą co najmniej dwa niezależne źródła.', buzz_n: 'Niezależnych źródeł: {n}', buzz_conf: 'Jest oficjalny wpis: ', buzz_unconf: 'Brak oficjalnego potwierdzenia', buzz_src_h: 'Nieoficjalne źródła sekcji „Media piszą”', buzz_src_note: 'Te źródła nie trafiają do głównego kanału. Ich tytuły są używane tylko w sekcji „Media piszą”.', buzz_tg: 'Telegram',
@@ -67,7 +67,7 @@
       reset: 'Wyczyść', my_list: 'Moja lista:', add: 'Dodaj', add_label: 'Dodaj ticker do listy',
       only_watch: 'Tylko moja lista', watch_only: 'Pokaż tylko moją listę', watch_only_on: 'Pokazana tylko moja lista', main_empty_watch: 'Dla tickerów z Twojej listy nie było ważnych zdarzeń w ciągu 14 dni. Wyłącz „Pokazana tylko moja lista”, aby zobaczyć wszystko.', show_insider: 'Pokaż Formularz 4 (transakcje insiderów)', only_new: 'Tylko nowe',
       watch_note: 'Lista tickerów jest zapisana na Twoim koncie i jest taka sama na wszystkich urządzeniach. Znacznik „nowe” znika po kliknięciu „Oznacz jako przeczytane” albo sam, gdy spędzisz na stronie kilka minut. Wpisy z listy są podświetlane i zawsze widoczne, również Formularz 4. Blok „Co to może oznaczać” to ogólny, typowy scenariusz dla tego rodzaju zdarzeń, a nie prognoza ani porada inwestycyjna.',
-      watch_full: 'Lista ma już 50 tickerów: usuń zbędne.', mark_read: 'Oznacz jako przeczytane', marked: 'Oznaczono jako przeczytane', since_w: 'Z Twojej listy: {w}.', added: 'Dodano do listy: {v}', welcome: 'Zalogowano. Kanał jest otwarty.', popular: 'Popularne:', gate_prev: 'Teraz w kanale', gate_more: 'Kolejne zdarzenia z 7 dni: {n}. Zobaczysz je po zalogowaniu.', shared_h: 'Ktoś udostępnił Ci zdarzenie', shared_cta: 'Zaloguj się, aby zobaczyć cały kanał', shared_gone: 'Tego zdarzenia nie ma już w kanale: wpisy przechowujemy 14 dni.', rel_m: ' min', rel_h: ' godz.', stale_warn: ' Aktualizacja się opóźnia.',
+      watch_full: 'Lista ma już 50 tickerów: usuń zbędne.', mark_read: 'Oznacz jako przeczytane', marked: 'Oznaczono jako przeczytane', since_w: 'Z Twojej listy: {w}.', added: 'Dodano do listy: {v}', welcome: 'Zalogowano. Kanał jest otwarty.', popular: 'Popularne:', gate_prev: 'Teraz w kanale', shared_h: 'Ktoś udostępnił Ci zdarzenie', shared_cta: 'Zaloguj się, aby zobaczyć cały kanał', shared_gone: 'Tego zdarzenia nie ma już w kanale: wpisy przechowujemy 14 dni.', rel_m: ' min', rel_h: ' godz.', stale_warn: ' Aktualizacja się opóźnia.',
       asset_back: '← Do kanału', asset_note: 'Wszystkie zdarzenia dla {t} z 14 dni — tyle przechowuje kanał. To nie jest rekomendacja inwestycyjna.', asset_empty: 'Brak zdarzeń dla {t} w ciągu 14 dni.', asset_add: '+ Do mojej listy', asset_in: '✓ Na Twojej liście', asset_spike: 'Skok wolumenu w godzinie: ×{r} mediany 7 dni', asset_open: 'Wszystkie zdarzenia tickera', onb_h: 'Dodaj 2–3 tickery, które masz lub obserwujesz: ich zdarzenia będą podświetlone i zawsze widoczne.', onb_skip: 'Pomiń', dg_h: 'Ostatnie 24 godz.:', dg_n: 'zdarzeń — {n}, ważnych — {m}', dg_w: 'z Twojej listy — {w}', dg_cal: 'najbliższe posiedzenie: {e}, {d}', ics: 'Dodaj do swojego kalendarza (.ics)', ics_note: 'Plik można zaimportować albo zasubskrybować link — wtedy daty zaktualizują się same.', found_at: 'u nas od {t}', found_hint: 'Kiedy nasz kolektor po raz pierwszy zobaczył wpis. Różnica względem publikacji to nasze opóźnienie.', fb_err: 'Błąd', fb_noise: 'Szum', fb_err_t: 'Zgłoś: we wpisie jest błąd', fb_noise_t: 'Zgłoś: to szum, a nie ważne zdarzenie', fb_thanks: 'Dzięki, weźmiemy pod uwagę', fb_fail: 'Nie udało się wysłać', top: '↑ Do góry',
       impact_more_h: 'Na co zwrócić uwagę:',
       impact_h: 'Co to może oznaczać',
@@ -108,7 +108,7 @@
       h1: 'We sift out the noise and keep the facts',
       lead: 'Crypto and US stocks: listings, delistings, hacks, trading halts, the SEC and central banks. Every entry links to the original.',
       intro_1: 'Main feed — official sources only', intro_2: 'Free, no ads',
-      gate_h: 'Sign in to open the feed', gate_p: 'It is free. No password: we e-mail you a code, it takes less than a minute.', land_why_h: 'Why this site exists', land_why: 'Crypto and stock news drowns in rumours, ads and retellings. Otsevo puts only primary sources into one feed — announcements from exchanges, regulators and central banks — and links every entry to the original.', land_what_h: 'What you get after signing in', land_f1_h: 'Listings and delistings', land_f1: 'Binance, Coinbase, Upbit, Bybit, OKX, Kraken and other exchanges — right after the official announcement.', land_f2_h: 'Hacks and stablecoins', land_f2: 'Hacks of exchanges and DeFi protocols, stablecoins losing their dollar peg.', land_f3_h: 'US stocks', land_f3: 'Nasdaq and NYSE trading halts, SEC actions and key company filings (8-K).', land_f4_h: 'Regulators and central banks worldwide', land_f4: 'SEC, Fed, ECB, FCA, ESMA, regulators of Hong Kong, Japan, Switzerland, Canada and more.', land_f5_h: 'Top events and “My list”', land_f5: 'The biggest events of 14 days on one tab and your tickers on all your devices.', land_f6_h: 'Context, not forecasts', land_f6: 'Each event type comes with a short note on what it usually leads to. No advice to buy or sell.', land_how_h: 'How it works', land_s1: 'The collector checks official websites and APIs every 15 minutes.', land_s2: 'Labels come from templates: no AI, no retelling, every entry links to the original.', land_s3: 'You sign in with a code from an email — no password — and see the whole feed. Free.', land_contact_h: 'Contact', land_contact: 'Questions, mistakes and suggestions:', gate_btn: 'Sign in or sign up', gate_1: 'Listings, delistings, hacks and trading halts — from official sources', gate_2: 'Top events of 14 days on one page', gate_3: 'Your ticker list on all your devices', intro_3: 'Top events of 14 days — on the first tab', intro_nr: 'Not investment advice.', intro_tour: 'How to read the cards', intro_close: 'Hide', filters: 'Filters',
+      gate_h: 'Sign in to open the feed', gate_btn: 'Open the free feed', gate_p: 'Email code, no password. No newsletters. Delete your account anytime.', gate_more: '+{n} more events from the last 7 days — sign in to see them', land_live: 'Updated {ago}', land_src: '{ok} of {n} sources online', land_orig: 'Original ↗', land_stat_24: 'events in 24 h', land_stat_7: 'events in 7 days', land_stat_src: 'sources checked', land_what_h: 'What’s in the feed', land_f1_h: 'Listings and delistings', land_f1: 'Binance, Coinbase, Upbit, OKX, Kraken and more.', land_f2_h: 'Hacks and depegs', land_f2: 'DeFi hacks and stablecoin depegs, via DefiLlama.', land_f3_h: 'US stocks', land_f3: 'Nasdaq and NYSE trading halts, SEC 8-K filings.', land_f4_h: 'Regulators, central banks', land_f4: 'US, EU, UK, Switzerland, Japan, Hong Kong, Canada and more.', land_f5_h: 'Your tickers', land_f5: 'Your own ticker list on all your devices.', land_f6_h: 'Context, not forecasts', land_f6: 'What such events typically lead to. No advice.', land_faq_h: 'Questions', land_q1: 'Is it free?', land_a1: 'Yes. Support is voluntary and unlocks nothing extra.', land_q2: 'Why sign in?', land_a2: 'Signing in opens the feed, filters and list sync. RSS and the calendar need no account.', land_q3: 'Where is the data from?', land_a3: 'Websites and APIs of exchanges, the SEC, Nasdaq, NYSE, regulators and central banks; hacks and depegs from DefiLlama. Every entry links to its source.', land_q4: 'Is this investment advice?', land_a4: 'No. This is not investment advice: decisions are yours.', land_open: 'Available without an account:', land_rss: 'RSS feed', land_ics: 'central bank meeting calendar (.ics)', land_contact_h: 'Contact', land_contact: 'Questions, mistakes and suggestions:', gate_1: 'Listings, delistings, hacks and trading halts — from official sources', gate_2: 'Top events of 14 days on one page', gate_3: 'Your ticker list on all your devices', intro_3: 'Top events of 14 days — on the first tab', intro_nr: 'Not investment advice.', intro_tour: 'How to read the cards', intro_close: 'Hide', filters: 'Filters',
       since: 'Since your last visit: {n} new events, {m} of them important.', since_show: 'Show new', retry: 'Retry', share: 'Share', share_text: 'via Otsevo, not investment advice', reset_f: 'Reset filters',
       loading: 'Loading data…', load_error: 'Could not load data. Check your connection. The page will retry in 5 minutes.',
       dir_all: 'Any direction', dir_hint: 'A rule per event type, not a forecast or advice', dirf_up: '↑ Up', dirf_down: '↓ Down', dirf_move: '↕ Sharp move', dir_label: 'Typical price reaction to such events', tab_main: 'Top', main_note: 'The most important events of the last 14 days: importance 90 or higher. The score and arrow are a rule per event type (e.g. a large company bankruptcy or a Fed rate decision), not a forecast or investment advice.', main_empty: 'No events with importance 90+ in the last 14 days.', imp: 'Importance ', dir_down: '↓ usually down', dir_up: '↑ usually up', dir_move: '↕ sharp move possible', tr_toggle: 'Translate titles', tr_label: 'Translation: ', tr_unsupported: 'Translation is done by your browser on your device; no text is sent anywhere. It works in desktop Chrome 138+ and is not available in this browser.', tr_wait: 'translating…', tab_feed: 'Everything', tab_market: 'Volumes & prices', tab_calendar: 'Central bank meetings', tab_sources: 'Sources', tab_buzz: 'In the media', buzz_note: 'This is not official data. It lists stories from media and public Telegram channels that at least {min} independent publishers reported within 36 hours. A story from a single place never appears here. If an official entry exists (exchange, regulator, SEC), it is shown under the story. Headline matching is done by an algorithm and can be wrong: check the links.', buzz_empty: 'No story is currently reported by at least two independent sources.', buzz_n: 'Independent sources: {n}', buzz_conf: 'Official entry: ', buzz_unconf: 'No official confirmation yet', buzz_src_h: 'Unofficial sources of the “In the media” section', buzz_src_note: 'These sources never enter the main feed. Their headlines are used only in “In the media”.', buzz_tg: 'Telegram',
@@ -116,7 +116,7 @@
       reset: 'Reset', my_list: 'My list:', add: 'Add', add_label: 'Add a ticker to the list',
       only_watch: 'Only my list', watch_only: 'Show only my list', watch_only_on: 'Showing only my list', main_empty_watch: 'No important events for your tickers in the last 14 days. Turn off “Showing only my list” to see everything.', show_insider: 'Show Form 4 (insider trades)', only_new: 'Only new',
       watch_note: 'Your ticker list is stored in your account and is the same on all your devices. The “new” marker clears when you press “Mark all as read”, or by itself after you have spent a couple of minutes on the site. Entries from the list are highlighted and always shown, Form 4 included. The “What it may lead to” block is a general, typical scenario for this kind of event, not a forecast or investment advice.',
-      watch_full: 'Your list already has 50 tickers: remove some first.', mark_read: 'Mark all as read', marked: 'Marked as read', since_w: 'From your list: {w}.', added: 'Added to your list: {v}', welcome: 'You are signed in. The feed is open.', popular: 'Popular:', gate_prev: 'In the feed now', gate_more: 'More events from the last 7 days: {n}. Sign in to see them.', shared_h: 'Someone shared an event with you', shared_cta: 'Sign in to see the whole feed', shared_gone: 'This event is no longer in the feed: entries are kept for 14 days.', rel_m: ' min', rel_h: ' h', stale_warn: ' The update is running late.',
+      watch_full: 'Your list already has 50 tickers: remove some first.', mark_read: 'Mark all as read', marked: 'Marked as read', since_w: 'From your list: {w}.', added: 'Added to your list: {v}', welcome: 'You are signed in. The feed is open.', popular: 'Popular:', gate_prev: 'In the feed now', shared_h: 'Someone shared an event with you', shared_cta: 'Sign in to see the whole feed', shared_gone: 'This event is no longer in the feed: entries are kept for 14 days.', rel_m: ' min', rel_h: ' h', stale_warn: ' The update is running late.',
       asset_back: '← Back to feed', asset_note: 'All events for {t} in the last 14 days — that is how long the feed keeps entries. Not investment advice.', asset_empty: 'No events for {t} in the last 14 days.', asset_add: '+ Add to my list', asset_in: '✓ In your list', asset_spike: 'Hourly volume spike: ×{r} the 7-day median', asset_open: 'All events for this ticker', onb_h: 'Add 2–3 tickers you hold or watch: their events will be highlighted and always shown.', onb_skip: 'Skip', dg_h: 'Last 24 hours:', dg_n: '{n} events, {m} important', dg_w: '{w} from your list', dg_cal: 'next meeting: {e}, {d}', ics: 'Add to your calendar (.ics)', ics_note: 'Import the file or subscribe to the link — then the dates update by themselves.', found_at: 'found by us at {t}', found_hint: 'When our collector first saw the entry. The gap to the publication time is our delay.', fb_err: 'Error', fb_noise: 'Noise', fb_err_t: 'Report: this entry has an error', fb_noise_t: 'Report: this is noise, not an important event', fb_thanks: 'Thanks, noted', fb_fail: 'Could not send', top: '↑ Top',
       impact_more_h: 'What to watch:',
       impact_h: 'What it may lead to',
@@ -286,6 +286,8 @@
     fmt.full = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     fmt.date = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     fmt.dayUTC = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    fmt.short = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short' });
+    fmt.shortUTC = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   }
   function ago(iso) {
     var m = Math.round((Date.now() - Date.parse(iso)) / 60000);
@@ -576,17 +578,20 @@
 
   // ---------------------------------------------------------------- sign-in gate: preview + shared event
   function gated() { return document.documentElement.classList.contains('gated'); }
-  function miniCard(it) {
+  function miniCard(it, withLink) {
     var li = el('li', 'card mini');
-    var tm = el('time', null, it.date_only ? '—' : fmt.time.format(new Date(it.ts)));
-    tm.dateTime = it.ts; tm.title = fmt.full.format(new Date(it.ts));
+    var d = new Date(it.ts);  // date on top: the preview mixes several days
+    var tm = el('time', null, it.date_only ? fmt.shortUTC.format(d) : fmt.short.format(d) + '\n' + fmt.time.format(d));
+    tm.dateTime = it.ts; tm.title = fmt.full.format(d);
     li.appendChild(tm);
     var lab = el('div', 'label');
     lab.appendChild(el('span', 'k' + (HOT[it.kind] ? ' hot' : '')));
     lab.appendChild(document.createTextNode(L(it.label)));
     li.appendChild(lab);
     li.appendChild(el('div', 'title', koTitle(it) || it.title));
-    li.appendChild(el('div', 'meta', t('src') + (SHORT[it.source] || it.source)));
+    var meta = el('div', 'meta', t('src') + (SHORT[it.source] || it.source));
+    if (withLink && it.url) { meta.appendChild(document.createTextNode(' · ')); meta.appendChild(link(it.url, t('land_orig'))); }
+    li.appendChild(meta);
     return li;
   }
   function renderGate() {
@@ -607,20 +612,72 @@
       cta.addEventListener('click', function () { var g = document.querySelector('[data-login]'); if (g) g.click(); });
       sh.appendChild(cta);
     } else sh.hidden = true;
-    if (!pv) return;  // the landing shows no feed preview
+    renderLand();
+    if (!pv) return;
+    // guests see 3 recent important events (with links to the original) and 2 blurred ones; the rest opens after sign-in
     var pool = items.filter(function (x) { return x.kind !== 'insider' && x.id !== state.focus; });
     var top = pool.filter(function (x) { return (x.score || 0) >= MAIN_SCORE; });
-    if (top.length < 3) top = top.concat(pool.filter(function (x) { return (x.score || 0) >= 70 && (x.score || 0) < MAIN_SCORE; }));
-    top = top.slice(0, 3);
+    if (top.length < 5) top = top.concat(pool.filter(function (x) { return (x.score || 0) >= 70 && (x.score || 0) < MAIN_SCORE; }));
+    if (top.length < 5) top = top.concat(pool.filter(function (x) { return top.indexOf(x) < 0; }));
+    top = top.slice(0, 5).sort(function (p, q) { return p.ts < q.ts ? 1 : -1; });
     if (!top.length) { pv.hidden = true; return; }
     var since = Date.now() - 7 * 864e5;
     var week = items.filter(function (x) { return Date.parse(x.ts) >= since && x.kind !== 'insider'; }).length;
     pv.hidden = false;
-    pv.appendChild(el('h3', 'day', t('gate_prev')));
+    pv.appendChild(el('h2', 'day', t('gate_prev')));
     var ul = el('ul', 'feed');
-    top.forEach(function (x) { ul.appendChild(miniCard(x)); });
+    top.forEach(function (x, i) {
+      var li = miniCard(x, i < 3);
+      if (i >= 3) { li.classList.add('blur'); li.setAttribute('aria-hidden', 'true'); }
+      ul.appendChild(li);
+    });
     pv.appendChild(ul);
-    if (week > top.length) pv.appendChild(el('p', 'gate-more', t('gate_more', { n: week - top.length })));
+    var open = Math.min(top.length, 3);
+    if (week > open) {
+      var more = el('button', 'gate-more', t('gate_more', { n: week - open })); more.type = 'button';
+      more.addEventListener('click', function () { var g = document.querySelector('[data-login]'); if (g) g.click(); });
+      pv.appendChild(more);
+    }
+  }
+  // live line and counters of the guest landing; built from the public feed.json / status.json
+  function renderLand() {
+    var pulse = $('land-pulse'), box = $('land-stats');
+    if (!pulse || !box) return;
+    if (!gated() || !state.feed) { pulse.hidden = true; box.hidden = true; return; }
+    var g = state.feed.generated_at, age = Date.now() - Date.parse(g);
+    var srcs = state.status ? state.status.sources : [];
+    var ok = srcs.filter(function (s) { return s.ok && !s.stale; }).length;
+    clear(pulse);
+    pulse.className = 'land-pulse' + (age > 45 * 60000 ? ' late' : '');
+    pulse.appendChild(el('span', 'dot'));
+    pulse.appendChild(document.createTextNode(t('land_live', { ago: ago(g) }) + (srcs.length ? ' · ' + t('land_src', { ok: ok, n: srcs.length }) : '')));
+    pulse.hidden = false;
+    var now = Date.now(), items = state.feed.items.filter(function (x) { return x.kind !== 'insider'; });
+    var d1 = items.filter(function (x) { return now - Date.parse(x.ts) < 864e5; }).length;
+    var d7 = items.filter(function (x) { return now - Date.parse(x.ts) < 7 * 864e5; }).length;
+    clear(box);
+    [[d1, 'land_stat_24'], [d7, 'land_stat_7'], [srcs.length, 'land_stat_src']].forEach(function (d) {
+      if (!d[0]) return;
+      var c = el('div', 'stat'); c.appendChild(el('b', null, String(d[0]))); c.appendChild(el('span', null, t(d[1]))); box.appendChild(c);
+    });
+    box.hidden = !box.firstChild;
+  }
+  // phones: the sign-in button stays at the bottom once the main one scrolls away
+  function stickyCta() {
+    var bar = $('land-sticky'), cta = $('land-cta');
+    if (!bar || !cta) return;
+    var btn = bar.querySelector('button'), was = null, queued = false;
+    function upd() {
+      queued = false;
+      var on = gated() && cta.getBoundingClientRect().bottom < 0;
+      if (on === was) return;
+      was = on;
+      bar.classList.toggle('on', on);
+      bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+      btn.tabIndex = on ? 0 : -1;
+    }
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
   }
 
   // ---------------------------------------------------------------- live "N min ago"
@@ -633,7 +690,7 @@
   function tick() {
     var n = document.querySelectorAll('.rel[data-ts]');
     for (var i = 0; i < n.length; i++) n[i].textContent = relText(n[i].getAttribute('data-ts'));
-    if (state.feed) renderUpdated();
+    if (state.feed) { renderUpdated(); renderLand(); }
   }
 
   function renderIntro() {
@@ -1251,6 +1308,7 @@
     var tab0 = readHash();
     showTab(tab0);
     $('q').value = state.q;
+    stickyCta();
 
     TABS.forEach(function (tb, i) {
       var b = $('tab-' + tb);

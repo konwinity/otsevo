@@ -399,12 +399,19 @@ input[type="search"], input[type="text"], select, .acc-field input { border-radi
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: no-preference) { .toast { transition: opacity .2s, transform .2s; } }
 
-.gate-preview:not([hidden]) { position: relative; margin: 20px 0 0; }
-.gate-preview .feed { position: relative; max-height: 330px; overflow: hidden; pointer-events: none; user-select: none;
-  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.gate-preview:not([hidden]) { position: relative; margin: 14px 0 0; }
+.gate-preview .feed { position: relative; padding-left: 0; margin: 8px 0 0; }
 .gate-preview .card.mini .title { font-weight: 600; }
+.gate-preview .card.mini time { white-space: pre-line; line-height: 1.35; }
+.gate-preview .card.mini .label { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 6px; }
+.gate-preview .card.mini .label .k { flex: none; margin: 0; }
 .gate-preview .card.mini .meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-.gate-more { margin: 4px 0 0 !important; font-weight: 600; text-align: center; }
+.gate-preview .card.mini .meta a { color: inherit; }
+.gate-preview .card.mini:first-child { box-shadow: inset 3px 0 0 var(--accent-strong); }
+.gate-preview .blur { filter: blur(3px); opacity: .55; pointer-events: none; user-select: none; }
+.gate-more { display: block; width: 100%; margin: -40px 0 0; padding: 48px 12px 10px; position: relative; border: 0; cursor: pointer;
+  background: linear-gradient(transparent, var(--bg) 55%); color: var(--text); font: inherit; font-weight: 600; text-align: center; }
+.gate-more:hover { text-decoration: underline; }
 
 .shared { display: none; }
 .gated .shared:not([hidden]) { display: block; max-width: 720px; margin: 20px 0 0; }
@@ -521,19 +528,44 @@ tbody tr:nth-child(even) > td { background: color-mix(in srgb, var(--text) 3%, t
 /* dark + violet supporter accent: #7C3AED is 2.75:1 on the dark surface, use the light violet for the ring */
 [data-theme="dark"][data-accent="violet"] :focus-visible { outline-color: var(--accent); }
 
-/* ---- 2027-01-01: landing for guests (html.gated, see theme.js); the feed opens after sign-in ---- */
+/* ---- 2027-01-02: landing for guests (html.gated, see theme.js): live line, 3 open + 2 blurred events, counters, FAQ ---- */
 .landing { display: none; }
-.gated .landing { display: block; max-width: 900px; margin: 4px 0 48px; }
-.landing h2 { margin: 30px 0 10px; font-size: 20px; }
-.land-lead { max-width: 680px; margin: 0; font-size: 16px; }
-.land-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.land-grid li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-.land-grid b { display: block; margin-bottom: 4px; }
-.land-grid span { font-size: 14.5px; }
-.land-steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
-.land-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 18px 0 4px; }
-.land-cta p { margin: 0; font-size: 14px; }
-.land-contact { margin-top: 34px; padding-top: 6px; border-top: 1px solid var(--line); }
+.gated .landing { display: block; max-width: 760px; margin: 0 0 48px; }
+.landing h2 { margin: 30px 0 10px; font: 600 19px/1.25 "Space Grotesk", Inter, sans-serif; }
+.landing .day { position: static; padding: 0; background: none; margin: 0; font-size: 13px; }
+.land-pulse:not([hidden]) { display: flex; }
+.land-pulse { align-items: center; gap: 8px; margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+.land-pulse .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--green-text); }
+.land-pulse.late .dot { background: var(--accent-strong); }
+@media (prefers-reduced-motion: no-preference) { .land-pulse .dot { animation: land-pulse 2s ease-in-out infinite; } }
+@keyframes land-pulse { 50% { opacity: .35; } }
+.land-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 16px 0 4px; }
+.land-cta p { margin: 0; font-size: 13.5px; max-width: 420px; }
+.land-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 22px 0 0; }
+.land-stats:not([hidden]) { display: grid; }
+.land-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.land-grid li { padding: 12px 14px; background: var(--surface); border: 1px solid var(--line-soft, var(--line)); border-radius: 12px; }
+.land-grid b { display: block; margin-bottom: 3px; }
+.land-grid span { font-size: 14px; color: var(--muted); }
+.land-faq details { border-bottom: 1px solid var(--line-soft, var(--line)); }
+.land-faq summary { padding: 12px 0; cursor: pointer; font-weight: 600; min-height: 24px; }
+.land-faq p { margin: 0 0 12px; font-size: 14.5px; }
+.land-open { margin: 18px 0 0; font-size: 14px; }
+.land-contact { margin-top: 30px; padding-top: 6px; border-top: 1px solid var(--line); }
 .land-contact p { margin: 0 0 8px; }
 .land-contact a { overflow-wrap: anywhere; }
+.land-sticky { display: none; }
+@media (max-width: 640px) {
+  .land-cta .gate-btn { width: 100%; min-height: 50px; }
+  .land-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .land-grid li { padding: 10px 12px; }
+  .land-grid span { font-size: 13px; }
+  .land-stats .stat { padding: 8px 10px; }
+  .gated .land-sticky { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--line); box-shadow: var(--shadow-1); transform: translateY(110%); visibility: hidden; }
+  .gated .land-sticky.on { transform: none; visibility: visible; }
+  .gated .land-sticky .gate-btn { width: 100%; min-height: 48px; }
+  .gated main { padding-bottom: 76px; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) { .gated .land-sticky { transition: transform .2s, visibility .2s; } }
 .gated #support-card, .gated #lang-hint { display: none !important; }

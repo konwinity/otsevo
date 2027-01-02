@@ -34,16 +34,16 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Отсево — RSS" href="feed.xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=20270101a">
-<script src="theme.js?v=20270101a"></script>
-<script src="stats.js?v=20270101a" defer></script>
-<script src="impact.js?v=20270101a" defer></script>
-<script src="impact-more.js?v=20270101a" defer></script>
-<script src="app.js?v=20270101a" defer></script>
-<script src="config.js?v=20270101a" defer></script>
-<script src="account.js?v=20270101a" defer></script>
-<script src="tour.js?v=20270101a" defer></script>
-<script src="support.js?v=20270101a" defer></script>
+<link rel="stylesheet" href="style.css?v=20270102a">
+<script src="theme.js?v=20270102a"></script>
+<script src="stats.js?v=20270102a" defer></script>
+<script src="impact.js?v=20270102a" defer></script>
+<script src="impact-more.js?v=20270102a" defer></script>
+<script src="app.js?v=20270102a" defer></script>
+<script src="config.js?v=20270102a" defer></script>
+<script src="account.js?v=20270102a" defer></script>
+<script src="tour.js?v=20270102a" defer></script>
+<script src="support.js?v=20270102a" defer></script>
 </head>
 <body>
 <a class="skip" href="#content" data-i18n="skip">К содержимому</a>
@@ -97,35 +97,38 @@
     </div>
   </section>
 
-  <section class="landing" id="landing" aria-labelledby="land-why-h">
-    <div class="land-cta">
-      <button type="button" class="btn primary gate-btn" data-login data-i18n="gate_btn">Войти или зарегистрироваться</button>
-      <p class="muted" data-i18n="gate_p">Это бесплатно. Пароль не нужен: мы пришлём код на почту, вход займёт меньше минуты.</p>
+  <section class="landing" id="landing" aria-labelledby="land-what-h">
+    <p class="land-pulse" id="land-pulse" hidden></p>
+    <div class="gate-preview" id="gate-preview" hidden></div>
+    <div class="land-cta" id="land-cta">
+      <button type="button" class="btn primary gate-btn" data-login data-i18n="gate_btn">Открыть ленту бесплатно</button>
+      <p class="muted" data-i18n="gate_p">Код на почту, без пароля. Без рассылок. Аккаунт можно удалить в любой момент.</p>
     </div>
-    <h2 id="land-why-h" data-i18n="land_why_h">Зачем это нужно</h2>
-    <p class="land-lead" data-i18n="land_why">Новости о крипте и акциях тонут в слухах, рекламе и пересказах. Отсево собирает в одну ленту только первоисточники — объявления бирж, регуляторов и центробанков — и у каждой записи даёт ссылку на оригинал.</p>
-    <h2 data-i18n="land_what_h">Что вы увидите после входа</h2>
+    <div class="land-stats" id="land-stats" hidden></div>
+    <h2 id="land-what-h" data-i18n="land_what_h">Что в ленте</h2>
     <ul class="land-grid">
-      <li><b data-i18n="land_f1_h">Листинги и делистинги</b><span data-i18n="land_f1">Binance, Coinbase, Upbit, Bybit, OKX, Kraken и другие биржи — сразу после официального анонса.</span></li>
-      <li><b data-i18n="land_f2_h">Взломы и стейблкоины</b><span data-i18n="land_f2">Взломы бирж и DeFi-протоколов, отвязка стейблкоинов от доллара.</span></li>
-      <li><b data-i18n="land_f3_h">Акции США</b><span data-i18n="land_f3">Остановки торгов на Nasdaq и NYSE, решения SEC и важные отчёты компаний (8-K).</span></li>
-      <li><b data-i18n="land_f4_h">Регуляторы и центробанки мира</b><span data-i18n="land_f4">SEC, ФРС, ЕЦБ, FCA, ESMA, регуляторы Гонконга, Японии, Швейцарии, Канады и другие.</span></li>
-      <li><b data-i18n="land_f5_h">Главное и «Мой список»</b><span data-i18n="land_f5">Крупнейшие события за 14 дней на одной вкладке и ваши тикеры на всех устройствах.</span></li>
-      <li><b data-i18n="land_f6_h">Контекст без прогнозов</b><span data-i18n="land_f6">К каждому типу события — короткая подсказка, к чему оно обычно приводит. Без советов купить или продать.</span></li>
+      <li><b data-i18n="land_f1_h">Листинги и делистинги</b><span data-i18n="land_f1">Binance, Coinbase, Upbit, OKX, Kraken и другие биржи.</span></li>
+      <li><b data-i18n="land_f2_h">Взломы и депеги</b><span data-i18n="land_f2">Взломы DeFi и отвязка стейблкоинов — по данным DefiLlama.</span></li>
+      <li><b data-i18n="land_f3_h">Акции США</b><span data-i18n="land_f3">Остановки торгов Nasdaq и NYSE, отчёты SEC 8-K.</span></li>
+      <li><b data-i18n="land_f4_h">Регуляторы и ЦБ</b><span data-i18n="land_f4">США, ЕС, Британия, Швейцария, Япония, Гонконг, Канада и другие.</span></li>
+      <li><b data-i18n="land_f5_h">Ваши тикеры</b><span data-i18n="land_f5">Свой список тикеров на всех устройствах.</span></li>
+      <li><b data-i18n="land_f6_h">Контекст без прогнозов</b><span data-i18n="land_f6">К чему обычно приводят такие события. Без советов.</span></li>
     </ul>
-    <h2 data-i18n="land_how_h">Как это работает</h2>
-    <ol class="land-steps">
-      <li data-i18n="land_s1">Сборщик каждые 15 минут проверяет официальные сайты и API.</li>
-      <li data-i18n="land_s2">Подписи строятся по шаблонам: без нейросетей и пересказов, у каждой записи — ссылка на оригинал.</li>
-      <li data-i18n="land_s3">Вы входите по коду из письма — без пароля — и видите всю ленту. Бесплатно.</li>
-    </ol>
-    <div class="land-cta">
-      <button type="button" class="btn primary gate-btn" data-login data-i18n="gate_btn">Войти или зарегистрироваться</button>
+    <h2 data-i18n="land_faq_h">Вопросы</h2>
+    <div class="land-faq">
+      <details><summary data-i18n="land_q1">Это бесплатно?</summary><p data-i18n="land_a1">Да. Поддержка добровольная и ничего дополнительно не открывает.</p></details>
+      <details><summary data-i18n="land_q2">Зачем входить?</summary><p data-i18n="land_a2">Вход открывает ленту, фильтры и синхронизацию списка. RSS и календарь доступны без входа.</p></details>
+      <details><summary data-i18n="land_q3">Откуда данные?</summary><p data-i18n="land_a3">С сайтов и API бирж, SEC, Nasdaq, NYSE, регуляторов и центробанков; взломы и депеги — от DefiLlama. У каждой записи есть ссылка на источник.</p></details>
+      <details><summary data-i18n="land_q4">Это инвестиционный совет?</summary><p data-i18n="land_a4">Нет. Это не инвестиционная рекомендация: решения принимаете вы.</p></details>
     </div>
+    <p class="land-open muted"><span data-i18n="land_open">Без входа доступны:</span> <a href="feed.xml" data-i18n="land_rss">RSS-лента</a> · <a href="calendar.ics" data-i18n="land_ics">календарь заседаний ЦБ (.ics)</a></p>
     <div class="land-contact">
       <h2 id="land-contact" data-i18n="land_contact_h">Контакт</h2>
       <p><span data-i18n="land_contact">Вопросы, ошибки и предложения:</span> <a href="mailto:daniilstary@gmail.com">daniilstary@gmail.com</a></p>
       <p class="muted"><a href="about.html" data-i18n="nav_about">Как это работает</a> · <a href="legal.html" data-i18n="f_legal">Правила и конфиденциальность</a> · <a href="https://github.com/konwinity/otsevo" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+    <div class="land-sticky" id="land-sticky" aria-hidden="true">
+      <button type="button" class="btn primary gate-btn" data-login data-i18n="gate_btn" tabindex="-1">Открыть ленту бесплатно</button>
     </div>
   </section>
 
