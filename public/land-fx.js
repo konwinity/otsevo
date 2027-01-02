@@ -36,7 +36,8 @@
     },
     maxDt: 0.05,                                // s; no jump after returning to the tab
     dprMax: 2,
-    pool: { particles: 90, fragments: 160 }
+    pool: { particles: 90, fragments: 160 },
+    inset: 10                                   // px kept clear along the side edges (the canvas has a frame)
   };
 
   var TAU = Math.PI * 2;
@@ -90,7 +91,8 @@
     p.on = true; active++;
     p.sq = Math.random() < CONFIG.squareShare; p.L = L;
     p.size = (p.sq ? rand(CONFIG.squareHalf[0], CONFIG.squareHalf[1]) : rand(CONFIG.circleR[0], CONFIG.circleR[1])) * ly.scale;
-    p.x = Math.min(W - 4, Math.max(4, (seq + jitter) * W));
+    var pad = CONFIG.inset;
+    p.x = Math.min(W - pad, Math.max(pad, pad + (seq + jitter) * (W - pad * 2)));
     p.y = y == null ? -p.size - rand(0, 24) : y;
     p.vy = rand(CONFIG.startSpeed[0], CONFIG.startSpeed[1]) * ly.speed;
     p.px = 0; p.py = 0; p.ph = Math.random() * 100;
@@ -116,12 +118,12 @@
 
   // ---------------------------------------------------------------- line
   function buildLine() {
-    var step = CONFIG.dash.len + CONFIG.dash.gap, n = Math.ceil(W / step) + 1;
+    var step = CONFIG.dash.len + CONFIG.dash.gap, n = Math.max(1, Math.floor((W - CONFIG.inset * 2 + CONFIG.dash.gap) / step));
     D.length = 0;
     for (var k = 0; k < n; k++) D.push({ o: 0, v: 0, tint: 0 });
   }
   function dent(x, L) {
-    var dc = CONFIG.dash, idx = Math.floor(x / (dc.len + dc.gap));
+    var dc = CONFIG.dash, idx = Math.floor((x - CONFIG.inset) / (dc.len + dc.gap));
     var amp = rand(dc.dent[0], dc.dent[1]) * (0.6 + 0.4 * CONFIG.layers[L].scale);
     for (var k = -2; k <= 2; k++) {
       var d = D[idx + k]; if (!d) continue;
@@ -130,7 +132,7 @@
     }
   }
   function tint(x) {
-    var dc = CONFIG.dash, idx = Math.floor(x / (dc.len + dc.gap));
+    var dc = CONFIG.dash, idx = Math.floor((x - CONFIG.inset) / (dc.len + dc.gap));
     for (var k = -2; k <= 2; k++) if (D[idx + k]) D[idx + k].tint = dc.tintMs / 1000;
   }
 
@@ -169,7 +171,8 @@
       else p.vy = Math.min(p.vy + g * dt, CONFIG.maxSpeed * ly.speed);
 
       p.x += (drift + p.px) * dt; p.y += (p.vy + p.py) * dt; p.rot += p.vr * dt;
-      if (p.x < 2) { p.x = 2; p.px = Math.abs(p.px); } else if (p.x > W - 2) { p.x = W - 2; p.px = -Math.abs(p.px); }
+      var lo = CONFIG.inset * 0.6, hi = W - lo;
+      if (p.x < lo) { p.x = lo; p.px = Math.abs(p.px); } else if (p.x > hi) { p.x = hi; p.px = -Math.abs(p.px); }
       if (p.sqz > 0) p.sqz = Math.max(0, p.sqz - dt * 1000 / CONFIG.squashMs);
       if (p.flash > 0) p.flash = Math.max(0, p.flash - dt * 1000 / sc.flashMs);
 
@@ -211,7 +214,7 @@
       var d = D[k], t = d.tint > 0 ? d.tint / (dc.tintMs / 1000) : 0;
       ctx.globalAlpha = t > 0 ? 0.55 + 0.45 * t : 0.55;
       ctx.fillStyle = t > 0 ? pal.accent : pal.line;
-      ctx.fillRect(k * step + 2, lineY - dc.width / 2 + d.o, dc.len, dc.width);
+      ctx.fillRect(CONFIG.inset + k * step, lineY - dc.width / 2 + d.o, dc.len, dc.width);
     }
     for (var L = 0; L < 3; L++) {
       var ly = CONFIG.layers[L];
@@ -268,7 +271,7 @@
     buildLine();
     if (still.matches) { staticFrame(); return; }
     if (!active) { clear(); for (var k = 0; k < 300; k++) update(1 / 60); }  // pre-warm: the flow is already running on load
-    for (k = 0; k < P.length; k++) if (P[k].on && P[k].x > W - 2) P[k].x = W - 2;
+    for (k = 0; k < P.length; k++) if (P[k].on && P[k].x > W - CONFIG.inset) P[k].x = W - CONFIG.inset;
     draw();
   }
 

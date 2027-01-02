@@ -534,7 +534,8 @@ tbody tr:nth-child(even) > td { background: color-mix(in srgb, var(--text) 3%, t
 /* guest layout: one centered 960px column; the "sieve" canvas (land-fx.js) sits right of the title on wide screens */
 .land-fx { display: none; }
 .gated .hero { max-width: 960px; margin-left: auto; margin-right: auto; }
-.gated .land-fx { display: block; width: 100%; height: 130px; margin-top: 14px; pointer-events: none; }
+.gated .land-fx { display: block; width: 100%; height: 130px; margin-top: 14px; pointer-events: none;
+  outline: 1px solid var(--line); outline-offset: -1px; border-radius: 12px; }
 @media (min-width: 900px) {
   .gated .hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 40px; align-items: center; }
   .gated .hero > * { grid-column: 1; }
